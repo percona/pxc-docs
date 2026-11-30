@@ -12,7 +12,7 @@ Percona XtraDB Cluster uses the [`wsrep_cluster_address`](wsrep-system-index.md#
 
     * SSL certificates must exist on the first node and on every node you plan to add. Use identical key and certificate files on all nodes. See [Generate and copy SSL certificates](bootstrap.md#generate-and-copy-ssl-certificates).
 
-Percona XtraDB Cluster uses [Percona XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup) for [State Snapshot Transfer](glossary.md#sst). The [`wsrep_sst_method`](wsrep-system-index.md#wsrep_sst_method) variable is always set to `xtrabackup-v2`.
+Percona XtraDB Cluster uses [Percona XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup) for [State Snapshot Transfer](glossary.md#sst) by default. Starting with 8.4.4-4, [Clone SST](clone-sst.md) is also available. The [`wsrep_sst_method`](wsrep-system-index.md#wsrep_sst_method) variable defaults to `xtrabackup-v2`. To use Clone SST, set it to `clone` on the joining node. See [Enable the Clone SST Method](clone-sst.md#enable-the-clone-sst-method).
 
 ## Start the first node
 
