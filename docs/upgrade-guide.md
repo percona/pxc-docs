@@ -5,6 +5,8 @@
 
 This guide describes how to upgrade Percona XtraDB Cluster to version 8.4 without downtime. A rolling upgrade updates one node at a time while the cluster remains operational. Rolling upgrades to 8.4 require version 8.0 or later. Upgrade to the latest 8.0 release before upgrading to 8.4.
 
+If you are moving from MySQL Galera Cluster (mysql-wsrep) to Percona XtraDB Cluster, use [Migrate from MySQL Galera Cluster to Percona XtraDB Cluster](migrate-mysql-galera.md) first. Complete that migration, then return here for any major-version upgrade.
+
 !!! warning
 
     A node with a newer protocol version cannot join a cluster running an older Galera Communication System (GCS) protocol version. The cluster enforces this rule to prevent data corruption and incompatibility issues.
@@ -26,6 +28,11 @@ This guide describes how to upgrade Percona XtraDB Cluster to version 8.4 withou
         ```
 
 Upgrading to Percona Server 8.4 follows the same process as minor 8.0 upgrades. Review the [Percona Server for MySQL 8.4 Upgrade Guide :octicons-link-external-16:](https://docs.percona.com/percona-server/{{vers}}/upgrade.html) for additional details.
+
+!!! note "Upgrade path to 9.7"
+
+    To upgrade from Percona XtraDB Cluster 8.4 to 9.7, use 9.7.2 or newer as the
+    target version. Upgrading from 8.4.11 to 9.7.1 is not supported.
 
 --8<--- "get-help-snip.md"
 

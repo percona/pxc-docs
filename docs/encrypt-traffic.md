@@ -173,7 +173,7 @@ For more information, see [State snapshot transfer](state-snapshot-transfer.md).
 
 #### Diffie-Hellman parameters
 
-SSL clients require Diffie-Hellman (DH) parameters of at least 1024 bits. This requirement addresses the [logjam vulnerability](https://en.wikipedia.org/wiki/Logjam_(computer_security)).
+`xtrabackup-v2` is the default SST method and relies on Percona XtraBackup to transfer data securely between nodes. Like other SST methods, `wsrep_sst_method` is set in `my.cnf` before startup and can't be changed at runtime. For an alternative SST method that uses MySQL's native clone plugin instead of XtraBackup, see [State Snapshot Transfer (SST) Method using Clone plugin](clone-sst.md).
 
 `socat` versions earlier than 1.7.3 default to 512-bit parameters, which do not meet this requirement.
 
@@ -205,7 +205,42 @@ Percona recommends the same keyring setup on every node. Nodes can use different
 
     Galera replicates metadata and transactional state, not the keyring file itself. Copy the keyring file to every node manually, over a secure channel.
 
-### Encrypt replication and IST traffic
+### clone
+
+Clone SST uses MySQL's native clone plugin rather than XtraBackup, so it doesn't use the `[sst]` section `encrypt` option described in [xtrabackup](#xtrabackup). Instead, encryption relies on the standard MySQL SSL settings under `[mysqld]`/`[client]`, or on a set of variables specific to the Clone SST process.
+
+Configure encryption using the shared MySQL SSL settings:
+
+```ini
+[client]
+ssl-ca = /<path>/ca.pem
+ssl-cert = /<path>/client-cert.pem
+ssl-key = /<path>/client-key.pem
+[mysqld]
+ssl-ca = /<path>/ca.pem
+ssl-cert = /<path>/server-cert.pem
+ssl-key = /<path>/server-key.pem
+```
+
+
+Alternatively, configure SSL settings specifically for the Clone SST process on the Joiner:
+
+```ini
+[mysqld]
+clone_ssl_ca = /path/to/ca.pem
+clone_ssl_cert = /path/to/client-cert.pem
+clone_ssl_key = /path/to/client-key.pem
+```
+
+!!! note
+
+    Place these certificate files in a directory other than the data directory. The clone process modifies the data directory during SST, which can cause conflicts if certificates are stored there.
+
+All nodes must use identical key and certificate files to ensure a consistent security setup.
+
+For full configuration details, see [State Snapshot Transfer (SST) Method using Clone plugin](clone-sst.md).
+
+### Encrypt replication/IST traffic
 
 Replication traffic includes three components:
 
