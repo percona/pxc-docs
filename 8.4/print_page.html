@@ -7551,48 +7551,36 @@ you can then restart the first node as normal. Then the node uses the standard c
 </ol>
 <h2 aria-level="3" id="bootstrap-next-steps">Next steps<a class="headerlink" href="#bootstrap-next-steps" title="Permanent link">&para;</a></h2>
 <p>After initializing the cluster, you can <a href="#add-node">add other nodes</a>.</p></section><section class="print-page" id="add-node" heading-number="7.11"><h1 aria-level="2" id="add-node-add-nodes-to-cluster">Add nodes to cluster<a class="headerlink" href="#add-node-add-nodes-to-cluster" title="Permanent link">&para;</a></h1>
-<p>New nodes that are <a href="#configure-nodes-configure-nodes-for-write-set-replication">properly configured</a> are provisioned
-automatically.  When you start a node with the address of at least one other
-running node in the <a href="#wsrep-system-index-wsrep_cluster_address"><code>wsrep_cluster_address</code></a> variable, this node automatically joins and synchronizes with the cluster.</p>
+<p>Percona XtraDB Cluster uses the <a href="#wsrep-system-index-wsrep_cluster_address"><code>wsrep_cluster_address</code></a> variable to determine how a node starts. An empty value initializes the first node and starts the cluster. See <a href="#bootstrap">Bootstrap the first node</a>. A value with the address of at least one running node adds the new node to an existing cluster. Percona XtraDB Cluster provisions properly configured new nodes automatically.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Existing data and configuration will be replaced to align with those of the 
-DONOR node. To minimize traffic overhead, avoid joining multiple nodes 
-simultaneously.</p>
+<p>Before you add a node to the cluster, review the following:</p>
+<ul>
+<li>
+<p>When a node joins the cluster, State Snapshot Transfer replaces its existing data and configuration with data from the DONOR node.</p>
+</li>
+<li>
+<p>When multiple nodes join at the same time, network traffic increases. Add nodes one at a time.</p>
+</li>
+<li>
+<p>SSL certificates must exist on the first node and on every node you plan to add. Use identical key and certificate files on all nodes. See <a href="#bootstrap-generate-and-copy-ssl-certificates">Generate and copy SSL certificates</a>.</p>
+</li>
+</ul>
 </div>
-<p>Percona XtraDB Cluster uses <a href="https://www.percona.com/software/mysql-database/percona-xtrabackup">Percona XtraBackup <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> for <a href="#glossary-sst">State Snapshot Transfer</a> and the <code>wsrep_sst_method</code> variable is always set to <code>xtrabackup-v2</code>.</p>
-<h2 aria-level="3" id="add-node-generate-and-copy-ssl-certificates">Generate and Copy SSL Certificates<a class="headerlink" href="#add-node-generate-and-copy-ssl-certificates" title="Permanent link">&para;</a></h2>
-<p>Before starting the nodes, ensure that you generate the SSL certificates on the 
-first node. All nodes must use identical key and certificate files to ensure 
-a consistent security setup. Store the certificates in <code>/etc/</code>, not in the 
-data directory. After generating the certificates, copy them to all other nodes.</p>
-<ol>
-<li>
-<p>Generate the SSL certificates on the first node, <code>[root@pxc1 ~]#</code>:</p>
-<div class="language-shell highlight" id="add-node-__highlight_1"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>/etc/server-key.pem<span class="w"> </span><span class="se">\</span>
--x509<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-out<span class="w"> </span>/etc/server-cert.pem
-</code></pre></div>
-</li>
-<li>
-<p>Copy the SSL certificates to the other nodes:</p>
-<div class="language-shell highlight" id="add-node-__highlight_2"><pre><span></span><code>scp<span class="w"> </span>/etc/server-key.pem<span class="w"> </span>pxc2:/etc/
-scp<span class="w"> </span>/etc/server-cert.pem<span class="w"> </span>pxc2:/etc/
-scp<span class="w"> </span>/etc/server-key.pem<span class="w"> </span>pxc3:/etc/
-scp<span class="w"> </span>/etc/server-cert.pem<span class="w"> </span>pxc3:/etc/
-</code></pre></div>
-</li>
-</ol>
+<p>Percona XtraDB Cluster uses <a href="https://www.percona.com/software/mysql-database/percona-xtrabackup">Percona XtraBackup</a> for <a href="#glossary-sst">State Snapshot Transfer</a> by default. Starting with 8.4.4-4, <a href="#clone-sst">Clone SST</a> is also available. The <a href="#wsrep-system-index-wsrep_sst_method"><code>wsrep_sst_method</code></a> variable defaults to <code>xtrabackup-v2</code>. To use Clone SST, set it to <code>clone</code> on the joining node. See <a href="#clone-sst-enable-the-clone-sst-method">Enable the Clone SST Method</a>.</p>
+<h2 aria-level="3" id="add-node-start-the-first-node">Start the first node<a class="headerlink" href="#add-node-start-the-first-node" title="Permanent link">&para;</a></h2>
+<p>To start the first node, see <a href="#bootstrap">Bootstrap the first node</a>. The first node initializes the cluster. Nodes added after the first node join an existing cluster.</p>
 <h2 aria-level="3" id="add-node-start-the-second-node">Start the second node<a class="headerlink" href="#add-node-start-the-second-node" title="Permanent link">&para;</a></h2>
 <p>Start the second node, <code>[root@pxc2 ~]#</code>, using the following command:</p>
-<div class="language-shell highlight" id="add-node-__highlight_3"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
+<div class="language-shell highlight" id="add-node-__highlight_1"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
 </code></pre></div>
-<p>After the server starts, it receives <a href="#glossary-sst">SST</a> automatically.</p>
+<p>The node starts and receives SST automatically.</p>
 <p>To check the status of the second node, <code>mysql@pxc2&gt;</code>, run the following:</p>
-<div class="language-sql highlight" id="add-node-__highlight_4"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
+<div class="language-sql highlight" id="add-node-__highlight_2"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="add-node-__highlight_5"><pre><span></span><code>+----------------------------------+--------------------------------------------------+
+<div class="language-text no-copy highlight" id="add-node-__highlight_3"><pre><span></span><code>+----------------------------------+--------------------------------------------------+
 | Variable_name                    | Value                                            |
 +----------------------------------+--------------------------------------------------+
 | wsrep_local_state_uuid           | a08247c1-5807-11ea-b285-e3a50c8efb41             |
@@ -7609,34 +7597,50 @@ scp<span class="w"> </span>/etc/server-cert.pem<span class="w"> </span>pxc3:/etc
 | wsrep_provider_vendor            | Codership Oy &lt;info@codership.com&gt;                |
 | wsrep_provider_version           | 4.3(r752664d)                                    |
 | wsrep_ready                      | ON                                               |
-| ...                              | ...                                              | 
+| ...                              | ...                                              |
 +----------------------------------+--------------------------------------------------+
 75 rows in set (0.00 sec)
 </code></pre></div>
 </details>
-<p>The output of <code>SHOW STATUS</code> shows that the new node has been successfully
-added to the cluster.  The cluster size is now two nodes, it is the primary
-component, and it is fully connected and ready to receive write-set replication.</p>
-<p>If the state of the second node is <code>Synced</code> as in the previous example, then
-the node received full <a href="#glossary-sst">SST</a> is synchronized with the cluster, and you can
-proceed to add the next node.</p>
+<p>The <code>SHOW STATUS</code> output confirms that the second node joined the cluster:</p>
+<ul>
+<li>
+<p>Cluster size: two nodes</p>
+</li>
+<li>
+<p>Cluster status: primary component</p>
+</li>
+<li>
+<p>Connection status: fully connected and ready for write-set replication</p>
+</li>
+</ul>
+<p>If the second node&rsquo;s state is <code>Synced</code>, the node received full <a href="#glossary-sst">SST</a> and synchronized with the cluster. This state matches the previous example. You can add the next node.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If the state of the node is <code>Joiner</code>, it means that SST hasn’t finished. Do not add new nodes until all others are in <code>Synced</code> state. </p>
+<p>If the node&rsquo;s state is <code>Joiner</code>, SST has not finished. Do not add new nodes until all other nodes reach <code>Synced</code> state.</p>
 </div>
-<h2 aria-level="3" id="add-node-starting-the-third-node">Starting the Third Node<a class="headerlink" href="#add-node-starting-the-third-node" title="Permanent link">&para;</a></h2>
-<p>To add the third node, <code>[root@pxc3 ~]#</code>, start it as usual:</p>
-<div class="language-shell highlight" id="add-node-__highlight_6"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
+<h2 aria-level="3" id="add-node-start-the-third-node">Start the third node<a class="headerlink" href="#add-node-start-the-third-node" title="Permanent link">&para;</a></h2>
+<p>To add the third node, <code>[root@pxc3 ~]#</code>, start the node:</p>
+<div class="language-shell highlight" id="add-node-__highlight_4"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
 </code></pre></div>
 <p>To check the status of the third node, <code>mysql@pxc3&gt;</code>, run the following:</p>
-<div class="language-sql highlight" id="add-node-__highlight_7"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
+<div class="language-sql highlight" id="add-node-__highlight_5"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
 </code></pre></div>
-<p>The output shows that the new node has been successfully added to the
-cluster. Cluster size is now three nodes; it is the primary component, and it is
-fully connected and ready to receive write-set replication.</p>
+<p>The <code>SHOW STATUS</code> output confirms that the third node joined the cluster:</p>
+<ul>
+<li>
+<p>Cluster size: three nodes</p>
+</li>
+<li>
+<p>Cluster status: primary component</p>
+</li>
+<li>
+<p>Connection status: fully connected and ready for write-set replication</p>
+</li>
+</ul>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="add-node-__highlight_8"><pre><span></span><code>+----------------------------+--------------------------------------+
+<div class="language-text no-copy highlight" id="add-node-__highlight_6"><pre><span></span><code>+----------------------------+--------------------------------------+
 | Variable_name              | Value                                |
 +----------------------------+--------------------------------------+
 | wsrep_local_state_uuid     | c2883338-834d-11e2-0800-03c9c68e41ec |
@@ -7654,7 +7658,7 @@ fully connected and ready to receive write-set replication.</p>
 </code></pre></div>
 </details>
 <h2 aria-level="3" id="add-node-next-steps">Next steps<a class="headerlink" href="#add-node-next-steps" title="Permanent link">&para;</a></h2>
-<p>When you add all nodes to the cluster, you can <a href="#verify-replication-verify-replication">verify replication</a> by running queries and manipulating data on nodes to see if these changes are synchronized across the cluster.</p></section><section class="print-page" id="verify-replication" heading-number="7.12"><h1 aria-level="2" id="verify-replication-verify-replication">Verify replication<a class="headerlink" href="#verify-replication-verify-replication" title="Permanent link">&para;</a></h1>
+<p>After you add all nodes to the cluster, <a href="#verify-replication-verify-replication">verify replication</a>. Run queries and change data on different nodes. Confirm that the cluster synchronizes the changes across all nodes.</p></section><section class="print-page" id="verify-replication" heading-number="7.12"><h1 aria-level="2" id="verify-replication-verify-replication">Verify replication<a class="headerlink" href="#verify-replication-verify-replication" title="Permanent link">&para;</a></h1>
 <p>Use the following procedure to verify replication
 by creating a new database on the second node,
 creating a table for that database on the third node,
