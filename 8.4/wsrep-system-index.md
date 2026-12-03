@@ -21,8 +21,6 @@ Possible values:
 - `ON`, `1`, `true`: Enabled (default)
 - `OFF`, `0`, `false`: Disabled
 
-For more information, see [SSL Automatic Configuration](https://docs.percona.com/percona-xtradb-cluster/8.4/encrypt-traffic.md#ssl-automatic-configuration).
-
 ### `pxc_maint_mode`
 
 | Option         | Description        |

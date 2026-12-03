@@ -10,7 +10,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Percona XtraDB Cluster processes two distinct types of traffic and applies encryption to ensure secure data exchanges across all connections.">
+        <meta name="description" content="Percona XtraDB Cluster (PXC) encrypts two types of traffic:">
       
       
         <meta name="author" content="Percona LLC">
@@ -1974,10 +1974,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#encrypt-client-server-communication" class="md-nav__link">
+  <a href="#file-and-path-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Encrypt client-server communication
+        File and path reference
       
     </span>
   </a>
@@ -1985,10 +1985,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ssl-encryption-framework-in-percona-xtradb-cluster" class="md-nav__link">
+  <a href="#encrypt-client-server-communication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SSL Encryption Framework in Percona XtraDB Cluster
+        Encrypt client-server communication
       
     </span>
   </a>
@@ -2007,32 +2007,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#use-consistent-ssl-certificates-across-all-cluster-nodes" class="md-nav__link">
+  <a href="#configure-encryption-manually-per-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Use consistent SSL certificates across all cluster nodes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ssl-automatic-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SSL automatic configuration
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ssl-manual-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SSL manual configuration
+        Configure encryption manually per channel
       
     </span>
   </a>
@@ -3577,10 +3555,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#encrypt-client-server-communication" class="md-nav__link">
+  <a href="#file-and-path-reference" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Encrypt client-server communication
+        File and path reference
       
     </span>
   </a>
@@ -3588,10 +3566,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
-  <a href="#ssl-encryption-framework-in-percona-xtradb-cluster" class="md-nav__link">
+  <a href="#encrypt-client-server-communication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SSL Encryption Framework in Percona XtraDB Cluster
+        Encrypt client-server communication
       
     </span>
   </a>
@@ -3610,32 +3588,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
       
         <li class="md-nav__item">
-  <a href="#use-consistent-ssl-certificates-across-all-cluster-nodes" class="md-nav__link">
+  <a href="#configure-encryption-manually-per-channel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Use consistent SSL certificates across all cluster nodes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ssl-automatic-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SSL automatic configuration
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ssl-manual-configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SSL manual configuration
+        Configure encryption manually per channel
       
     </span>
   </a>
@@ -3684,214 +3640,197 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 
 
 <h1 id="encrypt-pxc-traffic">Encrypt PXC traffic<a data-markdown-ignore class="headerlink" href="#encrypt-pxc-traffic" title="Permanent link">&para;</a></h1>
-<p>Percona XtraDB Cluster processes two distinct types of traffic and applies encryption to ensure secure data exchanges across all connections.</p>
+<p>Percona XtraDB Cluster (PXC) encrypts two types of traffic:</p>
 <ul>
 <li>
-<p>Client-server traffic: flows between client applications and cluster nodes. This type of communication allows clients to send queries and retrieve data from the cluster, supporting standard database operations while maintaining data integrity and security.</p>
+<p>Client-server traffic: queries and results between client applications and cluster nodes.</p>
 </li>
 <li>
-<p>Replication traffic: synchronizes replication traffic across cluster nodes using <a href="glossary.html#sst">State Snapshot Transfer (SST)</a>, <a href="glossary.html#ist">Incremental State Transfer (IST)</a>, write-set replication, and various service messages. These processes ensure data consistency and prevent loss.</p>
+<p>Replication traffic: data exchanged between nodes during State Snapshot Transfer (SST), Incremental State Transfer (IST), write-set replication, and service messages.</p>
 </li>
 </ul>
-<p>Percona XtraDB Cluster encrypts all types of traffic to prevent unauthorized access and ensure data confidentiality. The system allows administrators to configure replication traffic encryption using either automated processes or manual setup, depending on security requirements and organizational policies. Implementing encryption enhances data protection, mitigates security risks, and maintains compliance with industry standards.</p>
-<h2 id="encrypt-client-server-communication">Encrypt client-server communication<a data-markdown-ignore class="headerlink" href="#encrypt-client-server-communication" title="Permanent link">&para;</a></h2>
-<h2 id="ssl-encryption-framework-in-percona-xtradb-cluster">SSL Encryption Framework in Percona XtraDB Cluster<a data-markdown-ignore class="headerlink" href="#ssl-encryption-framework-in-percona-xtradb-cluster" title="Permanent link">&para;</a></h2>
-<p>Percona XtraDB Cluster uses MySQL’s native encryption framework to secure communication between client applications and cluster nodes. This ensures encrypted data exchange, prevents unauthorized access, and maintains end-to-end confidentiality.</p>
-<h3 id="default-certificate-generation">Default Certificate Generation<a data-markdown-ignore class="headerlink" href="#default-certificate-generation" title="Permanent link">&para;</a></h3>
-<p>Upon initialization, MySQL automatically generates default key and certificate files in the data directory (e.g. <code>/var/lib/mysql</code>). While these files simplify SSL setup, production environments should use custom certificates that meet internal security policies.<br />
-See: <a href="#generate-keys-and-certificates-manually">Generating Keys and Certificates Manually</a></p>
-<h3 id="ensuring-consistency-across-nodes">Ensuring Consistency Across Nodes<a data-markdown-ignore class="headerlink" href="#ensuring-consistency-across-nodes" title="Permanent link">&para;</a></h3>
-<p>All cluster nodes must use identical key and certificate files, which should 
-be stored in <code>/etc/</code> and configured in each node’s <code>my.cnf</code>. If the 
-certificates differ between nodes, encrypted communication will fail, 
-preventing nodes from joining the cluster.</p>
-<p>To maintain a secure and unified cluster setup, you must:</p>
-<ul>
-<li>
-<p>Deploy identical SSL certificates to all nodes manually. This is the 
-  recommended approach to ensure secure communication.</p>
-</li>
-<li>
-<p>Avoid disabling <code>pxc_encrypt_cluster_traffic</code>. Disabling this option 
-  does not contribute to a secure setup; instead, it exposes replication 
-  traffic to potential interception and eavesdropping, compromising the 
-  security of sensitive data.</p>
-</li>
-</ul>
-<p>A common practice is to generate the certificates on the first node and 
-then copy them to all other nodes.</p>
-<h3 id="recommended-certificate-storage">Recommended Certificate Storage<a data-markdown-ignore class="headerlink" href="#recommended-certificate-storage" title="Permanent link">&para;</a></h3>
-<p>Instead of storing certificates in the data directory, relocate them to a dedicated directory:</p>
-<div class="language-shell highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/mysql/certs
-mv<span class="w"> </span>/var/lib/mysql/*.pem<span class="w"> </span>/etc/mysql/certs/
-chown<span class="w"> </span>-R<span class="w"> </span>mysql:mysql<span class="w"> </span>/etc/mysql/certs
-</code></pre></div>
-<p>Then update your configuration in /etc/mysql/mysql.conf.d/mysqld.cnf:</p>
-<div class="language-text no-copy highlight"><pre><span></span><code>ssl-key=/etc/mysql/certs/server-key.pem
-ssl-cert=/etc/mysql/certs/server-cert.pem
-ssl-ca=/etc/mysql/certs/ca.pem
-</code></pre></div>
-<p>The system reads the stored key and certificate files to secure client communication when the node restarts. These files encrypt data exchanges, ensuring privacy and protection. MySQL clients only need the second part of the configuration to connect to cluster nodes.</p>
-<p>To ensure all nodes have identical certificates, it is recommended to generate key and certificate files on the first node. After generating the certificates, copy them to all other nodes to maintain consistency. This practice helps meet specific security policies and industry standards.</p>
-<p>For detailed instructions on key creation, certificate signing, and configuration, refer to the section on
-<a href="#generate-keys-and-certificates-manually">Generate keys and certificates manually</a>. This guide provides the necessary steps to set up encryption according to your security requirements.</p>
-<h2 id="encrypt-replication-traffic">Encrypt replication traffic<a data-markdown-ignore class="headerlink" href="#encrypt-replication-traffic" title="Permanent link">&para;</a></h2>
-<p>Replication traffic refers to the inter-node traffic, which includes
-<a href="glossary.html#sst">the SST traffic</a>, <a href="glossary.html#ist">IST traffic</a>, and replication traffic.</p>
-<p>To ensure secure communication across the cluster, all nodes must use identical key and certificate files. Percona XtraDB Cluster provides a single configuration option to secure all replication traffic, known as SSL automatic configuration. This option ensures encrypted communication across the cluster.</p>
-<p>Administrators can enhance security by configuring each channel separately using independent parameters, but it is crucial to maintain consistency in the certificates used across all nodes to prevent communication failures.</p>
-<h2 id="use-consistent-ssl-certificates-across-all-cluster-nodes">Use consistent SSL certificates across all cluster nodes<a data-markdown-ignore class="headerlink" href="#use-consistent-ssl-certificates-across-all-cluster-nodes" title="Permanent link">&para;</a></h2>
-<p>Automatic SSL encryption relies on key and certificate files to secure 
-communication. MySQL generates default key and certificate files during 
-initialization and stores them in the data directory.</p>
-<p>All cluster nodes must use the same SSL certificates to maintain a secure 
-and consistent encryption setup. Using different certificates on individual 
-nodes can create connectivity problems and weaken security. Configure each 
-node with identical SSL credentials to ensure reliable and encrypted 
-communication across the cluster.</p>
-<h3 id="configure-ssl-encryption">Configure SSL encryption<a data-markdown-ignore class="headerlink" href="#configure-ssl-encryption" title="Permanent link">&para;</a></h3>
-<p>Percona XtraDB Cluster provides the <a href="wsrep-system-index.html#pxc_encrypt_cluster_traffic"><code>pxc-encrypt-cluster-traffic</code></a> variable 
-to automate SSL encryption for replication traffic, including State Snapshot 
-Transfer (SST), Incremental State Transfer (IST), and other replication 
-processes. This configuration ensures that data exchanges between nodes 
-remain encrypted, preventing unauthorized access and maintaining the 
-cluster&rsquo;s security.</p>
-<p>By default, <code>pxc-encrypt-cluster-traffic</code> enables a secure communication channel for replication. This variable is not dynamic, meaning administrators cannot modify the value while running the cluster. Any change to the encryption settings requires stopping the cluster, updating the configuration, and restarting the nodes.</p>
-<p>When enabled, <code>pxc-encrypt-cluster-traffic</code> automatically applies 
-encryption settings, including <code>encrypt</code>, <code>ssl_key</code>, <code>ssl-ca</code>, and 
-<code>ssl-cert</code>. The system uses these parameters to create a secure data 
-exchange between nodes.</p>
-<p>Administrators can explicitly configure encryption in <code>my.cnf</code> configuration file by setting <code>pxc-encrypt-cluster-traffic=ON</code>. </p>
-<p>This configuration applies the following settings:</p>
-<div class="language-text no-copy highlight"><pre><span></span><code>[mysqld]
-wsrep_provider_options=”socket.ssl_key=server-key.pem;socket.ssl_cert=server-cert.pem;socket.ssl_ca=ca.pem”
-[sst]
-encrypt=4
-ssl-key=server-key.pem
-ssl-ca=ca.pem
-ssl-cert=server-cert.pem
-</code></pre></div>
-<p>For <a href="wsrep-system-index.html#wsrep_provider_options"><code>wsrep_provider_options</code></a>, only the mentioned options are affected (<code>socket.ssl_key</code>, <code>socket,ssl_cert</code>, and <code>socket.ssl_ca</code>), the rest is not modified.</p>
-<h3 id="authentication-and-security-transport-in-replication">Authentication and security transport in replication<a data-markdown-ignore class="headerlink" href="#authentication-and-security-transport-in-replication" title="Permanent link">&para;</a></h3>
-<p>Percona XtraDB Cluster enforces secure transport for both client and replication traffic. When using MySQL 8.4, administrators may encounter the following error during replication setup:</p>
-<p><code>Authentication requires secure connection</code></p>
-<p>This error indicates that the replica is attempting to connect to the source server using a user account that requires an encrypted connection, but the replication client is not providing one. This behavior stems from stricter defaults in MySQL 8.4, such as accounts created with <code>REQUIRE SSL</code> or the server setting <code>require_secure_transport=ON</code>.</p>
-<p>To resolve this on the replica, configure replication to use SSL:</p>
-<div class="language-shell highlight"><pre><span></span><code>STOP<span class="w"> </span>REPLICA<span class="p">;</span>
-CHANGE<span class="w"> </span>REPLICATION<span class="w"> </span>SOURCE<span class="w"> </span>TO<span class="w"> </span><span class="nv">SOURCE_SSL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
-START<span class="w"> </span>REPLICA<span class="p">;</span>
-</code></pre></div>
-<p>This change ensures that the replication channel uses encrypted transport, satisfying the authentication requirements of the source server.</p>
-<h4 id="disable-pxc-encrypt-cluster-traffic-and-assess-security-risks">Disable pxc-encrypt-cluster-traffic and assess security risks<a data-markdown-ignore class="headerlink" href="#disable-pxc-encrypt-cluster-traffic-and-assess-security-risks" title="Permanent link">&para;</a></h4>
-<p>The default setting for <a href="wsrep-system-index.html#pxc_encrypt_cluster_traffic"><code>PCX</code></a> significantly enhances your system&rsquo;s security by encrypting the traffic between nodes in a Percona XtraDB Cluster (PXC).</p>
-<p>When the option for <a href="wsrep-system-index.html#pxc_encrypt_cluster_traffic"><code>pxc-encrypt-cluster-traffic</code></a> remains disabled, individuals with access to the network can connect to any PXC node, either as a client or as another node attempting to join the cluster. This unrestricted access allows these individuals to query sensitive data or obtain a complete copy of the data stored within the cluster.</p>
-<p>To maintain a secure cluster, it is crucial to enable 
-<code>pxc-encrypt-cluster-traffic</code> and ensure that all nodes use identical SSL 
-certificates. If disabling <code>pxc-encrypt-cluster-traffic</code> becomes 
-necessary, follow these steps to ensure proper configuration. First, halt 
-the cluster to prevent any disruptions during the update process. Next, 
-locate the <code>[mysqld]</code> section of the configuration file for each node and 
-modify the setting to <code>pxc-encrypt-cluster-traffic=OFF</code>. After making this 
-change, restart the cluster to apply the new configuration. This process 
-ensures that the cluster operates under the updated security settings.</p>
-<h2 id="ssl-automatic-configuration">SSL automatic configuration<a data-markdown-ignore class="headerlink" href="#ssl-automatic-configuration" title="Permanent link">&para;</a></h2>
-<p>Automatic SSL encryption setup requires key and certificate files to secure 
-communication. MySQL generates default key and certificate files and stores 
-them in the data directory. These files support automatic SSL configuration, 
-but all nodes must use the same key and certificate files to ensure a 
-consistent security setup. Administrators can replace the auto-generated 
-files with manually created certificates, as described in the 
-<a href="#generate-keys-and-certificates-manually">Generate keys and certificates manually</a> 
-section.</p>
-<p>When configuring encryption, the system first checks the <code>SSL-ca</code>, <code>SSL</code>, and 
-SSL settings under <code>[mysqld]</code>. If the configuration does not include these 
-options, the system actively searches the data directory for 
-<code>ca.pem</code>, <code>server-cert.pem</code>, and <code>server-key.pem</code>. The system does not 
-check the <code>[sst]</code> section for key and certificate files.</p>
-<p>If the system locates all three required files, encryption is successfully 
-configured. If any file is missing, the system generates a fatal error. 
-Ensuring all necessary files are present prevents encryption failures and 
-maintains secure communication within the cluster.</p>
-<h2 id="ssl-manual-configuration">SSL manual configuration<a data-markdown-ignore class="headerlink" href="#ssl-manual-configuration" title="Permanent link">&para;</a></h2>
-<p>A user who needs encryption for a specific channel or wants to use 
-different certificates can configure encryption manually. This approach 
-provides greater flexibility, allowing users to customize security settings 
-based on operational requirements. However, it is essential that all nodes 
-use identical key and certificate files to maintain a secure and consistent 
-encryption setup.</p>
-<p>To manually enable encryption, specify the locations of the required key 
-and certificate files in the Percona XtraDB Cluster configuration. If the 
-necessary files are unavailable, refer to 
-<a href="#generate-keys-and-certificates-manually">Generate keys and certificates manually</a> 
-for instructions on creating them.</p>
-<p>Encryption settings remain static during operation. Enabling encryption on 
-a running cluster requires restarting the entire cluster.</p>
-<p>You can enable encryption in three key areas of Percona XtraDB Cluster operation:</p>
+<p>Encryption prevents unauthorized access to both types of traffic. You can configure encryption automatically or manually.</p>
+<div class="admonition important">
+<p class="admonition-title">Use identical certificates on every node</p>
+<p>Every node must use the same key and certificate files. If certificates differ between nodes, encrypted connections between them fail. The node cannot join or stay in the cluster.</p>
+<p>Generate certificates one time, typically on the first node. Copy the certificates to every other node over a secure channel.</p>
+<p>This requirement applies to every encryption type on this page.</p>
+</div>
+<h2 id="file-and-path-reference">File and path reference<a data-markdown-ignore class="headerlink" href="#file-and-path-reference" title="Permanent link">&para;</a></h2>
+<p>The following table lists the certificate and key files that PXC uses. All examples on this page store these files in <code>/etc/mysql/certs/</code> and reference them with absolute paths.</p>
 <table>
 <thead>
 <tr>
-<th>Encryption Type</th>
-<th>Description</th>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ca.pem</code></td>
+<td>Certificate Authority (CA) certificate. Verifies signatures on other certificates.</td>
+</tr>
+<tr>
+<td><code>server-key.pem</code> and <code>server-cert.pem</code></td>
+<td>Server key and certificate. Secure database server activity and encrypt write-set replication traffic.</td>
+</tr>
+<tr>
+<td><code>client-key.pem</code> and <code>client-cert.pem</code></td>
+<td>Optional. Used only when this node connects to another MySQL server as a client that must present a client certificate, for example as a replica with <code>SOURCE_SSL_CERT</code> and <code>SOURCE_SSL_KEY</code>, to a source that enforces <code>REQUIRE X509</code>. Also used for clone SST connections, if configured. Not used by xtrabackup-v2 SST.</td>
+</tr>
+</tbody>
+</table>
+<p>During initialization, MySQL generates a default set of key and certificate files in the data directory, for example <code>/var/lib/mysql</code>. These default files work for evaluation.</p>
+<p>For production, move the certificates out of the data directory. Reference the new location with an absolute path in every configuration option.</p>
+<p>To move the default files to <code>/etc/mysql/certs/</code>, run:</p>
+<div class="language-bash highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/mysql/certs
+mv<span class="w"> </span>/var/lib/mysql/*.pem<span class="w"> </span>/etc/mysql/certs/
+chown<span class="w"> </span>-R<span class="w"> </span>mysql:mysql<span class="w"> </span>/etc/mysql/certs
+</code></pre></div>
+<h2 id="encrypt-client-server-communication">Encrypt client-server communication<a data-markdown-ignore class="headerlink" href="#encrypt-client-server-communication" title="Permanent link">&para;</a></h2>
+<p>PXC uses the MySQL SSL/TLS framework to encrypt connections between client applications and cluster nodes.</p>
+<p>In <code>/etc/mysql/mysql.conf.d/mysqld.cnf</code>, configure the server with the certificate files:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="k">[mysqld]</span>
+<span class="na">ssl-key</span><span class="o">=</span><span class="s">/etc/mysql/certs/server-key.pem</span>
+<span class="na">ssl-cert</span><span class="o">=</span><span class="s">/etc/mysql/certs/server-cert.pem</span>
+<span class="na">ssl-ca</span><span class="o">=</span><span class="s">/etc/mysql/certs/ca.pem</span>
+</code></pre></div>
+<p>The server reads these files at startup to encrypt client connections. A MySQL client needs only the CA certificate to connect over an encrypted channel. A client that authenticates with a client certificate also needs the client key and certificate.</p>
+<p>For steps to generate your own certificates, see <a href="#generate-keys-and-certificates-manually">Generate keys and certificates manually</a>.</p>
+<h3 id="authentication-error-with-secure-transport">Authentication error with secure transport<a data-markdown-ignore class="headerlink" href="#authentication-error-with-secure-transport" title="Permanent link">&para;</a></h3>
+<p>On MySQL 8.4, replication setup can produce this error:</p>
+<div class="language-text highlight"><pre><span></span><code>Authentication requires secure connection
+</code></pre></div>
+<p>This error occurs when a replica connects to the source with an account that requires an encrypted connection, but the replica does not provide one. Accounts created with <code>REQUIRE SSL</code>, or a source with <code>require_secure_transport=ON</code>, both trigger this requirement.</p>
+<p>To resolve the error on the replica, run:</p>
+<div class="language-sql highlight"><pre><span></span><code><span class="n">STOP</span><span class="w"> </span><span class="n">REPLICA</span><span class="p">;</span>
+<span class="n">CHANGE</span><span class="w"> </span><span class="n">REPLICATION</span><span class="w"> </span><span class="k">SOURCE</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SOURCE_SSL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">START</span><span class="w"> </span><span class="n">REPLICA</span><span class="p">;</span>
+</code></pre></div>
+<h2 id="encrypt-replication-traffic">Encrypt replication traffic<a data-markdown-ignore class="headerlink" href="#encrypt-replication-traffic" title="Permanent link">&para;</a></h2>
+<p>Replication traffic includes SST, IST, write-set replication, and service messages sent over the <code>gcomm</code> channel.</p>
+<p>You can encrypt all replication traffic with one variable, or configure each channel separately for more control.</p>
+<h3 id="configure-automatic-encryption">Configure automatic encryption<a data-markdown-ignore class="headerlink" href="#configure-automatic-encryption" title="Permanent link">&para;</a></h3>
+<p>The <a href="wsrep-system-index.html#pxc_encrypt_cluster_traffic"><code>pxc_encrypt_cluster_traffic</code></a> variable encrypts all replication traffic, including SST, IST, and write-set replication.</p>
+<p>This variable has two properties:</p>
+<ul>
+<li>
+<p>Enabled by default.</p>
+</li>
+<li>
+<p>Static: a configuration change requires a full cluster restart.</p>
+</li>
+</ul>
+<p>When enabled, <code>pxc_encrypt_cluster_traffic</code> applies the <code>encrypt</code>, <code>ssl-key</code>, <code>ssl-cert</code>, and <code>ssl-ca</code> settings automatically, using the files listed in <a href="#file-and-path-reference">File and path reference</a>.</p>
+<p>The following configuration shows what <code>pxc_encrypt_cluster_traffic=ON</code> means:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="k">[mysqld]</span>
+<span class="na">pxc_encrypt_cluster_traffic</span><span class="o">=</span><span class="s">ON</span>
+<span class="na">wsrep_provider_options</span><span class="o">=</span><span class="s">"socket.ssl_key=/etc/mysql/certs/server-key.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_ca=/etc/mysql/certs/ca.pem"</span>
+
+<span class="k">[sst]</span>
+<span class="na">encrypt</span><span class="o">=</span><span class="s">4</span>
+<span class="na">ssl-key</span><span class="o">=</span><span class="s">/etc/mysql/certs/server-key.pem</span>
+<span class="na">ssl-cert</span><span class="o">=</span><span class="s">/etc/mysql/certs/server-cert.pem</span>
+<span class="na">ssl-ca</span><span class="o">=</span><span class="s">/etc/mysql/certs/ca.pem</span>
+</code></pre></div>
+<p><code>wsrep_provider_options</code> changes only three options: <code>socket.ssl_key</code>, <code>socket.ssl_cert</code>, and <code>socket.ssl_ca</code>. All other provider options stay the same.</p>
+<div class="admonition warning">
+<p class="admonition-title">Use absolute paths</p>
+<p>A bare filename, for example <code>server-key.pem</code>, resolves relative to the data directory. If you moved your certificates to <code>/etc/mysql/certs/</code> or another custom location, PXC cannot find them with a bare filename. Use an absolute path for every certificate option.</p>
+</div>
+<h3 id="how-automatic-certificate-detection-works">How automatic certificate detection works<a data-markdown-ignore class="headerlink" href="#how-automatic-certificate-detection-works" title="Permanent link">&para;</a></h3>
+<p>PXC checks for explicit <code>ssl-ca</code>, <code>ssl-cert</code>, and <code>ssl-key</code> settings under <code>[mysqld]</code> first.</p>
+<p>If these settings are absent, PXC searches the data directory for three files: <code>ca.pem</code>, <code>server-cert.pem</code>, and <code>server-key.pem</code>. PXC does not search the <code>[sst]</code> section for these files.</p>
+<p>The search produces one of two results:</p>
+<ul>
+<li>
+<p>PXC finds all three files: encryption configures automatically.</p>
+</li>
+<li>
+<p>PXC finds fewer than three files: PXC generates a fatal error and does not start.</p>
+</li>
+</ul>
+<p>This automatic search applies only to files in the data directory. After you move certificates to <code>/etc/mysql/certs/</code> or another custom path, set <code>ssl-ca</code>, <code>ssl-cert</code>, and <code>ssl-key</code> explicitly.</p>
+<h3 id="disable-automatic-encryption">Disable automatic encryption<a data-markdown-ignore class="headerlink" href="#disable-automatic-encryption" title="Permanent link">&para;</a></h3>
+<p>Disabling <code>pxc_encrypt_cluster_traffic</code> exposes replication traffic to interception on the network. Confirm that your network meets your security requirements before you disable this variable.</p>
+<p>To disable <code>pxc_encrypt_cluster_traffic</code>:</p>
+<ol>
+<li>
+<p>Stop the cluster.</p>
+</li>
+<li>
+<p>In the <code>[mysqld]</code> section of every node configuration file, set <code>pxc_encrypt_cluster_traffic=OFF</code>.</p>
+</li>
+<li>
+<p>Restart the cluster.</p>
+</li>
+</ol>
+<h2 id="configure-encryption-manually-per-channel">Configure encryption manually per channel<a data-markdown-ignore class="headerlink" href="#configure-encryption-manually-per-channel" title="Permanent link">&para;</a></h2>
+<p>Configure encryption manually when you need encryption on one channel only, or when different channels require different certificates. Every node must still use identical certificate files.</p>
+<p>Manual encryption settings are static. A change requires a full cluster restart.</p>
+<table>
+<thead>
+<tr>
+<th>Encryption type</th>
+<th>Covers</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><a href="#encrypt-sst-traffic">Encrypt SST traffic</a></td>
-<td>Encrypts <a href="glossary.html#sst">SST</a> traffic during full data copy from one cluster node (donor) to the joining node (joiner).</td>
+<td>Data copied from a donor node to a joiner node during SST.</td>
 </tr>
 <tr>
-<td><a href="#encrypt-replication-traffic">Encrypt replication traffic</a></td>
-<td>Encrypts all replication-related traffic within the cluster.</td>
-</tr>
-<tr>
-<td><a href="#encrypt-replicationist-traffic">Encrypt IST traffic</a></td>
-<td>Encrypts internal Percona XtraDB Cluster communication, including write-set replication, <a href="glossary.html#ist">IST</a>, and various service messages.</td>
+<td><a href="#encrypt-replication-and-ist-traffic">Encrypt replication and IST traffic</a></td>
+<td>Write-set replication, IST, and service messages over <code>gcomm</code>.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="encrypt-sst-traffic">Encrypt SST traffic<a data-markdown-ignore class="headerlink" href="#encrypt-sst-traffic" title="Permanent link">&para;</a></h3>
-<p>When a new node (JOINER) joins the cluster, a full copy of the existing data is required to synchronize with the cluster. This process, known as State Snapshot Transfer (SST), ensures the new node receives a complete and accurate dataset from an existing node (DONOR). SST is a critical operation in Percona XtraDB Cluster because nodes start with a consistent state, avoiding data mismatches or inconsistencies.</p>
-<p>To enable encryption during SST, administrators must configure the necessary settings in the cluster configuration file. When using the keyring_file plugin, encryption becomes mandatory. The system must transfer the keyring along with encrypted data files to ensure decryption. Without this step, the recipient node cannot access the transferred data.</p>
-<p>For more information, see <a href="state-snapshot-transfer.html#state-snapshot-transfer">State snapshot transfer</a>.</p>
-<p>The following options are to be set in <code>my.cnf</code> on all nodes:</p>
-<div class="language-text no-copy highlight"><pre><span></span><code>early-plugin-load=keyring_file.so
-keyring-file-data=/path/to/keyring/file
-</code></pre></div>
-<p>The cluster will not work if keyring configuration across nodes is
-different. Additionally, all nodes must use identical key and certificate
-files to maintain a secure and consistent encryption setup.</p>
-<h3 id="xtrabackup">xtrabackup<a data-markdown-ignore class="headerlink" href="#xtrabackup" title="Permanent link">&para;</a></h3>
-<p><code>xtrabackup-v2</code> is the default SST method and relies on Percona XtraBackup to transfer data securely between nodes. Like other SST methods, <code>wsrep_sst_method</code> is set in <code>my.cnf</code> before startup and can&rsquo;t be changed at runtime. For an alternative SST method that uses MySQL&rsquo;s native clone plugin instead of XtraBackup, see <a href="clone-sst.html">State Snapshot Transfer (SST) Method using Clone plugin</a>.</p>
-<p>Encryption for this method is controlled by the <code>encrypt</code> option:</p>
+<p>SST copies a full, consistent dataset from an existing node, the donor, to a new node, the joiner.</p>
+<p>This page covers encryption for the xtrabackup-v2 method. For the clone method, see <a href="clone-sst.html">State Snapshot Transfer (SST) Method using Clone plugin</a>.</p>
+<p>The <code>encrypt</code> option controls SST encryption:</p>
 <ul>
 <li>
-<p><code>encrypt=0</code> is the default setting, meaning encryption is disabled.</p>
+<p><code>encrypt=0</code>: disabled. This is the default value.</p>
 </li>
 <li>
-<p><code>encrypt=4</code> enables encryption using key and certificate files generated with OpenSSL. </p>
+<p><code>encrypt=4</code>: enabled, using key and certificate files that OpenSSL generates.</p>
 </li>
 </ul>
-<p>For details on creating custom encryption keys and certificates, see <a href="#generate-keys-and-certificates-manually">Generating Keys and Certificates Manually</a></p>
-<p>To enable encryption for SST using XtraBackup, define the paths to the key and certificate files in each node’s configuration under the [sst] section. This operation ensures secure data transfer between the donor and joiner nodes. Properly configured encryption prevents unauthorized access and maintains the integrity of the transferred data.</p>
+<p>Configure the <code>[sst]</code> section on every node:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="k">[sst]</span>
+<span class="na">encrypt</span><span class="o">=</span><span class="s">4</span>
+<span class="na">ssl-ca</span><span class="o">=</span><span class="s">/etc/mysql/certs/ca.pem</span>
+<span class="na">ssl-cert</span><span class="o">=</span><span class="s">/etc/mysql/certs/server-cert.pem</span>
+<span class="na">ssl-key</span><span class="o">=</span><span class="s">/etc/mysql/certs/server-key.pem</span>
+</code></pre></div>
+<p>For more information, see <a href="state-snapshot-transfer.html">State snapshot transfer</a>.</p>
+<h4 id="diffie-hellman-parameters">Diffie-Hellman parameters<a data-markdown-ignore class="headerlink" href="#diffie-hellman-parameters" title="Permanent link">&para;</a></h4>
+<p><code>xtrabackup-v2</code> is the default SST method and relies on Percona XtraBackup to transfer data securely between nodes. Like other SST methods, <code>wsrep_sst_method</code> is set in <code>my.cnf</code> before startup and can&rsquo;t be changed at runtime. For an alternative SST method that uses MySQL&rsquo;s native clone plugin instead of XtraBackup, see <a href="clone-sst.html">State Snapshot Transfer (SST) Method using Clone plugin</a>.</p>
+<p><code>socat</code> versions earlier than 1.7.3 default to 512-bit parameters, which do not meet this requirement.</p>
+<p>If PXC does not find a <code>dhparams.pem</code> file of sufficient length in the data directory during SST, PXC generates a 2048-bit file automatically. Generation can take several minutes and delays the joining node.</p>
+<p>To avoid this delay, generate <code>dhparams.pem</code> in advance. Place the file in the data directory before the node joins the cluster:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>dhparam<span class="w"> </span>-out<span class="w"> </span>/path/to/datadir/dhparams.pem<span class="w"> </span><span class="m">2048</span>
+</code></pre></div>
+<p>For more information, see <a href="https://www.percona.com/blog/percona-xtradb-cluster-dh-key-too-small-error-during-an-sst-using-ssl/">PXC: dh key too small error during an SST using SSL</a>.</p>
+<h4 id="encryption-with-the-component-keyring">Encryption with the component keyring<a data-markdown-ignore class="headerlink" href="#encryption-with-the-component-keyring" title="Permanent link">&para;</a></h4>
+<p>If you encrypt data at rest with a keyring, SST encryption becomes mandatory. PXC transfers the keyring together with the encrypted data files, so the joining node can decrypt them.</p>
+<p>Percona Server for MySQL 8.4 does not support the legacy <code>keyring_file</code> plugin. Use the <code>component_keyring_file</code> component instead, loaded through a manifest file rather than <code>early-plugin-load</code>.</p>
+<p>For the full setup procedure, see the following pages in the Percona Server for MySQL documentation:</p>
+<ul>
+<li>
+<p><a href="https://docs.percona.com/percona-server/8.4/keyring-components-plugins-overview.html">Keyring components overview</a></p>
+</li>
+<li>
+<p><a href="https://docs.percona.com/percona-server/8.4/quickstart-component-keyring.html">Get started with component keyring</a></p>
+</li>
+</ul>
+<p>Percona recommends the same keyring setup on every node. Nodes can use different keyring components, for example <code>component_keyring_file</code> on one node and <code>component_keyring_vault</code> on another.</p>
 <div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>All nodes must use identical key and certificate files to ensure a consistent security setup.</p>
+<p class="admonition-title">PXC does not replicate the keyring file</p>
+<p>Galera replicates metadata and transactional state, not the keyring file itself. Copy the keyring file to every node manually, over a secure channel.</p>
 </div>
-<p>An example configuration in <code>my.cnf</code>:</p>
-<div class="language-text no-copy highlight"><pre><span></span><code>[sst]
-encrypt=4
-ssl-ca=/etc/mysql/certs/ca.pem
-ssl-cert=/etc/mysql/certs/server-cert.pem
-ssl-key=/etc/mysql/certs/server-key.pem
-</code></pre></div>
-<p>SSL clients require DH parameters to be at least 1024 bits, due to the <a href="https://en.wikipedia.org/wiki/Logjam_(computer_security)">logjam vulnerability <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.
-However, versions of <code>socat</code> earlier than 1.7.3 use 512-bit parameters.
-If a <code>dhparams.pem</code> file of the required length is not found during SST in the data directory, a 2048-bit file is generated, which can take several minutes.</p>
-<p>To avoid this delay, create the <code>dhparams.pem</code> file manually and place the file in the data directory before joining the node to the cluster.</p>
-<p>An example command to generate the <code>dhparams.pem</code> file:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>dhparam<span class="w"> </span>-out<span class="w"> </span>/path/to/datadir/dhparams.pem<span class="w"> </span><span class="m">2048</span>
-</code></pre></div>
-<p>For more information, see <a href="https://www.percona.com/blog/percona-xtradb-cluster-dh-key-too-small-error-during-an-sst-using-ssl/">Percona XtraDB Cluster: “dh key too small” error during an SST using SSL <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
 <h3 id="clone">clone<a data-markdown-ignore class="headerlink" href="#clone" title="Permanent link">&para;</a></h3>
 <p>Clone SST uses MySQL&rsquo;s native clone plugin rather than XtraBackup, so it doesn&rsquo;t use the <code>[sst]</code> section <code>encrypt</code> option described in <a href="#xtrabackup">xtrabackup</a>. Instead, encryption relies on the standard MySQL SSL settings under <code>[mysqld]</code>/<code>[client]</code>, or on a set of variables specific to the Clone SST process.</p>
 <p>Configure encryption using the shared MySQL SSL settings:</p>
@@ -3917,33 +3856,31 @@ If a <code>dhparams.pem</code> file of the required length is not found during S
 <p>All nodes must use identical key and certificate files to ensure a consistent security setup.</p>
 <p>For full configuration details, see <a href="clone-sst.html">State Snapshot Transfer (SST) Method using Clone plugin</a>.</p>
 <h3 id="encrypt-replicationist-traffic">Encrypt replication/IST traffic<a data-markdown-ignore class="headerlink" href="#encrypt-replicationist-traffic" title="Permanent link">&para;</a></h3>
-<p>Replication traffic in Percona XtraDB Cluster consists of the following key components:</p>
+<p>Replication traffic includes three components:</p>
 <table>
 <thead>
 <tr>
-<th>Feature</th>
+<th>Component</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Write-set replication</td>
-<td>The cluster continuously replicates transactions from one node to all other nodes, ensuring data consistency across the system.</td>
+<td>Continuous replication of transactions to every node.</td>
 </tr>
 <tr>
 <td>Incremental State Transfer (IST)</td>
-<td>Transfers only missing transactions from the donor node to the joining node, reducing overhead.</td>
+<td>Transactions that a joining node is missing. IST transfers less data than a full SST.</td>
 </tr>
 <tr>
 <td>Service messages</td>
-<td>Synchronization signals exchanged between nodes to maintain cluster consistency.</td>
+<td>Signals that maintain cluster consistency between nodes.</td>
 </tr>
 </tbody>
 </table>
-<p>All replication traffic passes through the <code>gcomm</code> communication channel. Encrypting this channel secures <a href="glossary.html#ist">IST traffic</a>,
-write-set replication, and service messages ensuring confidentiality and integrity. IST uses a separate channel, so administrators must configure both channels with the same encryption parameters.</p>
-<p>To enable encryption for all these processes,
-define the paths to the key, specify the paths to the key, certificate, and certificate authority files using the appropriate <a href="wsrep-provider-index.html">wsrep provider options</a>:</p>
+<p>All three components use the <code>gcomm</code> communication channel. IST uses a separate connection from write-set replication and service messages. Configure both connections with the same encryption parameters.</p>
+<p>Configure encryption with three <a href="wsrep-provider-index.html">wsrep provider options</a>, set through <a href="wsrep-system-index.html#wsrep_provider_options"><code>wsrep_provider_options</code></a>:</p>
 <ul>
 <li>
 <p><a href="wsrep-provider-index.html#socketssl_ca"><code>socket.ssl_ca</code></a></p>
@@ -3955,267 +3892,220 @@ define the paths to the key, specify the paths to the key, certificate, and cert
 <p><a href="wsrep-provider-index.html#socketssl_key"><code>socket.ssl_key</code></a></p>
 </li>
 </ul>
-<p>To configure these encryption settings, define the required parameters in the configuration file using the <a href="wsrep-system-index.html#wsrep_provider_options"><code>wsrep_provider_options</code></a> variable. This ensures secure replication traffic across the cluster.</p>
-<div class="language-shell highlight"><pre><span></span><code><span class="nv">wsrep_provider_options</span><span class="o">=</span><span class="s2">"socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"</span>
+<div class="language-ini highlight"><pre><span></span><code><span class="na">wsrep_provider_options</span><span class="o">=</span><span class="s">"socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"</span>
 </code></pre></div>
-<p>All nodes must share the same key and certificate files to maintain a secure and consistent encryption setup. Ideally, use the same files configured for <a href="#encrypt-client-server-communication">Encrypt client-server</a> communication to simplify management and ensure compatibility across the cluster.</p>
-<p>Check <a href="#upgrade-certificates">upgrade-certificate</a> section on how to upgrade existing certificates.</p>
+<p>Where possible, reuse the certificate files that you configured for <a href="#encrypt-client-server-communication">client-server communication</a>.</p>
+<p>To upgrade these certificates without downtime, see <a href="#upgrade-certificates">Upgrade certificates</a>.</p>
 <h2 id="generate-keys-and-certificates-manually">Generate keys and certificates manually<a data-markdown-ignore class="headerlink" href="#generate-keys-and-certificates-manually" title="Permanent link">&para;</a></h2>
-<p>The server automatically generates default key and certificate files and stores them in the data directory during initialization. Administrators can create new sets of key and certificate files to replace the default ones, tailoring security settings to specific encryption requirements.</p>
+<p>MySQL generates a default key and certificate set in the data directory during initialization. For production, generate your own set instead.</p>
 <table>
 <thead>
 <tr>
-<th>Key and Certificate Type</th>
+<th>Key or certificate</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Certificate Authority (CA) key and certificate</td>
-<td>Signs the server and client certificates to ensure authentication and trust.</td>
+<td>Signs server and client certificates to establish trust.</td>
 </tr>
 <tr>
 <td>Server key and certificate</td>
-<td>Secures database server activity and encrypts write-set replication traffic within the cluster.</td>
-</tr>
-<tr>
-<td>Client key and certificate</td>
-<td>Encrypts client communication traffic to protect interactions with the database.</td>
-</tr>
-</tbody>
-</table>
-<p>Generate the required key and certificate files using OpenSSL to ensure secure encryption.</p>
-<p>The <code>Common Name</code> value assigned to the server and client keys and certificates must be unique and different from the value used for the Certificate Authority (CA) certificate. This distinction helps maintain proper authentication and prevents conflicts in identity verification.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div data-markdown-ignore class="tabbed-labels"><label for="__tabbed_1_1">Generate CA key and certificate</label><label for="__tabbed_1_2">Generate server key and certificate</label><label for="__tabbed_1_3">Generate client key and certificate</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>The Certificate Authority is used to verify the signature on certificates. These commands generate a Certificate Authority (CA) key and certificate:</p>
-<ol>
-<li>
-<p>Generate the CA key file:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>genrsa<span class="w"> </span><span class="m">2048</span><span class="w"> </span>&gt;<span class="w"> </span>ca-key.pem
-</code></pre></div>
-<p>The command generates a 2048-bit RSA private key and saves the key to <code>ca-key.pem</code>. This key is essential for signing certificates.</p>
-</li>
-<li>
-<p>Generate the CA certificate file:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-x509<span class="w"> </span>-nodes<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span>
-<span class="w">    </span>-key<span class="w"> </span>ca-key.pem<span class="w"> </span>-out<span class="w"> </span>ca.pem
-</code></pre></div>
-<p>The command does the following:</p>
-<ul>
-<li>
-<p>Generates a self-signed CA certificate valid for 3600 days.</p>
-</li>
-<li>
-<p>Uses the previously created private key (ca-key.pem).</p>
-</li>
-<li>
-<p>Ensures the private key is not encrypted with the <code>-nodes</code> flag.</p>
-</li>
-<li>
-<p>Outputs the certificate to ca.pem.</p>
-</li>
-</ul>
-</li>
-</ol>
-<p>This CA certificate can then be used to sign other certificates for secure authentication within a system.</p>
-</div>
-<div class="tabbed-block">
-<ol>
-<li>
-<p>Generate a new RSA key pair and certificate request:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server-req.pem
-</code></pre></div>
-<p>The command does the following:</p>
-<ul>
-<li>
-<p>Creates a 2048-bit RSA private key (server-key.pem).</p>
-</li>
-<li>
-<p>Generates a certificate signing request (CSR) (server-req.pem).</p>
-</li>
-<li>
-<p><code>-days 3600</code> sets the certificate validity period to 3600 days.</p>
-</li>
-<li>
-<p><code>-nodes</code> ensures the private key remains unencrypted.</p>
-</li>
-</ul>
-</li>
-<li>
-<p>This command reads an RSA private key from the <code>server-key.pem</code> file, processes the key, and then writes the processed key back to the same file, removing the passphrase.</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server-key.pem
-</code></pre></div>
-</li>
-<li>
-<p>This command generates a signed certificate from a CSR using a specified CA certificate and its corresponding private key. The command also sets a defined validity period and serial number for the new certificate.</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>server-req.pem<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-CA<span class="w"> </span>ca.pem<span class="w"> </span>-CAkey<span class="w"> </span>ca-key.pem<span class="w"> </span>-set_serial<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-out<span class="w"> </span>server-cert.pem
-</code></pre></div>
-<p>The command does the following:</p>
-<ul>
-<li>
-<p>Processes a certificate signing request (CSR) from the <code>server-req.pem</code> file.</p>
-</li>
-<li>
-<p>Sets the generated certificate&rsquo;s validity period to 3600 days, using the <code>-days 3600</code> option.</p>
-</li>
-<li>
-<p>Specifies the Certificate Authority (CA) certificate, <code>ca.pem</code>, to sign the CSR with the -CA <code>ca.pem</code> option.</p>
-</li>
-<li>
-<p>Provides the CA certificate&rsquo;s private key, <code>ca-key.pem</code>, for signing the CSR using the -CAkey <code>ca-key.pem</code> option.</p>
-</li>
-<li>
-<p>Assigns a serial number of <code>01</code> to the newly created certificate using the <code>-set_serial 01</code> option.</p>
-</li>
-<li>
-<p>Writes the resulting signed certificate to the <code>server-cert.pem</code> file, using the -out <code>server-cert.pem</code> option.</p>
-</li>
-</ul>
-</li>
-</ol>
-</div>
-<div class="tabbed-block">
-<ol>
-<li>
-<p>Generate the client key file:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>client-key.pem<span class="w"> </span>-out<span class="w"> </span>client-req.pem
-</code></pre></div>
-<p>The command does the following:</p>
-<ul>
-<li>
-<p>Creates a 2048-bit RSA private key (server-key.pem).</p>
-</li>
-<li>
-<p>Generates a certificate signing request (CSR) (server-req.pem).</p>
-</li>
-<li>
-<p><code>-days</code> 3600 sets the certificate validity period to 3600 days.</p>
-</li>
-<li>
-<p><code>-nodes</code> ensures the private key remains unencrypted.</p>
-</li>
-</ul>
-</li>
-<li>
-<p>Remove the passphrase:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>client-key.pem<span class="w"> </span>-out<span class="w"> </span>client-key.pem
-</code></pre></div>
-<p>The command ensures the private key (server-key.pem) is stored without a passphrase.</p>
-</li>
-<li>
-<p>Sign the certificate request using the CA certificate and key:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>client-req.pem<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>-CA<span class="w"> </span>ca.pem<span class="w"> </span>-CAkey<span class="w"> </span>ca-key.pem<span class="w"> </span>-set_serial<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="se">\</span>
-<span class="w">   </span>-out<span class="w"> </span>client-cert.pem
-</code></pre></div>
-</li>
-</ol>
-<p>The command does the following:</p>
-<ul>
-<li>
-<p>Signs the CSR (server-req.pem) using the CA certificate (ca.pem) and CA key (ca-key.pem).</p>
-</li>
-<li>
-<p>Generates a server certificate (server-cert.pem) valid for 3600 days.</p>
-</li>
-<li>
-<p>Assigns a serial number (01) to the certificate. </p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<h3 id="verify-certificates">Verify certificates<a data-markdown-ignore class="headerlink" href="#verify-certificates" title="Permanent link">&para;</a></h3>
-<p>To check whether the server and client certificates are properly signed by the Certificate Authority (CA) certificate, run the following command:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>verify<span class="w"> </span>-CAfile<span class="w"> </span>ca.pem<span class="w"> </span>server-cert.pem<span class="w"> </span>client-cert.pem
-</code></pre></div>
-<p>This command verifies that the server and client certificates are valid and trusted by the specified CA certificate (<code>ca.pem</code>). If the certificates are correctly signed, OpenSSL returns a confirmation message;<br />
-otherwise, error details indicate issues with the certificate chain.</p>
-<div class="language-text no-copy highlight"><pre><span></span><code>server-cert.pem: OK
-client-cert.pem: OK
-</code></pre></div>
-<h3 id="failed-validation-caused-by-matching-cn">Failed validation caused by matching CN<a data-markdown-ignore class="headerlink" href="#failed-validation-caused-by-matching-cn" title="Permanent link">&para;</a></h3>
-<p>An SSL configuration may fail if the certificate and CA files share the same attributes. To verify whether this is causing the issue, run the following openssl command and check that the CN field differs between the <code>Subject</code> and <code>Issuer</code> lines.</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>server-cert.pem<span class="w"> </span>-text<span class="w"> </span>-noout
-</code></pre></div>
-<p><strong>Incorrect values</strong></p>
-<div class="language-text no-copy highlight"><pre><span></span><code>Certificate:
-Data:
-Version: 1 (0x0)
-Serial Number: 1 (0x1)
-Signature Algorithm: sha256WithRSAEncryption
-Issuer: CN=www.percona.com, O=Database Performance., C=US
-...
-Subject: CN=www.percona.com, O=Database Performance., C=AU
-...
-</code></pre></div>
-<p>To obtain a more compact output run <code>openssl</code> specifying <code>-subject</code> and <code>-issuer</code> parameters:</p>
-<div class="language-shell highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>server-cert.pem<span class="w"> </span>-subject<span class="w"> </span>-issuer<span class="w"> </span>-noout
-</code></pre></div>
-<details class="example">
-<summary>Expected output</summary>
-<div class="language-text no-copy highlight"><pre><span></span><code>subject= /CN=www.percona.com/O=Database Performance./C=AU
-issuer= /CN=www.percona.com/O=Database Performance./C=US
-</code></pre></div>
-</details>
-<h3 id="deploy-keys-and-certificates">Deploy keys and certificates<a data-markdown-ignore class="headerlink" href="#deploy-keys-and-certificates" title="Permanent link">&para;</a></h3>
-<p>Use <code>scp</code> or <code>sftp</code> to send key and certificate files to each node securely. <br />
-Store files in <code>/etc/mysql/certs/</code> or another accessible location.  <br />
-Set permissions to limit access, ensuring only <code>mysqld</code> has read rights.   </p>
-<p>The following files are required:</p>
-<table>
-<thead>
-<tr>
-<th>File Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Certificate Authority certificate (<code>ca.pem</code>)</td>
-<td>Verifies signatures to authenticate and establish trust.</td>
-</tr>
-<tr>
-<td>Server key and certificate (<code>server-key.pem</code>, <code>server-cert.pem</code>)</td>
 <td>Secures database server activity and encrypts write-set replication traffic.</td>
 </tr>
 <tr>
-<td>Client key and certificate (<code>client-key.pem</code>, <code>client-cert.pem</code>)</td>
-<td>Requires usage only if the node functions as a MySQL client, such as during SST using <code>mysqldump</code>.</td>
+<td>Client key and certificate</td>
+<td>Encrypts client connections to the database.</td>
 </tr>
 </tbody>
 </table>
-<p>Refer to the <a href="#upgrade-certificates">Upgrade certificates</a> section for details on upgrading certificates when needed.</p>
-<h3 id="upgrade-certificates">Upgrade certificates<a data-markdown-ignore class="headerlink" href="#upgrade-certificates" title="Permanent link">&para;</a></h3>
-<p>The following procedure outlines the steps to upgrade certificates used for securing replication traffic when operating with two nodes in the cluster.</p>
+<p>The Common Name (CN) on the server certificate and the client certificate must be unique. Each CN must differ from the CN on the CA certificate. A matching CN can cause certificate validation to fail. See <a href="#failed-validation-caused-by-matching-cn">Failed validation caused by matching CN</a>.</p>
+<h3 id="generate-the-ca-key-and-certificate">Generate the CA key and certificate<a data-markdown-ignore class="headerlink" href="#generate-the-ca-key-and-certificate" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
-<p>Restart the first node with the <a href="wsrep-provider-index.html#socketssl_ca"><code>socket.ssl_ca</code></a> option set to a combination of the the old and new certificates in a single file.</p>
-<p>For example, you can merge contents of <code>old-ca.pem</code>
-and <code>new-ca.pem</code> into <code>upgrade-ca.pem</code> as follows:</p>
-<div class="language-shell highlight"><pre><span></span><code>cat<span class="w"> </span>old-ca.pem<span class="w"> </span>&gt;<span class="w"> </span>upgrade-ca.pem<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<p>Generate the CA private key:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>genrsa<span class="w"> </span><span class="m">2048</span><span class="w"> </span>&gt;<span class="w"> </span>ca-key.pem
+</code></pre></div>
+<p>This command generates a 2048-bit RSA private key and saves the key to <code>ca-key.pem</code>. This key signs every other certificate.</p>
+</li>
+<li>
+<p>Generate the self-signed CA certificate:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-x509<span class="w"> </span>-nodes<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-key<span class="w"> </span>ca-key.pem<span class="w"> </span>-out<span class="w"> </span>ca.pem
+</code></pre></div>
+<p>This command produces the following results:</p>
+<ul>
+<li>
+<p>Creates a self-signed CA certificate valid for 3600 days.</p>
+</li>
+<li>
+<p>Uses the private key from step 1, <code>ca-key.pem</code>.</p>
+</li>
+<li>
+<p>Leaves the private key unencrypted, with the <code>-nodes</code> flag.</p>
+</li>
+<li>
+<p>Writes the certificate to <code>ca.pem</code>.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="generate-the-server-key-and-certificate">Generate the server key and certificate<a data-markdown-ignore class="headerlink" href="#generate-the-server-key-and-certificate" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Generate a private key and a certificate signing request (CSR):</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server-req.pem
+</code></pre></div>
+<p>This command produces the following results:</p>
+<ul>
+<li>
+<p>Creates a 2048-bit RSA private key, <code>server-key.pem</code>.</p>
+</li>
+<li>
+<p>Generates a CSR, <code>server-req.pem</code>.</p>
+</li>
+<li>
+<p>Sets the certificate validity period to 3600 days, with <code>-days 3600</code>.</p>
+</li>
+<li>
+<p>Leaves the private key unencrypted, with <code>-nodes</code>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Remove the passphrase from the key:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server-key.pem
+</code></pre></div>
+<p>This command reads the private key from <code>server-key.pem</code> and writes the key back to the same file, without a passphrase.</p>
+</li>
+<li>
+<p>Sign the CSR with the CA certificate and key:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>server-req.pem<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-CA<span class="w"> </span>ca.pem<span class="w"> </span>-CAkey<span class="w"> </span>ca-key.pem<span class="w"> </span>-set_serial<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-out<span class="w"> </span>server-cert.pem
+</code></pre></div>
+<p>This command produces the following results:</p>
+<ul>
+<li>
+<p>Signs the CSR, <code>server-req.pem</code>, with <code>ca.pem</code> and <code>ca-key.pem</code>.</p>
+</li>
+<li>
+<p>Sets the validity period to 3600 days.</p>
+</li>
+<li>
+<p>Assigns the serial number <code>01</code> to the certificate.</p>
+</li>
+<li>
+<p>Writes the signed certificate to <code>server-cert.pem</code>.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="generate-the-client-key-and-certificate">Generate the client key and certificate<a data-markdown-ignore class="headerlink" href="#generate-the-client-key-and-certificate" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Generate a private key and a CSR:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>client-key.pem<span class="w"> </span>-out<span class="w"> </span>client-req.pem
+</code></pre></div>
+<p>This command produces the following results:</p>
+<ul>
+<li>
+<p>Creates a 2048-bit RSA private key, <code>client-key.pem</code>.</p>
+</li>
+<li>
+<p>Generates a CSR, <code>client-req.pem</code>.</p>
+</li>
+<li>
+<p>Sets the certificate validity period to 3600 days, with <code>-days 3600</code>.</p>
+</li>
+<li>
+<p>Leaves the private key unencrypted, with <code>-nodes</code>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Remove the passphrase from the key:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>client-key.pem<span class="w"> </span>-out<span class="w"> </span>client-key.pem
+</code></pre></div>
+<p>This command stores the private key, <code>client-key.pem</code>, without a passphrase.</p>
+</li>
+<li>
+<p>Sign the CSR with the CA certificate and key:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>client-req.pem<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-CA<span class="w"> </span>ca.pem<span class="w"> </span>-CAkey<span class="w"> </span>ca-key.pem<span class="w"> </span>-set_serial<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-out<span class="w"> </span>client-cert.pem
+</code></pre></div>
+<p>This command produces the following results:</p>
+<ul>
+<li>
+<p>Signs the CSR, <code>client-req.pem</code>, with <code>ca.pem</code> and <code>ca-key.pem</code>.</p>
+</li>
+<li>
+<p>Generates a client certificate, <code>client-cert.pem</code>, valid for 3600 days.</p>
+</li>
+<li>
+<p>Assigns the serial number <code>01</code> to the certificate.</p>
+</li>
+</ul>
+</li>
+</ol>
+<h3 id="verify-certificates">Verify certificates<a data-markdown-ignore class="headerlink" href="#verify-certificates" title="Permanent link">&para;</a></h3>
+<p>To confirm that the CA certificate signed the server and client certificates, run:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>verify<span class="w"> </span>-CAfile<span class="w"> </span>ca.pem<span class="w"> </span>server-cert.pem<span class="w"> </span>client-cert.pem
+</code></pre></div>
+<p>A valid certificate chain produces this output:</p>
+<div class="language-text highlight"><pre><span></span><code>server-cert.pem: OK
+client-cert.pem: OK
+</code></pre></div>
+<p>Any other output indicates a problem with the certificate chain.</p>
+<h3 id="failed-validation-caused-by-matching-cn">Failed validation caused by matching CN<a data-markdown-ignore class="headerlink" href="#failed-validation-caused-by-matching-cn" title="Permanent link">&para;</a></h3>
+<p>SSL configuration can fail when the certificate and the CA share the same subject attributes.</p>
+<p>To check for this issue, compare the <code>Subject</code> and <code>Issuer</code> lines:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>server-cert.pem<span class="w"> </span>-text<span class="w"> </span>-noout
+</code></pre></div>
+<p>Incorrect output, where <code>Subject</code> and <code>Issuer</code> use the same CN:</p>
+<div class="language-text highlight"><pre><span></span><code>Issuer: CN=www.percona.com, O=Database Performance., C=US
+Subject: CN=www.percona.com, O=Database Performance., C=AU
+</code></pre></div>
+<p>For a compact view, run:</p>
+<div class="language-bash highlight"><pre><span></span><code>openssl<span class="w"> </span>x509<span class="w"> </span>-in<span class="w"> </span>server-cert.pem<span class="w"> </span>-subject<span class="w"> </span>-issuer<span class="w"> </span>-noout
+</code></pre></div>
+<p>Expected output, where the CN or another attribute, for example <code>C</code>, differs between <code>subject</code> and <code>issuer</code>:</p>
+<div class="language-text highlight"><pre><span></span><code>subject= /CN=www.percona.com/O=Database Performance./C=AU
+issuer= /CN=www.percona.com/O=Database Performance./C=US
+</code></pre></div>
+<h3 id="deploy-keys-and-certificates">Deploy keys and certificates<a data-markdown-ignore class="headerlink" href="#deploy-keys-and-certificates" title="Permanent link">&para;</a></h3>
+<p>Transfer key and certificate files to every node with <code>scp</code> or <code>sftp</code>.</p>
+<p>Store the files in <code>/etc/mysql/certs/</code>, or another location that you use consistently across every node. Set permissions so only <code>mysqld</code> can read the files:</p>
+<div class="language-bash highlight"><pre><span></span><code>chown<span class="w"> </span>-R<span class="w"> </span>mysql:mysql<span class="w"> </span>/etc/mysql/certs
+chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/etc/mysql/certs/*-key.pem
+</code></pre></div>
+<h3 id="upgrade-certificates">Upgrade certificates<a data-markdown-ignore class="headerlink" href="#upgrade-certificates" title="Permanent link">&para;</a></h3>
+<p>To upgrade replication certificates on a running two-node cluster without downtime:</p>
+<ol>
+<li>
+<p>Restart the first node with <a href="wsrep-provider-index.html#socketssl_ca"><code>socket.ssl_ca</code></a> set to a file that combines the old and new CA certificates.</p>
+<p>To merge <code>old-ca.pem</code> and <code>new-ca.pem</code> into <code>upgrade-ca.pem</code>, run:</p>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>old-ca.pem<span class="w"> </span>&gt;<span class="w"> </span>upgrade-ca.pem<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
 cat<span class="w"> </span>new-ca.pem<span class="w"> </span>&gt;&gt;<span class="w"> </span>upgrade-ca.pem
 </code></pre></div>
-<p>Set the <a href="wsrep-system-index.html#index-of-wsrep-system-variables"><code>wsrep_provider_options</code></a> variable as follows:</p>
-<div class="language-shell highlight"><pre><span></span><code><span class="nv">wsrep_provider_options</span><span class="o">=</span><span class="s2">"socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/upgrade-ca.pem;socket.ssl_cert=/etc/mysql/certs/old-cert.pem;socket.ssl_key=/etc/mysql/certs/old-key.pem"</span>
+<p>Set <code>wsrep_provider_options</code> as follows:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="na">wsrep_provider_options</span><span class="o">=</span><span class="s">"socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/upgrade-ca.pem;socket.ssl_cert=/etc/mysql/certs/old-cert.pem;socket.ssl_key=/etc/mysql/certs/old-key.pem"</span>
 </code></pre></div>
 </li>
 <li>
-<p>Restart the second node with the <a href="wsrep-provider-index.html#socketssl_ca"><code>socket.ssl_ca</code></a>, <a href="wsrep-provider-index.html#socketssl_cert"><code>socket.ssl_cert</code></a>, and <a href="wsrep-provider-index.html#socketssl_cert"><code>socket.ssl_key</code></a> options set to the corresponding new certificate files.</p>
-<div class="language-shell highlight"><pre><span></span><code><span class="nv">wsrep_provider_options</span><span class="o">=</span><span class="s2">"socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/new-ca.pem;socket.ssl_cert=/etc/mysql/certs/new-cert.pem;socket.ssl_key=/etc/mysql/certs/new-key.pem"</span>
+<p>Restart the second node with <a href="wsrep-provider-index.html#socketssl_ca"><code>socket.ssl_ca</code></a>, <a href="wsrep-provider-index.html#socketssl_cert"><code>socket.ssl_cert</code></a>, and <a href="wsrep-provider-index.html#socketssl_key"><code>socket.ssl_key</code></a> set to the new certificate files:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="na">wsrep_provider_options</span><span class="o">=</span><span class="s">"socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/new-ca.pem;socket.ssl_cert=/etc/mysql/certs/new-cert.pem;socket.ssl_key=/etc/mysql/certs/new-key.pem"</span>
 </code></pre></div>
 </li>
 <li>
-<p>Restart the first node with the new certificate files, as in the previous step.</p>
+<p>Restart the first node again, with the new certificate files from step 2.</p>
 </li>
 <li>
-<p>You can remove the old certificate files.</p>
+<p>Remove the old certificate files.</p>
 </li>
 </ol>
 
@@ -4240,7 +4130,7 @@ cat<span class="w"> </span>new-ca.pem<span class="w"> </span>&gt;&gt;<span class
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 31, 2026 09:40:41 UTC">August 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 15:24:42 UTC">December 3, 2026</span>
   </span>
 
     
@@ -4344,8 +4234,6 @@ cat<span class="w"> </span>new-ca.pem<span class="w"> </span>&gt;&gt;<span class
     
    
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
-      
-        <script src="js/print-site.js"></script>
       
         <script src="js/version-select.js"></script>
       
