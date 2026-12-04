@@ -69,6 +69,8 @@ This document provides detailed information about the cluster status variables. 
 | `wsrep_local_index`          | Node's position in cluster                                   | [`wsrep_local_index`](#wsrep_local_index)                   |
 | `wsrep_local_recv_queue`     | Current length of receive queue                              | [`wsrep_local_recv_queue`](#wsrep_local_recv_queue)         |
 | `wsrep_local_recv_queue_avg` | Average length of receive queue                              | [`wsrep_local_recv_queue_avg`](#wsrep_local_recv_queue_avg) |
+| `wsrep_local_recv_queue_max` | Largest length of receive queue since last `FLUSH STATUS`    | [`wsrep_local_recv_queue_max`](#wsrep_local_recv_queue_max) |
+| `wsrep_local_recv_queue_min` | Smallest length of receive queue since last `FLUSH STATUS`   | [`wsrep_local_recv_queue_min`](#wsrep_local_recv_queue_min) |
 | `wsrep_local_replays`        | Number of transaction replays                                | [`wsrep_local_replays`](#wsrep_local_replays)               |
 | `wsrep_local_send_queue`     | Current length of send queue                                 | [`wsrep_local_send_queue`](#wsrep_local_send_queue)         |
 | `wsrep_local_send_queue_avg` | Average length of send queue                                 | [`wsrep_local_send_queue_avg`](#wsrep_local_send_queue_avg) |
@@ -587,8 +589,25 @@ Node’s index in the cluster.
 
 ### `wsrep_local_recv_queue`
 
-Current length of the receive queue (that is, the number of writesets waiting
-to be applied).
+The number of messages that wait in the node's receive queue for an applier thread.
+
+* Counted: write sets replicated by other nodes. The queue also holds other cluster messages the node must process, such as configuration (membership) changes. Most of the time almost all of them are write sets.
+
+* Not counted:
+
+    * Write sets that applier threads take from the queue and apply. An applier thread removes a write set from the queue as soon as the thread takes that write set. The removal happens before the thread applies the write set. Each applier thread holds at most one write set. Therefore, the node does not count up to `wsrep_applier_threads` write sets that applier threads apply.
+
+    * Transactions from this node's own clients.
+
+    * Write sets applied during IST.
+
+* Write sets received but not yet applied ≤ `wsrep_local_recv_queue` + `wsrep_applier_threads`.
+
+* Flow control uses this same count. The node asks the cluster to pause when the count exceeds the flow-control limit (`gcs.fc_limit`). The cluster size scales the limit, unless you set `gcs.fc_single_primary`.
+
+* Example: four applier threads and seven write sets received but not applied. Each of the four applier threads applies one write set. Three write sets wait in the queue. Then `wsrep_local_recv_queue` is three. With a single write set that an applier thread applies, `wsrep_local_recv_queue` is zero.
+
+To see how far a node is behind, compare `wsrep_last_committed` across nodes. Do not rely on `wsrep_local_recv_queue` alone.
 
 !!! admonition "See also"
 
@@ -596,14 +615,23 @@ to be applied).
 
 ### `wsrep_local_recv_queue_avg`
 
-Average length of the receive queue since the last status query. When this
-number is bigger than `0` this means node can’t apply writesets as fast as
-they are received. This could be a sign that the node is overloaded and it may
-cause replication throttling.
+The average length of the receive queue that messages find when they arrive. The period starts at the last `FLUSH STATUS` or at node startup. Each time a message joins the queue, the node records the number of messages already in the queue. The variable is the average of these recorded numbers. The node does not average the recorded numbers over time. A status query does not reset the variable. Only `FLUSH STATUS` resets the variable. The value is zero if no message arrives after the reset.
+
+Example: after `FLUSH STATUS`, three messages arrive. The first finds the queue empty (zero messages). The second finds one message. Then an applier thread takes one message. The third finds one message. Then `wsrep_local_recv_queue_avg` = `(0 + 1 + 1) / 3` ≈ 0.67.
+
+A value much greater than zero means that messages often arrive while earlier messages wait for an applier thread. The node does not apply write sets as fast as they arrive. The value excludes write sets that an applier thread applies. With several applier threads, the value can be zero while all applier threads are busy.
 
 !!! admonition "See also"
 
     [`Galera status variable: wsrep_local_recv_queue_avg` :octicons-link-external-16:](https://mariadb.com/docs/galera-cluster/reference/galera-cluster-status-variables/#wsrep_local_recv_queue_avg)
+
+### `wsrep_local_recv_queue_max`
+
+The largest value of `wsrep_local_recv_queue` since the last `FLUSH STATUS` or since node startup. The node checks the value each time a message joins the queue. The `FLUSH STATUS` statement sets this variable to the value of `wsrep_local_recv_queue` at that time.
+
+### `wsrep_local_recv_queue_min`
+
+The smallest value of `wsrep_local_recv_queue` since the last `FLUSH STATUS`. The node checks the value each time an applier thread takes a message from the queue. The value starts at zero when the node starts. The value can only decrease. The value is zero until the first `FLUSH STATUS`. The `FLUSH STATUS` statement sets this variable to the value of `wsrep_local_recv_queue` at that time.
 
 ### `wsrep_local_replays`
 
