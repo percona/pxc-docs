@@ -589,13 +589,13 @@ Node’s index in the cluster.
 
 ### `wsrep_local_recv_queue`
 
-The number of messages in the node's receive queue that no applier thread has taken yet.
+The number of messages that wait in the node's receive queue for an applier thread.
 
-* Counted: write sets replicated by other nodes, plus other cluster messages the node must process, such as configuration (membership) changes. Most of the time almost all of them are write sets.
+* Counted: write sets replicated by other nodes. The queue also holds other cluster messages the node must process, such as configuration (membership) changes. Most of the time almost all of them are write sets.
 
 * Not counted:
 
-    * Write sets that applier threads have taken from the queue and are applying. An applier thread removes a write set from the queue as soon as it takes it, before applying it. Each applier thread holds at most one write set, so up to `wsrep_applier_threads` write sets are being applied and not counted.
+    * Write sets that applier threads take from the queue and apply. An applier thread removes a write set from the queue as soon as the thread takes that write set. The removal happens before the thread applies the write set. Each applier thread holds at most one write set. Therefore, the node does not count up to `wsrep_applier_threads` write sets that applier threads apply.
 
     * Transactions from this node's own clients.
 
@@ -603,11 +603,11 @@ The number of messages in the node's receive queue that no applier thread has ta
 
 * Write sets received but not yet applied ≤ `wsrep_local_recv_queue` + `wsrep_applier_threads`.
 
-* Flow control uses this same count: the node asks the cluster to pause when it goes over the flow-control limit (`gcs.fc_limit`, scaled by cluster size unless `gcs.fc_single_primary` is set).
+* Flow control uses this same count. The node asks the cluster to pause when the count exceeds the flow-control limit (`gcs.fc_limit`). The cluster size scales the limit, unless you set `gcs.fc_single_primary`.
 
-* Example: 4 applier threads and 7 write sets received but not applied. If 4 applier threads are each applying one write set and 3 wait in the queue, `wsrep_local_recv_queue` is 3. With a single write set that an applier is applying, it is 0.
+* Example: four applier threads and seven write sets received but not applied. Each of the four applier threads applies one write set. Three write sets wait in the queue. Then `wsrep_local_recv_queue` is three. With a single write set that an applier thread applies, `wsrep_local_recv_queue` is zero.
 
-To see how far a node is behind, compare `wsrep_last_committed` across nodes rather than relying on `wsrep_local_recv_queue` alone.
+To see how far a node is behind, compare `wsrep_last_committed` across nodes. Do not rely on `wsrep_local_recv_queue` alone.
 
 !!! admonition "See also"
 
@@ -615,11 +615,11 @@ To see how far a node is behind, compare `wsrep_last_committed` across nodes rat
 
 ### `wsrep_local_recv_queue_avg`
 
-The average length of the receive queue seen by arriving messages, since the last `FLUSH STATUS` (or since the node started). Each time a message is added to the queue, the number of messages already in the queue is recorded; the variable is the average of these recorded numbers. It is not averaged over time, and reading the status does not reset it; only `FLUSH STATUS` does. It is 0 if no message has arrived since the reset.
+The average length of the receive queue that messages find when they arrive. The period starts at the last `FLUSH STATUS` or at node startup. Each time a message joins the queue, the node records the number of messages already in the queue. The variable is the average of these recorded numbers. The node does not average the recorded numbers over time. A status query does not reset the variable. Only `FLUSH STATUS` resets the variable. The value is zero if no message arrives after the reset.
 
-Example: after `FLUSH STATUS`, three messages arrive. The first finds the queue empty (0), the second finds 1 message, and then an applier thread takes one, so the third finds 1 message. `wsrep_local_recv_queue_avg` = (0 + 1 + 1) / 3 ≈ 0.67.
+Example: after `FLUSH STATUS`, three messages arrive. The first finds the queue empty (zero messages). The second finds one message. Then an applier thread takes one message. The third finds one message. Then `wsrep_local_recv_queue_avg` = `(0 + 1 + 1) / 3` ≈ 0.67.
 
-A value well above 0 means messages often arrive while earlier ones are still waiting for an applier thread: the node is not applying write sets as fast as they arrive. Write sets being applied are not included, so with several applier threads the value can be 0 while all applier threads are busy.
+A value much greater than zero means that messages often arrive while earlier messages wait for an applier thread. The node does not apply write sets as fast as they arrive. The value excludes write sets that an applier thread applies. With several applier threads, the value can be zero while all applier threads are busy.
 
 !!! admonition "See also"
 
@@ -627,11 +627,11 @@ A value well above 0 means messages often arrive while earlier ones are still wa
 
 ### `wsrep_local_recv_queue_max`
 
-The largest value of `wsrep_local_recv_queue` since the last `FLUSH STATUS` (or since the node started). It is checked each time a message is added to the queue. `FLUSH STATUS` sets it to the current value of `wsrep_local_recv_queue`.
+The largest value of `wsrep_local_recv_queue` since the last `FLUSH STATUS` or since node startup. The node checks the value each time a message joins the queue. The `FLUSH STATUS` statement sets this variable to the value of `wsrep_local_recv_queue` at that time.
 
 ### `wsrep_local_recv_queue_min`
 
-The smallest value of `wsrep_local_recv_queue` since the last `FLUSH STATUS`. It is checked each time an applier thread takes a message from the queue. It starts at 0 when the node starts and can only go down, so it reads 0 until the first `FLUSH STATUS`. `FLUSH STATUS` sets it to the current value of `wsrep_local_recv_queue`.
+The smallest value of `wsrep_local_recv_queue` since the last `FLUSH STATUS`. The node checks the value each time an applier thread takes a message from the queue. The value starts at zero when the node starts. The value can only decrease. The value is zero until the first `FLUSH STATUS`. The `FLUSH STATUS` statement sets this variable to the value of `wsrep_local_recv_queue` at that time.
 
 ### `wsrep_local_replays`
 
