@@ -68,7 +68,7 @@ This document provides detailed information about the cluster status variables. 
 | `wsrep_local_commits`        | Number of writesets committed on node                        | [`wsrep_local_commits`](#wsrep_local_commits)               |
 | `wsrep_local_index`          | Node's position in cluster                                   | [`wsrep_local_index`](#wsrep_local_index)                   |
 | `wsrep_local_recv_queue`     | Current length of receive queue                              | [`wsrep_local_recv_queue`](#wsrep_local_recv_queue)         |
-| `wsrep_local_recv_queue_avg` | Average length of receive queue                              | [`wsrep_local_recv_queue_avg`](#wsrep_local_recv_queue_avg) |
+| `wsrep_local_recv_queue_avg` | Average length seen on arrival, since last `FLUSH STATUS`    | [`wsrep_local_recv_queue_avg`](#wsrep_local_recv_queue_avg) |
 | `wsrep_local_recv_queue_max` | Largest length of receive queue since last `FLUSH STATUS`    | [`wsrep_local_recv_queue_max`](#wsrep_local_recv_queue_max) |
 | `wsrep_local_recv_queue_min` | Smallest length of receive queue since last `FLUSH STATUS`   | [`wsrep_local_recv_queue_min`](#wsrep_local_recv_queue_min) |
 | `wsrep_local_replays`        | Number of transaction replays                                | [`wsrep_local_replays`](#wsrep_local_replays)               |
@@ -591,21 +591,36 @@ Node’s index in the cluster.
 
 The number of messages that wait in the node's receive queue for an applier thread.
 
-* Counted: write sets replicated by other nodes. The queue also holds other cluster messages the node must process, such as configuration (membership) changes. Most of the time almost all of them are write sets.
+The node counts the following messages:
 
-* Not counted:
+| Counted messages |
+| ---------------- |
+| Write sets replicated by other nodes |
+| Other cluster messages, such as membership changes |
 
-    * Write sets that applier threads take from the queue and apply. An applier thread removes a write set from the queue as soon as the thread takes that write set. The removal happens before the thread applies the write set. Each applier thread holds at most one write set. Therefore, the node does not count up to `wsrep_applier_threads` write sets that applier threads apply.
+The node does not count the following messages:
 
-    * Transactions from this node's own clients.
+| Not counted messages |
+| -------------------- |
+| Write sets that an applier thread took from the queue |
+| Transactions from the clients of this node |
+| Write sets applied during IST |
 
-    * Write sets applied during IST.
+Most of the counted messages are write sets.
 
-* Write sets received but not yet applied ≤ `wsrep_local_recv_queue` + `wsrep_applier_threads`.
+An applier thread removes a write set from the queue when the thread takes that write set. The removal happens before the thread applies the write set. Each applier thread holds at most one write set. Therefore, the node does not count up to `wsrep_applier_threads` write sets.
 
-* Flow control uses this same count. The node asks the cluster to pause when the count exceeds the flow-control limit (`gcs.fc_limit`). The cluster size scales the limit, unless you set `gcs.fc_single_primary`.
+The following relation applies:
 
-* Example: four applier threads and seven write sets received but not applied. Each of the four applier threads applies one write set. Three write sets wait in the queue. Then `wsrep_local_recv_queue` is three. With a single write set that an applier thread applies, `wsrep_local_recv_queue` is zero.
+```text
+write sets received but not applied <= wsrep_local_recv_queue + wsrep_applier_threads
+```
+
+Flow control uses the same count. The node asks the cluster to pause when the count exceeds the flow-control limit `gcs.fc_limit`. The cluster size scales the limit, unless you set `gcs.fc_single_primary`.
+
+Example: A node has four applier threads and receives seven write sets that are not yet applied. Each applier thread holds one write set. Three write sets wait in the queue. The value of `wsrep_local_recv_queue` is three.
+
+If only one applier thread holds a write set and no other write set waits, the value is zero.
 
 To see how far a node is behind, compare `wsrep_last_committed` across nodes. Do not rely on `wsrep_local_recv_queue` alone.
 
