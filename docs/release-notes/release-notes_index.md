@@ -1,6 +1,6 @@
 # Percona XtraDB Cluster {{vers}} release notes index
 
-- [Percona XtraDB Cluster 8.4.13-13 (YYYY-MM-DD)](8.4.13-13.md)
+- [Percona XtraDB Cluster 8.4.13-13 (2026-12-15)](8.4.13-13.md)
 
 - [Percona XtraDB Cluster 8.4.11-12 (2026-11-12)](8.4.11-12.md)
 
