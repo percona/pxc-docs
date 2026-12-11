@@ -66,9 +66,8 @@ The following limitations apply to Percona XtraDB Cluster:
     A primary key keeps row order identical on every node.
     The `DELETE` statement is not supported on tables without a primary key.
 
-    When [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`, Percona XtraDB Cluster sets [`sql_require_primary_key` :octicons-link-external-16:](https://dev.mysql.com/doc/refman/{{vers}}/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON`.
-    The cluster rejects any attempt to set `sql_require_primary_key` to `OFF`.
-    `CREATE TABLE` and `ALTER TABLE` statements that would leave a table without a primary key fail.
+    When [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`, the server denies DML statements that write to a table without an explicit primary key.
+    To also block creating such tables, set [`sql_require_primary_key` :octicons-link-external-16:](https://dev.mysql.com/doc/refman/{{vers}}/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON`.
     For details, see [Primary key requirement](strict-mode.md#primary-key-requirement).
 
     !!! admonition "See also"
