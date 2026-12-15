@@ -2,7 +2,8 @@
 
 # Percona XtraDB Cluster 8.4 release notes index
 
-- [Percona XtraDB Cluster 8.4.12-12 (2026-11-10)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.12-12.md)
+- [Percona XtraDB Cluster 8.4.13-13 (2026-12-15)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.13-13.md)
+- [Percona XtraDB Cluster 8.4.11-12 (2026-11-12)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.11-12.md)
 - [Percona XtraDB Cluster 8.4.11-11 (2026-10-05)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.11-11.md)
 - [Percona XtraDB Cluster 8.4.10-10 (2026-07-27)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.10-10.md)
 - [Percona XtraDB Cluster 8.4.8-8 (2026-04-15)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.8-8.md)

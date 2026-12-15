@@ -546,6 +546,34 @@
   
   
     <li class="md-nav__item">
+      <a href="release-notes/8.4.13-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percona XtraDB Cluster 8.4.13-13 (2026-12-15)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="release-notes/8.4.11-12.html" class="md-nav__link">
         
   
@@ -3488,6 +3516,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#release-notes-8.4.13-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Percona XtraDB Cluster 8.4.13-13 (2026-12-15)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#release-notes-8.4.11-12" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4465,10 +4504,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 
 <h1>Percona XtraDB Cluster 8.4, a high availability MySQL clustering solution with synchronous replication, with installation, configuration, upgrade, security and operations guides</h1>
  
-<h2>8.4.11-12 (November 12, 2026)</h2>
-<!--<h3>Percona Technical Documentation Team</h3>--></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Release notes</a><ul><li><a href="#release-notes-release-notes_index">Release notes index</a></li><li><a href="#release-notes-8.4.11-12">Percona XtraDB Cluster 8.4.11-12 (2026-11-12)</a></li><li><a href="#release-notes-8.4.11-11">Percona XtraDB Cluster 8.4.11-11 (2026-10-05)</a></li><li><a href="#release-notes-8.4.10-10">Percona XtraDB Cluster 8.4.10-10 (2026-07-27)</a></li><li><a href="#release-notes-8.4.8-8">Percona XtraDB Cluster 8.4.8-8 (2026-04-16)</a></li><li><a href="#release-notes-8.4.7-7">Percona XtraDB Cluster 8.4.7-7 (2026-01-13)</a></li><li><a href="#release-notes-8.4.6-6">Percona XtraDB Cluster 8.4.6-6 (2025-10-06)</a></li><li><a href="#release-notes-8.4.5-5">Percona XtraDB Cluster 8.4.5-5 (2025-07-14)</a></li><li><a href="#release-notes-8.4.4-4">Percona XtraDB Cluster 8.4.4-4 (2025-04-16)</a></li><li><a href="#release-notes-8.4.3-3">Percona XtraDB Cluster 8.4.3-3 (2025-01-21)</a></li><li><a href="#release-notes-8.4.2-2">Percona XtraDB Cluster 8.4.2-2 (2024-12-11)</a></li></ul></li><li><a href="#section-4">Introduction</a><ul><li><a href="#intro">About Percona XtraDB Cluster</a></li><li><a href="#limitation">Percona XtraDB Cluster limitations</a></li><li><a href="#xtradb-cluster-version-numbers">Understand version numbers</a></li></ul></li><li><a href="#section-5">Features</a><ul><li><a href="#high-availability">High availability</a></li><li><a href="#strict-mode">Percona XtraDB Cluster strict mode</a></li><li><a href="#online-schema-upgrade">Online schema upgrade</a></li><li><a href="#nbo">Non-Blocking Operations (NBO) method for Online Scheme Upgrades (OSU)</a></li></ul></li><li><a href="#section-6">Quickstart guide</a><ul><li><a href="#quickstart-overview">Quickstart Guide for Percona XtraDB Cluster</a></li><li><a href="#get-started-cluster">Get started with Percona XtraDB Cluster</a></li></ul></li><li><a href="#section-7">Get started</a><ul><li><a href="#install-index">Install Percona XtraDB Cluster</a></li><li><a href="#download-instructions">Percona Software Download instructions</a></li><li><a href="#apt">Install on Debian or Ubuntu</a></li><li><a href="#yum">Install on Red Hat Enterprise Linux</a></li><li><a href="#tarball">Install from Binary Tarball</a></li><li><a href="#compile">Compile and install from source code</a></li><li><a href="#docker">Run in a Docker container</a></li><li><a href="#docker-compose">Run with Docker Compose</a></li><li><a href="#configure-nodes">Configure nodes for write-set replication</a></li><li><a href="#bootstrap">Bootstrap the first node</a></li><li><a href="#add-node">Add nodes to cluster</a></li><li><a href="#verify-replication">Verify replication</a></li></ul></li><li><a href="#section-8">Upgrade</a><ul><li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li><li><a href="#migrate-mysql-galera">Migrate from MySQL Galera Cluster to Percona XtraDB Cluster</a></li><li><a href="#upgrade-backup">Restore 8.0 backup to 8.4 cluster</a></li><li><a href="#upgrade-packages">Upgrade cluster from packages</a></li></ul></li><li><a href="#section-9">PXC security</a><ul><li><a href="#security-index">Security basics</a></li><li><a href="#secure-network">Secure the network</a></li><li><a href="#encrypt-traffic">Encrypt PXC traffic</a></li><li><a href="#apparmor">Enable AppArmor</a></li><li><a href="#selinux">Enable SELinux</a></li></ul></li><li><a href="#section-10">User's manual</a><ul><li><a href="#state-snapshot-transfer">State snapshot transfer</a></li><li><a href="#section-10-2">Solid State Transfer (SST)</a></li><li><a href="#restarting-nodes">Restart the cluster nodes</a></li><li><a href="#failover">Cluster failover</a></li><li><a href="#monitoring">Monitor the cluster</a></li><li><a href="#certification">Certification in Percona XtraDB Cluster</a></li><li><a href="#streaming-replication">Streaming replication for large transactions</a></li><li><a href="#threading-model">Percona XtraDB Cluster threading model</a></li><li><a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a></li><li><a href="#gcache-write-set-cache-encryption">GCache encryption and Write-Set cache encryption</a></li><li><a href="#performance-schema-instrumentation">Perfomance Schema instrumentation</a></li><li><a href="#data-at-rest-encryption">Data at Rest Encryption</a></li></ul></li><li><a href="#section-11">How-tos</a><ul><li><a href="#crash-recovery">Crash recovery</a></li><li><a href="#configure-cluster-rhel">Configure a cluster on Red Hat-based distributions</a></li><li><a href="#configure-cluster-ubuntu">Configure a cluster on Debian or Ubuntu</a></li><li><a href="#garbd-howto">Set up Galera arbitrator</a></li><li><a href="#singlebox">How to set up a three-node cluster on a single box</a></li><li><a href="#set-up-3nodes-ec2">How to set up a three-node cluster in EC2 environment</a></li><li><a href="#haproxy">Load balancing with HAProxy</a></li><li><a href="#load-balance-proxysql">Load balance with ProxySQL</a></li><li><a href="#proxysql-v2">ProxySQL admin utilities</a></li><li><a href="#virtual-sandbox">Set up a testing environment with ProxySQL</a></li></ul></li><li><a href="#section-12">Reference</a><ul><li><a href="#wsrep-status-index">Index of wsrep status variables</a></li><li><a href="#wsrep-system-index">Index of wsrep system variables</a></li><li><a href="#wsrep-provider-index">Index of wsrep_provider options</a></li><li><a href="#wsrep-files-index">Index of files created by Percona XtraDB Cluster</a></li><li><a href="#telemetry">Telemetry on Percona XtraDB Cluster</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#copyright-and-licensing-information">Copyright and licensing information</a></li><li><a href="#trademark-policy">Trademark policy</a></li></ul></li><li><a href="#index-contents">Topic Index</a></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><h1 id="index-percona-xtradb-cluster-84-documentation">Percona XtraDB Cluster 8.4 Documentation<a class="headerlink" href="#index-percona-xtradb-cluster-84-documentation" title="Permanent link">&para;</a></h1>
+<h2>8.4.13-13 (December 15, 2026)</h2>
+<!--<h3>Percona Technical Documentation Team</h3>--></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Release notes</a><ul><li><a href="#release-notes-release-notes_index">Release notes index</a></li><li><a href="#release-notes-8.4.13-13">Percona XtraDB Cluster 8.4.13-13 (2026-12-15)</a></li><li><a href="#release-notes-8.4.11-12">Percona XtraDB Cluster 8.4.11-12 (2026-11-12)</a></li><li><a href="#release-notes-8.4.11-11">Percona XtraDB Cluster 8.4.11-11 (2026-10-05)</a></li><li><a href="#release-notes-8.4.10-10">Percona XtraDB Cluster 8.4.10-10 (2026-07-27)</a></li><li><a href="#release-notes-8.4.8-8">Percona XtraDB Cluster 8.4.8-8 (2026-04-16)</a></li><li><a href="#release-notes-8.4.7-7">Percona XtraDB Cluster 8.4.7-7 (2026-01-13)</a></li><li><a href="#release-notes-8.4.6-6">Percona XtraDB Cluster 8.4.6-6 (2025-10-06)</a></li><li><a href="#release-notes-8.4.5-5">Percona XtraDB Cluster 8.4.5-5 (2025-07-14)</a></li><li><a href="#release-notes-8.4.4-4">Percona XtraDB Cluster 8.4.4-4 (2025-04-16)</a></li><li><a href="#release-notes-8.4.3-3">Percona XtraDB Cluster 8.4.3-3 (2025-01-21)</a></li><li><a href="#release-notes-8.4.2-2">Percona XtraDB Cluster 8.4.2-2 (2024-12-11)</a></li></ul></li><li><a href="#section-4">Introduction</a><ul><li><a href="#intro">About Percona XtraDB Cluster</a></li><li><a href="#limitation">Percona XtraDB Cluster limitations</a></li><li><a href="#xtradb-cluster-version-numbers">Understand version numbers</a></li></ul></li><li><a href="#section-5">Features</a><ul><li><a href="#high-availability">High availability</a></li><li><a href="#strict-mode">Percona XtraDB Cluster strict mode</a></li><li><a href="#online-schema-upgrade">Online schema upgrade</a></li><li><a href="#nbo">Non-Blocking Operations (NBO) method for Online Scheme Upgrades (OSU)</a></li></ul></li><li><a href="#section-6">Quickstart guide</a><ul><li><a href="#quickstart-overview">Quickstart Guide for Percona XtraDB Cluster</a></li><li><a href="#get-started-cluster">Get started with Percona XtraDB Cluster</a></li></ul></li><li><a href="#section-7">Get started</a><ul><li><a href="#install-index">Install Percona XtraDB Cluster</a></li><li><a href="#download-instructions">Percona Software Download instructions</a></li><li><a href="#apt">Install on Debian or Ubuntu</a></li><li><a href="#yum">Install on Red Hat Enterprise Linux</a></li><li><a href="#tarball">Install from Binary Tarball</a></li><li><a href="#compile">Compile and install from source code</a></li><li><a href="#docker">Run in a Docker container</a></li><li><a href="#docker-compose">Run with Docker Compose</a></li><li><a href="#configure-nodes">Configure nodes for write-set replication</a></li><li><a href="#bootstrap">Bootstrap the first node</a></li><li><a href="#add-node">Add nodes to cluster</a></li><li><a href="#verify-replication">Verify replication</a></li></ul></li><li><a href="#section-8">Upgrade</a><ul><li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li><li><a href="#migrate-mysql-galera">Migrate from MySQL Galera Cluster to Percona XtraDB Cluster</a></li><li><a href="#upgrade-backup">Restore 8.0 backup to 8.4 cluster</a></li><li><a href="#upgrade-packages">Upgrade cluster from packages</a></li></ul></li><li><a href="#section-9">PXC security</a><ul><li><a href="#security-index">Security basics</a></li><li><a href="#secure-network">Secure the network</a></li><li><a href="#encrypt-traffic">Encrypt PXC traffic</a></li><li><a href="#apparmor">Enable AppArmor</a></li><li><a href="#selinux">Enable SELinux</a></li></ul></li><li><a href="#section-10">User's manual</a><ul><li><a href="#state-snapshot-transfer">State snapshot transfer</a></li><li><a href="#section-10-2">Solid State Transfer (SST)</a></li><li><a href="#restarting-nodes">Restart the cluster nodes</a></li><li><a href="#failover">Cluster failover</a></li><li><a href="#monitoring">Monitor the cluster</a></li><li><a href="#certification">Certification in Percona XtraDB Cluster</a></li><li><a href="#streaming-replication">Streaming replication for large transactions</a></li><li><a href="#threading-model">Percona XtraDB Cluster threading model</a></li><li><a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a></li><li><a href="#gcache-write-set-cache-encryption">GCache encryption and Write-Set cache encryption</a></li><li><a href="#performance-schema-instrumentation">Perfomance Schema instrumentation</a></li><li><a href="#data-at-rest-encryption">Data at Rest Encryption</a></li></ul></li><li><a href="#section-11">How-tos</a><ul><li><a href="#crash-recovery">Crash recovery</a></li><li><a href="#configure-cluster-rhel">Configure a cluster on Red Hat-based distributions</a></li><li><a href="#configure-cluster-ubuntu">Configure a cluster on Debian or Ubuntu</a></li><li><a href="#garbd-howto">Set up Galera arbitrator</a></li><li><a href="#singlebox">How to set up a three-node cluster on a single box</a></li><li><a href="#set-up-3nodes-ec2">How to set up a three-node cluster in EC2 environment</a></li><li><a href="#haproxy">Load balancing with HAProxy</a></li><li><a href="#load-balance-proxysql">Load balance with ProxySQL</a></li><li><a href="#proxysql-v2">ProxySQL admin utilities</a></li><li><a href="#virtual-sandbox">Set up a testing environment with ProxySQL</a></li></ul></li><li><a href="#section-12">Reference</a><ul><li><a href="#wsrep-status-index">Index of wsrep status variables</a></li><li><a href="#wsrep-system-index">Index of wsrep system variables</a></li><li><a href="#wsrep-provider-index">Index of wsrep_provider options</a></li><li><a href="#wsrep-files-index">Index of files created by Percona XtraDB Cluster</a></li><li><a href="#telemetry">Telemetry on Percona XtraDB Cluster</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#copyright-and-licensing-information">Copyright and licensing information</a></li><li><a href="#trademark-policy">Trademark policy</a></li></ul></li><li><a href="#index-contents">Topic Index</a></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><h1 id="index-percona-xtradb-cluster-84-documentation">Percona XtraDB Cluster 8.4 Documentation<a class="headerlink" href="#index-percona-xtradb-cluster-84-documentation" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
-<p>This documentation is for the latest release: <a href="#release-notes-8.4.11-12">Percona XtraDB Cluster 8.4.11-12</a> release notes.</p>
+<p>This documentation is for the latest release: <a href="#release-notes-8.4.13-13">Percona XtraDB Cluster 8.4.13-13</a> release notes.</p>
 </div>
 <p><a href="https://www.percona.com/software/mysql-database/percona-xtradb-cluster">Percona XtraDB Cluster <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> is a database clustering solution for MySQL. It ensures high availability, prevents downtime and data loss, and provides linear scalability for a growing environment.</p>
 <h3 id="index-features-of-percona-xtradb-cluster">Features of Percona XtraDB Cluster<a class="headerlink" href="#index-features-of-percona-xtradb-cluster" title="Permanent link">&para;</a></h3>
@@ -4606,7 +4645,10 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <p>We&rsquo;re here to help you every step of the way. Whether you need a quick fix or a long-term partnership, we&rsquo;re ready to provide your expertise and support.</p></section><section class='print-page md-section' id='section-3' heading-number='3'><h1>Release notes<a class='headerlink' href='#section-3' title='Permanent link'></a></h1><section class="print-page" id="release-notes-release-notes_index" heading-number="3.1"><h1 aria-level="2" id="release-notes-release-notes_index-percona-xtradb-cluster-84-release-notes-index">Percona XtraDB Cluster 8.4 release notes index<a class="headerlink" href="#release-notes-release-notes_index-percona-xtradb-cluster-84-release-notes-index" title="Permanent link">&para;</a></h1>
 <ul>
 <li>
-<p><a href="release-notes/8.4.12-12.md">Percona XtraDB Cluster 8.4.12-12 (2026-11-10)</a></p>
+<p><a href="#release-notes-8.4.13-13">Percona XtraDB Cluster 8.4.13-13 (2026-12-15)</a></p>
+</li>
+<li>
+<p><a href="#release-notes-8.4.11-12">Percona XtraDB Cluster 8.4.11-12 (2026-11-12)</a></p>
 </li>
 <li>
 <p><a href="#release-notes-8.4.11-11">Percona XtraDB Cluster 8.4.11-11 (2026-10-05)</a></p>
@@ -4635,9 +4677,94 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p><a href="#release-notes-8.4.2-2">Percona XtraDB Cluster 8.4.2-2 (2024-12-11)</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.11-12" heading-number="3.2"><h1 aria-level="2" id="release-notes-8.4.11-12-percona-xtradb-cluster-8411-12-2026-11-12">Percona XtraDB Cluster 8.4.11-12 (2026-11-12)<a class="headerlink" href="#release-notes-8.4.11-12-percona-xtradb-cluster-8411-12-2026-11-12" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.13-13" heading-number="3.2"><h1 aria-level="2" id="release-notes-8.4.13-13-percona-xtradb-cluster-8413-13-2026-12-15">Percona XtraDB Cluster 8.4.13-13 (2026-12-15)<a class="headerlink" href="#release-notes-8.4.13-13-percona-xtradb-cluster-8413-13-2026-12-15" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
-<p>Percona XtraDB Cluster 8.4.11-12 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.12-12.html">Percona Server for MySQL 8.4.12-12 (2026-11-10) release notes</a>.</p>
+<p>Percona XtraDB Cluster 8.4.13-13 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.13-13.html">Percona Server for MySQL 8.4.13-13 (2026-11-30) release notes</a>.</p>
+<p>Percona Server for MySQL 8.4.13-13 includes all the features and bug fixes available in the MySQL 8.4.13 Community edition and applicable security fixes from MySQL 8.4.13.1 Critical Security Patch Update (CSPU) notice in addition to enterprise-grade features developed by Percona.</p>
+<h2 aria-level="3" id="release-notes-8.4.13-13-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.13-13-release-highlights" title="Permanent link">&para;</a></h2>
+<h3 aria-level="4" id="release-notes-8.4.13-13-percona-server-for-mysql-8413-13">Percona Server for MySQL 8.4.13-13<a class="headerlink" href="#release-notes-8.4.13-13-percona-server-for-mysql-8413-13" title="Permanent link">&para;</a></h3>
+<p>Percona Server for MySQL 8.4.13-13 introduces the following new features and improvements:</p>
+<ul>
+<li>Added the Keyring Encrypted File component.</li>
+<li>Added support for Password-Based Key Derivation Function 2 (PBKDF2), a stronger method for protecting passwords, backported from version 9.7.</li>
+<li>Added support for proxied users with long group names or IDs in the OpenID Connect (OIDC) plugin.</li>
+<li>Audit Log Filter now logs query text in UTF-8. Previously it used the client character set, which produced invalid UTF-8 in JSON logs and <code>audit_log_read()</code>.</li>
+<li>Added a “dropping table” thread state so DROP TABLE operations are no longer shown as “checking permissions”.</li>
+<li>Added support for regular expressions (regex) in Audit Log Component filters.</li>
+<li>Reduced contention on internal block mutexes, which improves performance under heavy concurrent workloads.</li>
+<li>The OpenID (OIDC) authentication plugin ships with an installation script, so you no longer have to install and configure this plugin manually.</li>
+<li>Improved how InnoDB tracks read-write lock holders, which reduces overhead and improves performance under heavy workloads.</li>
+</ul>
+<h3 aria-level="4" id="release-notes-8.4.13-13-mysql-8413">MySQL 8.4.13<a class="headerlink" href="#release-notes-8.4.13-13-mysql-8413" title="Permanent link">&para;</a></h3>
+<p>Improvements and bug fixes introduced by Oracle for MySQL 8.4.13 and included in Percona Server for MySQL are the following:</p>
+<ul>
+<li>
+<p>Stale Adaptive Hash Index (AHI) Data Fix: Resolved an issue where point lookups returned outdated data after a modified table’s tablespace was discarded and replaced with an older imported image. Outdated AHI entries are safely bypassed as cache misses, forcing the system to perform a standard B-tree traversal.</p>
+</li>
+<li>
+<p>Failed Tablespace Import Cleanup: Prevented an assertion error that could occur during page eviction if an <code>ALTER TABLE ... IMPORT TABLESPACE</code> command failed. The cleanup process now correctly preserves the index space identifier so that leftover AHI entries can be properly purged.</p>
+</li>
+<li>
+<p>Fatal Page Reorganization Mismatches: Addressed a severe vulnerability where InnoDB would ignore size discrepancies during page reorganization without logging the necessary redo data, risking database corruption or recovery failures after a crash. These mismatches are now appropriately classified as fatal errors to prevent inconsistent states from persisting.</p>
+</li>
+<li>
+<p>Self-Referencing Foreign Keys: Patched a bug that previously caused problems when attempting to rename columns bound by self-referencing foreign key constraints.</p>
+</li>
+</ul>
+<p>Find the complete list of changes in the MySQL release notes:</p>
+<ul>
+<li><a href="https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13.html">MySQL 8.4.13 release notes</a>: features and bug fixes</li>
+<li><a href="https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html">MySQL 8.4.13.1 release notes</a>: Critical Security Patch Update (CSPU)</li>
+</ul>
+<h3 aria-level="4" id="release-notes-8.4.13-13-galera-26429">Galera 26.4.29<a class="headerlink" href="#release-notes-8.4.13-13-galera-26429" title="Permanent link">&para;</a></h3>
+<p>Percona XtraDB Cluster 8.4.13-13 updates Galera to version 26.4.29. Find the complete list of changes in the <a href="https://mariadb.com/docs/release-notes/galera-cluster/26.4/26.4.29">Galera 26.4.29 release notes</a>.</p>
+<h2 aria-level="3" id="release-notes-8.4.13-13-improvements">Improvements<a class="headerlink" href="#release-notes-8.4.13-13-improvements" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5338">PXC-5338</a>: Increased the <code>TimeoutStartSec</code> value in the <code>mysql@.service</code> systemd unit to give nodes more time to start.</p>
+</li>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5341">PXC-5341</a>: Reverts the behavior of <code>pxc_strict_mode</code> set to <code>ENFORCING</code> or <code>MASTER</code> to the behavior in Percona XtraDB Cluster 8.4.10-10. Percona XtraDB Cluster 8.4.11-11 changed this behavior (PXC-5106) by enabling <code>sql_require_primary_key</code> globally, which broke backward compatibility. Percona XtraDB Cluster no longer enables <code>sql_require_primary_key</code> when <code>pxc_strict_mode</code> is <code>ENFORCING</code> or <code>MASTER</code>, and no longer rejects setting <code>sql_require_primary_key</code> to <code>OFF</code>. You can again create or alter a table without a primary key, but you still cannot run DML statements on it.</p>
+</li>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5370">PXC-5370</a>: Prevents a node from aborting with the Galera error <code>unexpected trx release state</code>. The error occurred when the node replayed a brute force (BF) aborted <code>INSERT ... ON DUPLICATE KEY UPDATE</code> statement that did not change any row.</p>
+</li>
+</ul>
+<h2 aria-level="3" id="release-notes-8.4.13-13-bug-fixes">Bug fixes<a class="headerlink" href="#release-notes-8.4.13-13-bug-fixes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5140">PXC-5140</a>: Fixed an issue where an invisible primary key was generated even after <code>sql_generate_invisible_primary_key</code> was set to <code>OFF</code> globally.</p>
+</li>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5203">PXC-5203</a>: Fixed an issue where running write statements in a session that held a backup lock, taken with <code>LOCK TABLES FOR BACKUP</code>, could disrupt the cluster. The node could fail and leave the cluster, or the session could hang and block writes on that node until it was restarted, which could eventually stall the whole cluster through flow control.</p>
+</li>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5289">PXC-5289</a>: Fixed an issue where the Clone State Snapshot Transfer (SST) method, <code>wsrep_sst_clone</code>, did not work when <code>require_secure_transport</code> was set to <code>ON</code>.</p>
+</li>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5290">PXC-5290</a>: Fixed an issue where Clone SST failed to initialize the data directory after a crash when <code>innodb_temp_tablespaces_dir</code> was located outside the data directory.</p>
+</li>
+<li>
+<p><a href="https://perconadev.atlassian.net/browse/PXC-5330">PXC-5330</a>: Fixed an issue where the Clone SST joiner aborted with the <code>Operation not permitted</code> error on Ubuntu 24.04 when the data directory already contained <code>*.pem</code> files, because <code>mv -n</code> exited with status 1 under <code>errexit</code>.</p>
+</li>
+</ul>
+<h2 aria-level="3" id="release-notes-8.4.13-13-useful-links">Useful links<a class="headerlink" href="#release-notes-8.4.13-13-useful-links" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>The <a href="https://docs.percona.com/percona-xtradb-cluster/8.4/install-index.html">Percona XtraDB Cluster installation instructions</a></p>
+</li>
+<li>
+<p>The <a href="https://www.percona.com/mysql/software/percona-xtradb-cluster">Percona XtraDB Cluster downloads</a></p>
+</li>
+<li>
+<p>The <a href="https://github.com/percona/percona-xtradb-cluster">Percona XtraDB Cluster GitHub location</a></p>
+</li>
+<li>
+<p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.4/contributing.md">Documentation Contribution Guide</a></p>
+</li>
+</ul></section><section class="print-page" id="release-notes-8.4.11-12" heading-number="3.3"><h1 aria-level="2" id="release-notes-8.4.11-12-percona-xtradb-cluster-8411-12-2026-11-12">Percona XtraDB Cluster 8.4.11-12 (2026-11-12)<a class="headerlink" href="#release-notes-8.4.11-12-percona-xtradb-cluster-8411-12-2026-11-12" title="Permanent link">&para;</a></h1>
+<p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
+<p>Percona XtraDB Cluster 8.4.11-12 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.11-12.html">Percona Server for MySQL 8.4.11-12 release notes</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">A note on MySQL 8.4.12</p>
 <p>Percona XtraDB Cluster 8.4.11-12 is not based on the MySQL 8.4.12 release. MySQL 8.4.12 is a Critical Security Patch Update (CSPU) — a targeted security release that Oracle can issue between quarterly Critical Patch Updates (CPUs) when needed. The MySQL 8.4.12 CSPU applies to the MySQL Server Docker image only, and its fixes do not affect Percona XtraDB Cluster.</p>
@@ -4660,7 +4787,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.4/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.11-11" heading-number="3.3"><h1 aria-level="2" id="release-notes-8.4.11-11-percona-xtradb-cluster-8411-11-2026-10-05">Percona XtraDB Cluster 8.4.11-11 (2026-10-05)<a class="headerlink" href="#release-notes-8.4.11-11-percona-xtradb-cluster-8411-11-2026-10-05" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.11-11" heading-number="3.4"><h1 aria-level="2" id="release-notes-8.4.11-11-percona-xtradb-cluster-8411-11-2026-10-05">Percona XtraDB Cluster 8.4.11-11 (2026-10-05)<a class="headerlink" href="#release-notes-8.4.11-11-percona-xtradb-cluster-8411-11-2026-10-05" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <p>Percona XtraDB Cluster 8.4.11-11 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.11-11.html">Percona Server for MySQL 8.4.11-11 (2026-08-20) release notes</a>.</p>
 <div class="admonition note">
@@ -4749,7 +4876,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.4/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.10-10" heading-number="3.4"><h1 aria-level="2" id="release-notes-8.4.10-10-percona-xtradb-cluster-8410-10-2026-07-27">Percona XtraDB Cluster 8.4.10-10 (2026-07-27)<a class="headerlink" href="#release-notes-8.4.10-10-percona-xtradb-cluster-8410-10-2026-07-27" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.10-10" heading-number="3.5"><h1 aria-level="2" id="release-notes-8.4.10-10-percona-xtradb-cluster-8410-10-2026-07-27">Percona XtraDB Cluster 8.4.10-10 (2026-07-27)<a class="headerlink" href="#release-notes-8.4.10-10-percona-xtradb-cluster-8410-10-2026-07-27" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
 <p>Percona XtraDB Cluster 8.4.9-9 was not released; 8.4.10-10 is the next build in this series. This release includes enhancements and bug fixes from MySQL 8.4.9 and MySQL 8.4.10.</p>
 </div>
@@ -4891,7 +5018,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.4/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.8-8" heading-number="3.5"><h1 aria-level="2" id="release-notes-8.4.8-8-percona-xtradb-cluster-848-8-2026-04-16">Percona XtraDB Cluster 8.4.8-8 (2026-04-16)<a class="headerlink" href="#release-notes-8.4.8-8-percona-xtradb-cluster-848-8-2026-04-16" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.8-8" heading-number="3.6"><h1 aria-level="2" id="release-notes-8.4.8-8-percona-xtradb-cluster-848-8-2026-04-16">Percona XtraDB Cluster 8.4.8-8 (2026-04-16)<a class="headerlink" href="#release-notes-8.4.8-8-percona-xtradb-cluster-848-8-2026-04-16" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <p>Percona XtraDB Cluster 8.4.8-8 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.8-8.html">Percona Server for MySQL 8.4.8-8 (2025-03-12) release notes</a>.</p>
 <h2 aria-level="3" id="release-notes-8.4.8-8-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.8-8-release-highlights" title="Permanent link">&para;</a></h2>
@@ -4977,7 +5104,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.0/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.7-7" heading-number="3.6"><h1 aria-level="2" id="release-notes-8.4.7-7-percona-xtradb-cluster-847-7-2026-01-13">Percona XtraDB Cluster 8.4.7-7 (2026-01-13)<a class="headerlink" href="#release-notes-8.4.7-7-percona-xtradb-cluster-847-7-2026-01-13" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.7-7" heading-number="3.7"><h1 aria-level="2" id="release-notes-8.4.7-7-percona-xtradb-cluster-847-7-2026-01-13">Percona XtraDB Cluster 8.4.7-7 (2026-01-13)<a class="headerlink" href="#release-notes-8.4.7-7-percona-xtradb-cluster-847-7-2026-01-13" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <p>Percona XtraDB Cluster 8.4.7-7 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.7-7.html">Percona Server for MySQL 8.4.7-7 (2025-12-22) release notes</a>.</p>
 <h2 aria-level="3" id="release-notes-8.4.7-7-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.7-7-release-highlights" title="Permanent link">&para;</a></h2>
@@ -5048,7 +5175,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.0/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.6-6" heading-number="3.7"><h1 aria-level="2" id="release-notes-8.4.6-6-percona-xtradb-cluster-846-6-2025-10-06">Percona XtraDB Cluster 8.4.6-6 (2025-10-06)<a class="headerlink" href="#release-notes-8.4.6-6-percona-xtradb-cluster-846-6-2025-10-06" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.6-6" heading-number="3.8"><h1 aria-level="2" id="release-notes-8.4.6-6-percona-xtradb-cluster-846-6-2025-10-06">Percona XtraDB Cluster 8.4.6-6 (2025-10-06)<a class="headerlink" href="#release-notes-8.4.6-6-percona-xtradb-cluster-846-6-2025-10-06" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <h2 aria-level="3" id="release-notes-8.4.6-6-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.6-6-release-highlights" title="Permanent link">&para;</a></h2>
 <p>Percona XtraDB Cluster 8.4.6-6 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.6-6.html">Percona Server for MySQL 8.4.6-6 (2025-09-08) release notes</a>.</p>
@@ -5111,7 +5238,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.0/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.5-5" heading-number="3.8"><h1 aria-level="2" id="release-notes-8.4.5-5-percona-xtradb-cluster-845-5-2025-07-14">Percona XtraDB Cluster 8.4.5-5 (2025-07-14)<a class="headerlink" href="#release-notes-8.4.5-5-percona-xtradb-cluster-845-5-2025-07-14" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.5-5" heading-number="3.9"><h1 aria-level="2" id="release-notes-8.4.5-5-percona-xtradb-cluster-845-5-2025-07-14">Percona XtraDB Cluster 8.4.5-5 (2025-07-14)<a class="headerlink" href="#release-notes-8.4.5-5-percona-xtradb-cluster-845-5-2025-07-14" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <h2 aria-level="3" id="release-notes-8.4.5-5-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.5-5-release-highlights" title="Permanent link">&para;</a></h2>
 <p>Percona XtraDB Cluster 8.4.5-5 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.5-5.html">Percona Server for MySQL 8.4.5-5 (2025-05-29) release notes</a>.</p>
@@ -5205,7 +5332,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.0/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.4-4" heading-number="3.9"><h1 aria-level="2" id="release-notes-8.4.4-4-percona-xtradb-cluster-844-4-2025-04-16">Percona XtraDB Cluster 8.4.4-4 (2025-04-16)<a class="headerlink" href="#release-notes-8.4.4-4-percona-xtradb-cluster-844-4-2025-04-16" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.4-4" heading-number="3.10"><h1 aria-level="2" id="release-notes-8.4.4-4-percona-xtradb-cluster-844-4-2025-04-16">Percona XtraDB Cluster 8.4.4-4 (2025-04-16)<a class="headerlink" href="#release-notes-8.4.4-4-percona-xtradb-cluster-844-4-2025-04-16" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <h2 aria-level="3" id="release-notes-8.4.4-4-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.4-4-release-highlights" title="Permanent link">&para;</a></h2>
 <p>Percona XtraDB Cluster 8.4.4-4 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.4-4.html">Percona Server for MySQL 8.4.4-4 (2024-12-18) release notes</a>.</p>
@@ -5272,7 +5399,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.0/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.3-3" heading-number="3.10"><h1 aria-level="2" id="release-notes-8.4.3-3-percona-xtradb-cluster-843-3-2025-01-21">Percona XtraDB Cluster 8.4.3-3 (2025-01-21)<a class="headerlink" href="#release-notes-8.4.3-3-percona-xtradb-cluster-843-3-2025-01-21" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.3-3" heading-number="3.11"><h1 aria-level="2" id="release-notes-8.4.3-3-percona-xtradb-cluster-843-3-2025-01-21">Percona XtraDB Cluster 8.4.3-3 (2025-01-21)<a class="headerlink" href="#release-notes-8.4.3-3-percona-xtradb-cluster-843-3-2025-01-21" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in your public, private, or hybrid cloud environment. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <h2 aria-level="3" id="release-notes-8.4.3-3-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.3-3-release-highlights" title="Permanent link">&para;</a></h2>
 <p>Percona XtraDB Cluster 8.4.3-3 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.3-3.html">Percona Server for MySQL 8.4.3-3 (2024-12-18) release notes</a>.</p>
@@ -5294,7 +5421,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <li>
 <p>To contribute to the documentation, review the <a href="https://github.com/percona/pxc-docs/blob/8.0/contributing.md">Documentation Contribution Guide</a></p>
 </li>
-</ul></section><section class="print-page" id="release-notes-8.4.2-2" heading-number="3.11"><h1 aria-level="2" id="release-notes-8.4.2-2-percona-xtradb-cluster-842-2-2024-12-11">Percona XtraDB Cluster 8.4.2-2 (2024-12-11)<a class="headerlink" href="#release-notes-8.4.2-2-percona-xtradb-cluster-842-2-2024-12-11" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="release-notes-8.4.2-2" heading-number="3.12"><h1 aria-level="2" id="release-notes-8.4.2-2-percona-xtradb-cluster-842-2-2024-12-11">Percona XtraDB Cluster 8.4.2-2 (2024-12-11)<a class="headerlink" href="#release-notes-8.4.2-2-percona-xtradb-cluster-842-2-2024-12-11" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster (PXC) supports critical business applications in your public, private, or hybrid cloud environment. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.</p>
 <h2 aria-level="3" id="release-notes-8.4.2-2-release-highlights">Release highlights<a class="headerlink" href="#release-notes-8.4.2-2-release-highlights" title="Permanent link">&para;</a></h2>
 <p>Percona XtraDB Cluster is based on Percona Server for MySQL. Find a complete list of improvements and bug fixes in the <a href="https://docs.percona.com/percona-server/8.4/release-notes/8.4.2-2.html">Percona Server for MySQL 8.4.2-2 (2024-11-04) release notes</a>.</p>
@@ -5535,7 +5662,7 @@ The lock change addresses a deadlock that could cause a cluster node to hang in 
 </tbody>
 </table>
 <p>Percona uses semantic version numbering, which follows the pattern of base version and build version. Percona assigns unique, non-negative integers in increasing order for each version release. The version number combines the base Percona Server for MySQL version number, the minor build version, and the custom build version, if needed.</p>
-<p>The version numbers for Percona XtraDB Cluster 8.4.11-12 define the following information:</p>
+<p>The version numbers for Percona XtraDB Cluster 8.4.13-13 define the following information:</p>
 <ul>
 <li>
 <p>Base version - the leftmost numbers indicate <a href="https://dev.mysql.com/doc/relnotes/mysql/8.4/en/">MySQL 8.4 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> version used as a base. </p>
@@ -8239,27 +8366,27 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w
 <p><code>libperconaserverclient21</code></p>
 </li>
 </ul>
-<p>The following example downloads Percona Server for MySQL 8.4.11-12 packages for Debian 11.0:</p>
-<div class="language-shell highlight" id="upgrade-packages-__highlight_1"><pre><span></span><code>wget<span class="w"> </span>https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/binary/debian/bullseye/x86_64/Percona-Server-8.4.11-12-rd76e81f4-bullseye-x86_64-bundle.tar
+<p>The following example downloads Percona Server for MySQL 8.4.13-13 packages for Debian 11.0:</p>
+<div class="language-shell highlight" id="upgrade-packages-__highlight_1"><pre><span></span><code>wget<span class="w"> </span>https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/binary/debian/bullseye/x86_64/Percona-Server-8.4.13-13-rd76e81f4-bullseye-x86_64-bundle.tar
 </code></pre></div>
 </li>
 <li>
-<p>Unpack the bundle to get the packages: <code>tar xvf Percona-Server-8.4.11-12-rd76e81f4-bullseye-x86_64-bundle.tar</code>.</p>
+<p>Unpack the bundle to get the packages: <code>tar xvf Percona-Server-8.4.13-13-rd76e81f4-bullseye-x86_64-bundle.tar</code>.</p>
 <p>After you unpack the bundle, you should see the following packages:</p>
 <div class="language-shell highlight" id="upgrade-packages-__highlight_2"><pre><span></span><code>ls<span class="w"> </span>*.deb
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="upgrade-packages-__highlight_3"><pre><span></span><code>llibperconaserverclient21-dev_8.4.11-12.bullseye_amd64.deb
-percona-server-dbg_8.4.11-12.bullseye_amd64.deb
-libperconaserverclient21_8.4.11-12.bullseye_amd64.deb
-percona-server-rocksdb_8.4.11-12.bullseye_amd64.deb
-percona-mysql-router_8.4.11-12.bullseye_amd64.deb
-percona-server-server_8.4.11-12.bullseye_amd64.deb
-percona-server-client_8.4.11-12.bullseye_amd64.deb
-percona-server-source_8.4.11-12.bullseye_amd64.deb
-percona-server-common_8.4.11-12.bullseye_amd64.deb
-percona-server-test_8.4.11-12.bullseye_amd64.deb
+<div class="language-text no-copy highlight" id="upgrade-packages-__highlight_3"><pre><span></span><code>llibperconaserverclient21-dev_8.4.13-13.bullseye_amd64.deb
+percona-server-dbg_8.4.13-13.bullseye_amd64.deb
+libperconaserverclient21_8.4.13-13.bullseye_amd64.deb
+percona-server-rocksdb_8.4.13-13.bullseye_amd64.deb
+percona-mysql-router_8.4.13-13.bullseye_amd64.deb
+percona-server-server_8.4.13-13.bullseye_amd64.deb
+percona-server-client_8.4.13-13.bullseye_amd64.deb
+percona-server-source_8.4.13-13.bullseye_amd64.deb
+percona-server-common_8.4.13-13.bullseye_amd64.deb
+percona-server-test_8.4.13-13.bullseye_amd64.deb
 </code></pre></div>
 </details>
 </li>
@@ -8269,14 +8396,14 @@ percona-server-test_8.4.11-12.bullseye_amd64.deb
 </code></pre></div>
 <p>This command installs the packages from the bundle. Another option is to
 download or specify only the packages you need for running Percona Server for MySQL
-installation (<code>libperconaserverclient21-dev_8.4.11-12.bullseye_amd64.deb</code>,
-<code>percona-server-client-8.4.11-12.bullseye_amd64.deb</code>,
-<code>percona-server-common-8.4.11-12.bullseye_amd64.deb</code>, and
-<code>percona-server-server-8.4.11-12.bullseye_amd64.deb</code>.</p>
+installation (<code>libperconaserverclient21-dev_8.4.13-13.bullseye_amd64.deb</code>,
+<code>percona-server-client-8.4.13-13.bullseye_amd64.deb</code>,
+<code>percona-server-common-8.4.13-13.bullseye_amd64.deb</code>, and
+<code>percona-server-server-8.4.13-13.bullseye_amd64.deb</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>When installing packages manually, you must resolve all the dependencies and install missing packages yourself. At least
-the following packages should be installed before installing Percona Server for MySQL 8.4.11-12:
+the following packages should be installed before installing Percona Server for MySQL 8.4.13-13:
 * <code>libmecab2</code>,
 * <code>libjemalloc1</code>,
 * <code>zlib1g-dev</code>,
@@ -8285,10 +8412,10 @@ the following packages should be installed before installing Percona Server for 
 </li>
 <li>
 <p>Running the upgrade:</p>
-<p>The mysqld binary automatically runs the upgrade process. To find more information, see <a href="https://dev.mysql.com/doc/refman/8.4.11-12/en/upgrading-what-is-upgraded.html">MySQL Upgrade Process Upgrades <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
+<p>The mysqld binary automatically runs the upgrade process. To find more information, see <a href="https://dev.mysql.com/doc/refman/8.4.13-13/en/upgrading-what-is-upgraded.html">MySQL Upgrade Process Upgrades <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
 </li>
 <li>
-<p>Restart the service with <code>service mysql restart</code>. After the service has been successfully restarted use the new Percona Server for MySQL 8.4.11-12.</p>
+<p>Restart the service with <code>service mysql restart</code>. After the service has been successfully restarted use the new Percona Server for MySQL 8.4.13-13.</p>
 </li>
 </ol>
 </div>
@@ -8300,10 +8427,10 @@ the following packages should be installed before installing Percona Server for 
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="upgrade-packages-__highlight_6"><pre><span></span><code>percona-server-shared-8.4.11-12.el9.x86_64
-percona-server-shared-compat-8.4.11-12.el9.x86_64
-percona-server-client-8.4.11-12.el9.x86_64
-percona-server-server-8.4.11-12.el9.x86_64
+<div class="language-text no-copy highlight" id="upgrade-packages-__highlight_6"><pre><span></span><code>percona-server-shared-8.4.13-13.el9.x86_64
+percona-server-shared-compat-8.4.13-13.el9.x86_64
+percona-server-client-8.4.13-13.el9.x86_64
+percona-server-server-8.4.13-13.el9.x86_64
 </code></pre></div>
 </details>
 <p>You may have the <code>shared-compat</code> package, which is required for compatibility.</p>
@@ -8316,25 +8443,25 @@ percona-server-server-8.4.11-12.el9.x86_64
 </code></pre></div>
 </li>
 <li>
-<p>Download the packages of the desired series for your architecture from the <a href="https://www.percona.com/downloads">Percona Software Downloads <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>. The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 8.4.11-12 packages for CentOS 9:</p>
-<div class="language-shell highlight" id="upgrade-packages-__highlight_8"><pre><span></span><code>wget<span class="w"> </span>https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/binary/redhat/9/x86_64/Percona-Server-8.4.11-12-rd76e81f4-el9-x86_64-bundle.tar
+<p>Download the packages of the desired series for your architecture from the <a href="https://www.percona.com/downloads">Percona Software Downloads <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>. The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 8.4.13-13 packages for CentOS 9:</p>
+<div class="language-shell highlight" id="upgrade-packages-__highlight_8"><pre><span></span><code>wget<span class="w"> </span>https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/binary/redhat/9/x86_64/Percona-Server-8.4.13-13-rd76e81f4-el9-x86_64-bundle.tar
 </code></pre></div>
 </li>
 <li>
 <p>Unpack the bundle to get the packages</p>
-<div class="language-shell highlight" id="upgrade-packages-__highlight_9"><pre><span></span><code>tar<span class="w"> </span>xvf<span class="w"> </span>Percona-Server-8.4.11-12-rd76e81f4-el9-x86_64-bundle.tar
+<div class="language-shell highlight" id="upgrade-packages-__highlight_9"><pre><span></span><code>tar<span class="w"> </span>xvf<span class="w"> </span>Percona-Server-8.4.13-13-rd76e81f4-el9-x86_64-bundle.tar
 </code></pre></div>
 <p>After you unpack the bundle, you should see the following packages: <code>ls \*.rpm</code></p>
 </li>
 <li>
 <p>Install Percona Server for MySQL:</p>
-<div class="language-shell highlight" id="upgrade-packages-__highlight_10"><pre><span></span><code>sudo<span class="w"> </span>rpm<span class="w"> </span>-ivh<span class="w"> </span>percona-server-server-8.4.11-12.el9.x86_64.rpm<span class="w"> </span><span class="se">\</span>
-percona-server-client-8.4.11-12.el9.x86_64.rpm<span class="w"> </span><span class="se">\</span>
-percona-server-shared-8.4.11-12.el9.x86_64.rpm<span class="w"> </span><span class="se">\</span>
-percona-server-shared-compat-8.4.11-12.el9.x86_64.rpm
+<div class="language-shell highlight" id="upgrade-packages-__highlight_10"><pre><span></span><code>sudo<span class="w"> </span>rpm<span class="w"> </span>-ivh<span class="w"> </span>percona-server-server-8.4.13-13.el9.x86_64.rpm<span class="w"> </span><span class="se">\</span>
+percona-server-client-8.4.13-13.el9.x86_64.rpm<span class="w"> </span><span class="se">\</span>
+percona-server-shared-8.4.13-13.el9.x86_64.rpm<span class="w"> </span><span class="se">\</span>
+percona-server-shared-compat-8.4.13-13.el9.x86_64.rpm
 </code></pre></div>
 <p>This command installs only packages required to run the Percona Server for MySQL
-8.4.11-12.</p>
+8.4.13-13.</p>
 </li>
 <li>
 <p>You can install all the packages (for debugging, testing, etc.) with <code>sudo rpm -ivh \*.rpm</code>.</p>
@@ -8359,7 +8486,7 @@ skip-grant-tables
 <p>The mysqld binary automatically runs the upgrade process. To find more information, see <a href="https://dev.mysql.com/doc/refman/8.4/en/upgrading-what-is-upgraded.html">MySQL Upgrade Process Upgrades <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
 </li>
 <li>
-<p>Restart the server with <code>service mysql restart</code>. After the service has been successfully restarted you can use the new Percona Server for MySQL 8.4.11-12.</p>
+<p>Restart the server with <code>service mysql restart</code>. After the service has been successfully restarted you can use the new Percona Server for MySQL 8.4.13-13.</p>
 </li>
 </ol>
 </div>
@@ -21709,6 +21836,7 @@ manually when upgrading your system from an older version.</p>
 <li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li>
 <li><a href="#verify-replication">Verify replication</a></li>
 </ul></section></div><style>
+
 
 
 

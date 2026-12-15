@@ -2,7 +2,7 @@
 
 # Percona XtraDB Cluster 8.4 Documentation
 
-This documentation is for the latest release: [Percona XtraDB Cluster 8.4.11-12](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.11-12.md) release notes.
+This documentation is for the latest release: [Percona XtraDB Cluster 8.4.13-13](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.13-13.md) release notes.
 
 [Percona XtraDB Cluster](https://www.percona.com/software/mysql-database/percona-xtradb-cluster) is a database clustering solution for MySQL. It ensures high availability, prevents downtime and data loss, and provides linear scalability for a growing environment.
 

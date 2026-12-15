@@ -8,7 +8,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 
 # Percona XtraDB Cluster 8.4 Documentation
 
-This documentation is for the latest release: [Percona XtraDB Cluster 8.4.11-12](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.11-12.md) release notes.
+This documentation is for the latest release: [Percona XtraDB Cluster 8.4.13-13](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.13-13.md) release notes.
 
 [Percona XtraDB Cluster](https://www.percona.com/software/mysql-database/percona-xtradb-cluster) is a database clustering solution for MySQL. It ensures high availability, prevents downtime and data loss, and provides linear scalability for a growing environment.
 
@@ -325,7 +325,7 @@ A version number identifies the innovation product release. The product contains
 
 Percona uses semantic version numbering, which follows the pattern of base version and build version. Percona assigns unique, non-negative integers in increasing order for each version release. The version number combines the base Percona Server for MySQL version number, the minor build version, and the custom build version, if needed.
 
-The version numbers for Percona XtraDB Cluster 8.4.11-12 define the following information:
+The version numbers for Percona XtraDB Cluster 8.4.13-13 define the following information:
 
 - Base version - the leftmost numbers indicate [MySQL 8.4](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/) version used as a base.
 - Minor build version - an internal number that increases by one every time Percona XtraDB Cluster is released.
@@ -2777,13 +2777,13 @@ Make a full backup (or dump if possible) of your database. Move the database con
    - `percona-server-common`
    - `libperconaserverclient21`
 
-   The following example downloads Percona Server for MySQL 8.4.11-12 packages for Debian 11.0:
+   The following example downloads Percona Server for MySQL 8.4.13-13 packages for Debian 11.0:
 
    ```shell
-   wget https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/binary/debian/bullseye/x86_64/Percona-Server-8.4.11-12-rd76e81f4-bullseye-x86_64-bundle.tar
+   wget https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/binary/debian/bullseye/x86_64/Percona-Server-8.4.13-13-rd76e81f4-bullseye-x86_64-bundle.tar
    ```
 
-1. Unpack the bundle to get the packages: `tar xvf Percona-Server-8.4.11-12-rd76e81f4-bullseye-x86_64-bundle.tar`.
+1. Unpack the bundle to get the packages: `tar xvf Percona-Server-8.4.13-13-rd76e81f4-bullseye-x86_64-bundle.tar`.
 
    After you unpack the bundle, you should see the following packages:
 
@@ -2794,16 +2794,16 @@ Make a full backup (or dump if possible) of your database. Move the database con
    Expected output
 
    ```text
-   llibperconaserverclient21-dev_8.4.11-12.bullseye_amd64.deb
-   percona-server-dbg_8.4.11-12.bullseye_amd64.deb
-   libperconaserverclient21_8.4.11-12.bullseye_amd64.deb
-   percona-server-rocksdb_8.4.11-12.bullseye_amd64.deb
-   percona-mysql-router_8.4.11-12.bullseye_amd64.deb
-   percona-server-server_8.4.11-12.bullseye_amd64.deb
-   percona-server-client_8.4.11-12.bullseye_amd64.deb
-   percona-server-source_8.4.11-12.bullseye_amd64.deb
-   percona-server-common_8.4.11-12.bullseye_amd64.deb
-   percona-server-test_8.4.11-12.bullseye_amd64.deb
+   llibperconaserverclient21-dev_8.4.13-13.bullseye_amd64.deb
+   percona-server-dbg_8.4.13-13.bullseye_amd64.deb
+   libperconaserverclient21_8.4.13-13.bullseye_amd64.deb
+   percona-server-rocksdb_8.4.13-13.bullseye_amd64.deb
+   percona-mysql-router_8.4.13-13.bullseye_amd64.deb
+   percona-server-server_8.4.13-13.bullseye_amd64.deb
+   percona-server-client_8.4.13-13.bullseye_amd64.deb
+   percona-server-source_8.4.13-13.bullseye_amd64.deb
+   percona-server-common_8.4.13-13.bullseye_amd64.deb
+   percona-server-test_8.4.13-13.bullseye_amd64.deb
    ```
 
 1. Install Percona Server for MySQL:
@@ -2812,17 +2812,17 @@ Make a full backup (or dump if possible) of your database. Move the database con
    sudo dpkg -i *.deb
    ```
 
-   This command installs the packages from the bundle. Another option is to download or specify only the packages you need for running Percona Server for MySQL installation (`libperconaserverclient21-dev_8.4.11-12.bullseye_amd64.deb`, `percona-server-client-8.4.11-12.bullseye_amd64.deb`, `percona-server-common-8.4.11-12.bullseye_amd64.deb`, and `percona-server-server-8.4.11-12.bullseye_amd64.deb`.
+   This command installs the packages from the bundle. Another option is to download or specify only the packages you need for running Percona Server for MySQL installation (`libperconaserverclient21-dev_8.4.13-13.bullseye_amd64.deb`, `percona-server-client-8.4.13-13.bullseye_amd64.deb`, `percona-server-common-8.4.13-13.bullseye_amd64.deb`, and `percona-server-server-8.4.13-13.bullseye_amd64.deb`.
 
    Warning
 
-   When installing packages manually, you must resolve all the dependencies and install missing packages yourself. At least the following packages should be installed before installing Percona Server for MySQL 8.4.11-12: * `libmecab2`, * `libjemalloc1`, * `zlib1g-dev`, * `libaio1`.
+   When installing packages manually, you must resolve all the dependencies and install missing packages yourself. At least the following packages should be installed before installing Percona Server for MySQL 8.4.13-13: * `libmecab2`, * `libjemalloc1`, * `zlib1g-dev`, * `libaio1`.
 
 1. Running the upgrade:
 
-   The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/8.4.11-12/en/upgrading-what-is-upgraded.html)
+   The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/8.4.13-13/en/upgrading-what-is-upgraded.html)
 
-1. Restart the service with `service mysql restart`. After the service has been successfully restarted use the new Percona Server for MySQL 8.4.11-12.
+1. Restart the service with `service mysql restart`. After the service has been successfully restarted use the new Percona Server for MySQL 8.4.13-13.
 
 **Red Hat-derived distributions**
 
@@ -2835,10 +2835,10 @@ Make a full backup (or dump if possible) of your database. Move the database con
    Expected output
 
    ```text
-   percona-server-shared-8.4.11-12.el9.x86_64
-   percona-server-shared-compat-8.4.11-12.el9.x86_64
-   percona-server-client-8.4.11-12.el9.x86_64
-   percona-server-server-8.4.11-12.el9.x86_64
+   percona-server-shared-8.4.13-13.el9.x86_64
+   percona-server-shared-compat-8.4.13-13.el9.x86_64
+   percona-server-client-8.4.13-13.el9.x86_64
+   percona-server-server-8.4.13-13.el9.x86_64
    ```
 
    You may have the `shared-compat` package, which is required for compatibility.
@@ -2853,16 +2853,16 @@ Make a full backup (or dump if possible) of your database. Move the database con
    rpm -qa | grep '^mysql-'| xargs rpm -e --nodeps`
    ```
 
-1. Download the packages of the desired series for your architecture from the [Percona Software Downloads](https://www.percona.com/downloads) . The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 8.4.11-12 packages for CentOS 9:
+1. Download the packages of the desired series for your architecture from the [Percona Software Downloads](https://www.percona.com/downloads) . The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 8.4.13-13 packages for CentOS 9:
 
    ```shell
-   wget https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.11-12/binary/redhat/9/x86_64/Percona-Server-8.4.11-12-rd76e81f4-el9-x86_64-bundle.tar
+   wget https://downloads.percona.com/downloads/Percona-Server-8.4/Percona-Server-8.4.13-13/binary/redhat/9/x86_64/Percona-Server-8.4.13-13-rd76e81f4-el9-x86_64-bundle.tar
    ```
 
 1. Unpack the bundle to get the packages
 
    ```shell
-   tar xvf Percona-Server-8.4.11-12-rd76e81f4-el9-x86_64-bundle.tar
+   tar xvf Percona-Server-8.4.13-13-rd76e81f4-el9-x86_64-bundle.tar
    ```
 
    After you unpack the bundle, you should see the following packages: `ls \*.rpm`
@@ -2870,13 +2870,13 @@ Make a full backup (or dump if possible) of your database. Move the database con
 1. Install Percona Server for MySQL:
 
    ```shell
-   sudo rpm -ivh percona-server-server-8.4.11-12.el9.x86_64.rpm \
-   percona-server-client-8.4.11-12.el9.x86_64.rpm \
-   percona-server-shared-8.4.11-12.el9.x86_64.rpm \
-   percona-server-shared-compat-8.4.11-12.el9.x86_64.rpm
+   sudo rpm -ivh percona-server-server-8.4.13-13.el9.x86_64.rpm \
+   percona-server-client-8.4.13-13.el9.x86_64.rpm \
+   percona-server-shared-8.4.13-13.el9.x86_64.rpm \
+   percona-server-shared-compat-8.4.13-13.el9.x86_64.rpm
    ```
 
-   This command installs only packages required to run the Percona Server for MySQL 8.4.11-12.
+   This command installs only packages required to run the Percona Server for MySQL 8.4.13-13.
 
 1. You can install all the packages (for debugging, testing, etc.) with `sudo rpm -ivh \*.rpm`.
 
@@ -2901,7 +2901,7 @@ Make a full backup (or dump if possible) of your database. Move the database con
 
    The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/8.4/en/upgrading-what-is-upgraded.html)
 
-1. Restart the server with `service mysql restart`. After the service has been successfully restarted you can use the new Percona Server for MySQL 8.4.11-12.
+1. Restart the server with `service mysql restart`. After the service has been successfully restarted you can use the new Percona Server for MySQL 8.4.13-13.
 # PXC security
 
 # Security basics
@@ -13008,7 +13008,8 @@ In the event of doubt as to any of the conditions or exceptions outlined in this
 
 # Percona XtraDB Cluster 8.4 release notes index
 
-- [Percona XtraDB Cluster 8.4.12-12 (2026-11-10)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.12-12.md)
+- [Percona XtraDB Cluster 8.4.13-13 (2026-12-15)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.13-13.md)
+- [Percona XtraDB Cluster 8.4.11-12 (2026-11-12)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.11-12.md)
 - [Percona XtraDB Cluster 8.4.11-11 (2026-10-05)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.11-11.md)
 - [Percona XtraDB Cluster 8.4.10-10 (2026-07-27)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.10-10.md)
 - [Percona XtraDB Cluster 8.4.8-8 (2026-04-15)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.8-8.md)
@@ -13019,11 +13020,74 @@ In the event of doubt as to any of the conditions or exceptions outlined in this
 - [Percona XtraDB Cluster 8.4.3-3 (2025-01-21)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.3-3.md)
 - [Percona XtraDB Cluster 8.4.2-2 (2024-12-11)](https://docs.percona.com/percona-xtradb-cluster/8.4/release-notes/8.4.2-2.md)
 
+# Percona XtraDB Cluster 8.4.13-13 (2026-12-15)
+
+Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.
+
+Percona XtraDB Cluster 8.4.13-13 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the [Percona Server for MySQL 8.4.13-13 (2026-11-30) release notes](https://docs.percona.com/percona-server/8.4/release-notes/8.4.13-13.html).
+
+Percona Server for MySQL 8.4.13-13 includes all the features and bug fixes available in the MySQL 8.4.13 Community edition and applicable security fixes from MySQL 8.4.13.1 Critical Security Patch Update (CSPU) notice in addition to enterprise-grade features developed by Percona.
+
+## Release highlights
+
+### Percona Server for MySQL 8.4.13-13
+
+Percona Server for MySQL 8.4.13-13 introduces the following new features and improvements:
+
+- Added the Keyring Encrypted File component.
+- Added support for Password-Based Key Derivation Function 2 (PBKDF2), a stronger method for protecting passwords, backported from version 9.7.
+- Added support for proxied users with long group names or IDs in the OpenID Connect (OIDC) plugin.
+- Audit Log Filter now logs query text in UTF-8. Previously it used the client character set, which produced invalid UTF-8 in JSON logs and `audit_log_read()`.
+- Added a “dropping table” thread state so DROP TABLE operations are no longer shown as “checking permissions”.
+- Added support for regular expressions (regex) in Audit Log Component filters.
+- Reduced contention on internal block mutexes, which improves performance under heavy concurrent workloads.
+- The OpenID (OIDC) authentication plugin ships with an installation script, so you no longer have to install and configure this plugin manually.
+- Improved how InnoDB tracks read-write lock holders, which reduces overhead and improves performance under heavy workloads.
+
+### MySQL 8.4.13
+
+Improvements and bug fixes introduced by Oracle for MySQL 8.4.13 and included in Percona Server for MySQL are the following:
+
+- Stale Adaptive Hash Index (AHI) Data Fix: Resolved an issue where point lookups returned outdated data after a modified table’s tablespace was discarded and replaced with an older imported image. Outdated AHI entries are safely bypassed as cache misses, forcing the system to perform a standard B-tree traversal.
+- Failed Tablespace Import Cleanup: Prevented an assertion error that could occur during page eviction if an `ALTER TABLE ... IMPORT TABLESPACE` command failed. The cleanup process now correctly preserves the index space identifier so that leftover AHI entries can be properly purged.
+- Fatal Page Reorganization Mismatches: Addressed a severe vulnerability where InnoDB would ignore size discrepancies during page reorganization without logging the necessary redo data, risking database corruption or recovery failures after a crash. These mismatches are now appropriately classified as fatal errors to prevent inconsistent states from persisting.
+- Self-Referencing Foreign Keys: Patched a bug that previously caused problems when attempting to rename columns bound by self-referencing foreign key constraints.
+
+Find the complete list of changes in the MySQL release notes:
+
+- [MySQL 8.4.13 release notes](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13.html): features and bug fixes
+- [MySQL 8.4.13.1 release notes](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html): Critical Security Patch Update (CSPU)
+
+### Galera 26.4.29
+
+Percona XtraDB Cluster 8.4.13-13 updates Galera to version 26.4.29. Find the complete list of changes in the [Galera 26.4.29 release notes](https://mariadb.com/docs/release-notes/galera-cluster/26.4/26.4.29).
+
+## Improvements
+
+- [PXC-5338](https://perconadev.atlassian.net/browse/PXC-5338): Increased the `TimeoutStartSec` value in the `mysql@.service` systemd unit to give nodes more time to start.
+- [PXC-5341](https://perconadev.atlassian.net/browse/PXC-5341): Reverts the behavior of `pxc_strict_mode` set to `ENFORCING` or `MASTER` to the behavior in Percona XtraDB Cluster 8.4.10-10. Percona XtraDB Cluster 8.4.11-11 changed this behavior (PXC-5106) by enabling `sql_require_primary_key` globally, which broke backward compatibility. Percona XtraDB Cluster no longer enables `sql_require_primary_key` when `pxc_strict_mode` is `ENFORCING` or `MASTER`, and no longer rejects setting `sql_require_primary_key` to `OFF`. You can again create or alter a table without a primary key, but you still cannot run DML statements on it.
+- [PXC-5370](https://perconadev.atlassian.net/browse/PXC-5370): Prevents a node from aborting with the Galera error `unexpected trx release state`. The error occurred when the node replayed a brute force (BF) aborted `INSERT ... ON DUPLICATE KEY UPDATE` statement that did not change any row.
+
+## Bug fixes
+
+- [PXC-5140](https://perconadev.atlassian.net/browse/PXC-5140): Fixed an issue where an invisible primary key was generated even after `sql_generate_invisible_primary_key` was set to `OFF` globally.
+- [PXC-5203](https://perconadev.atlassian.net/browse/PXC-5203): Fixed an issue where running write statements in a session that held a backup lock, taken with `LOCK TABLES FOR BACKUP`, could disrupt the cluster. The node could fail and leave the cluster, or the session could hang and block writes on that node until it was restarted, which could eventually stall the whole cluster through flow control.
+- [PXC-5289](https://perconadev.atlassian.net/browse/PXC-5289): Fixed an issue where the Clone State Snapshot Transfer (SST) method, `wsrep_sst_clone`, did not work when `require_secure_transport` was set to `ON`.
+- [PXC-5290](https://perconadev.atlassian.net/browse/PXC-5290): Fixed an issue where Clone SST failed to initialize the data directory after a crash when `innodb_temp_tablespaces_dir` was located outside the data directory.
+- [PXC-5330](https://perconadev.atlassian.net/browse/PXC-5330): Fixed an issue where the Clone SST joiner aborted with the `Operation not permitted` error on Ubuntu 24.04 when the data directory already contained `*.pem` files, because `mv -n` exited with status 1 under `errexit`.
+
+## Useful links
+
+- The [Percona XtraDB Cluster installation instructions](https://docs.percona.com/percona-xtradb-cluster/8.4/install-index.html)
+- The [Percona XtraDB Cluster downloads](https://www.percona.com/mysql/software/percona-xtradb-cluster)
+- The [Percona XtraDB Cluster GitHub location](https://github.com/percona/percona-xtradb-cluster)
+- To contribute to the documentation, review the [Documentation Contribution Guide](https://github.com/percona/pxc-docs/blob/8.4/contributing.md)
+
 # Percona XtraDB Cluster 8.4.11-12 (2026-11-12)
 
 Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.
 
-Percona XtraDB Cluster 8.4.11-12 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the [Percona Server for MySQL 8.4.12-12 (2026-11-10) release notes](https://docs.percona.com/percona-server/8.4/release-notes/8.4.12-12.html).
+Percona XtraDB Cluster 8.4.11-12 is based on Percona Server for MySQL and includes all improvements and bug fixes available in the [Percona Server for MySQL 8.4.11-12 release notes](https://docs.percona.com/percona-server/8.4/release-notes/8.4.11-12.html).
 
 A note on MySQL 8.4.12
 
