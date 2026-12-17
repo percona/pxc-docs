@@ -25,7 +25,7 @@ on Red Hat Enterprise Linux (RHEL) 10 servers, using the packages from Percona r
 
 The procedure described in this tutorial requires the following:
 
-* All three nodes have Red Hat Enterprise Linux 8 installed.
+* All three nodes have Red Hat Enterprise Linux 10 installed.
 
 * The firewall on all nodes is configured to allow connecting
 to ports 3306, 4444, 4567 and 4568.
