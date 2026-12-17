@@ -10,7 +10,7 @@ A version number identifies the innovation product release. The product contains
 
 Percona uses semantic version numbering, which follows the pattern of base version and build version. Percona assigns unique, non-negative integers in increasing order for each version release. The version number combines the base Percona Server for MySQL version number, the minor build version, and the custom build version, if needed.
 
-The version numbers for Percona XtraDB Cluster 9.7.2-3 define the following information:
+The version numbers for Percona XtraDB Cluster 9.7.4-4 define the following information:
 
 - Base version - the leftmost numbers indicate [MySQL 9.7](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/) version used as a base.
 - Minor build version - an internal number that increases by one every time Percona XtraDB Cluster is released.

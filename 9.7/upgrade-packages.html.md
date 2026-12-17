@@ -17,13 +17,13 @@ Make a full backup (or dump if possible) of your database. Move the database con
    - `percona-server-common`
    - `libperconaserverclient21`
 
-   The following example downloads Percona Server for MySQL 9.7.2-3 packages for Debian 11.0:
+   The following example downloads Percona Server for MySQL 9.7.4-4 packages for Debian 11.0:
 
    ```shell
-   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/binary/debian/bullseye/x86_64/Percona-Server-9.7.2-3-rd76e81f4-bullseye-x86_64-bundle.tar
+   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/binary/debian/bullseye/x86_64/Percona-Server-9.7.4-4-rd76e81f4-bullseye-x86_64-bundle.tar
    ```
 
-1. Unpack the bundle to get the packages: `tar xvf Percona-Server-9.7.2-3-rd76e81f4-bullseye-x86_64-bundle.tar`.
+1. Unpack the bundle to get the packages: `tar xvf Percona-Server-9.7.4-4-rd76e81f4-bullseye-x86_64-bundle.tar`.
 
    After you unpack the bundle, you should see the following packages:
 
@@ -34,16 +34,16 @@ Make a full backup (or dump if possible) of your database. Move the database con
    Expected output
 
    ```text
-   llibperconaserverclient21-dev_9.7.2-3.bullseye_amd64.deb
-   percona-server-dbg_9.7.2-3.bullseye_amd64.deb
-   libperconaserverclient21_9.7.2-3.bullseye_amd64.deb
-   percona-server-rocksdb_9.7.2-3.bullseye_amd64.deb
-   percona-mysql-router_9.7.2-3.bullseye_amd64.deb
-   percona-server-server_9.7.2-3.bullseye_amd64.deb
-   percona-server-client_9.7.2-3.bullseye_amd64.deb
-   percona-server-source_9.7.2-3.bullseye_amd64.deb
-   percona-server-common_9.7.2-3.bullseye_amd64.deb
-   percona-server-test_9.7.2-3.bullseye_amd64.deb
+   llibperconaserverclient21-dev_9.7.4-4.bullseye_amd64.deb
+   percona-server-dbg_9.7.4-4.bullseye_amd64.deb
+   libperconaserverclient21_9.7.4-4.bullseye_amd64.deb
+   percona-server-rocksdb_9.7.4-4.bullseye_amd64.deb
+   percona-mysql-router_9.7.4-4.bullseye_amd64.deb
+   percona-server-server_9.7.4-4.bullseye_amd64.deb
+   percona-server-client_9.7.4-4.bullseye_amd64.deb
+   percona-server-source_9.7.4-4.bullseye_amd64.deb
+   percona-server-common_9.7.4-4.bullseye_amd64.deb
+   percona-server-test_9.7.4-4.bullseye_amd64.deb
    ```
 
 1. Install Percona Server for MySQL:
@@ -52,17 +52,17 @@ Make a full backup (or dump if possible) of your database. Move the database con
    sudo dpkg -i *.deb
    ```
 
-   This command installs the packages from the bundle. Another option is to download or specify only the packages you need for running Percona Server for MySQL installation (`libperconaserverclient21-dev_9.7.2-3.bullseye_amd64.deb`, `percona-server-client-9.7.2-3.bullseye_amd64.deb`, `percona-server-common-9.7.2-3.bullseye_amd64.deb`, and `percona-server-server-9.7.2-3.bullseye_amd64.deb`.
+   This command installs the packages from the bundle. Another option is to download or specify only the packages you need for running Percona Server for MySQL installation (`libperconaserverclient21-dev_9.7.4-4.bullseye_amd64.deb`, `percona-server-client-9.7.4-4.bullseye_amd64.deb`, `percona-server-common-9.7.4-4.bullseye_amd64.deb`, and `percona-server-server-9.7.4-4.bullseye_amd64.deb`.
 
    Warning
 
-   When installing packages manually, you must resolve all the dependencies and install missing packages yourself. At least the following packages should be installed before installing Percona Server for MySQL 9.7.2-3: * `libmecab2`, * `libjemalloc1`, * `zlib1g-dev`, * `libaio1`.
+   When installing packages manually, you must resolve all the dependencies and install missing packages yourself. At least the following packages should be installed before installing Percona Server for MySQL 9.7.4-4: * `libmecab2`, * `libjemalloc1`, * `zlib1g-dev`, * `libaio1`.
 
 1. Running the upgrade:
 
-   The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/9.7.2-3/en/upgrading-what-is-upgraded.html)
+   The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/9.7.4-4/en/upgrading-what-is-upgraded.html)
 
-1. Restart the service with `service mysql restart`. After the service has been successfully restarted use the new Percona Server for MySQL 9.7.2-3.
+1. Restart the service with `service mysql restart`. After the service has been successfully restarted use the new Percona Server for MySQL 9.7.4-4.
 
 **Red Hat-derived distributions**
 
@@ -75,10 +75,10 @@ Make a full backup (or dump if possible) of your database. Move the database con
    Expected output
 
    ```text
-   percona-server-shared-9.7.2-3.el9.x86_64
-   percona-server-shared-compat-9.7.2-3.el9.x86_64
-   percona-server-client-9.7.2-3.el9.x86_64
-   percona-server-server-9.7.2-3.el9.x86_64
+   percona-server-shared-9.7.4-4.el9.x86_64
+   percona-server-shared-compat-9.7.4-4.el9.x86_64
+   percona-server-client-9.7.4-4.el9.x86_64
+   percona-server-server-9.7.4-4.el9.x86_64
    ```
 
    You may have the `shared-compat` package, which is required for compatibility.
@@ -93,16 +93,16 @@ Make a full backup (or dump if possible) of your database. Move the database con
    rpm -qa | grep '^mysql-'| xargs rpm -e --nodeps`
    ```
 
-1. Download the packages of the desired series for your architecture from the [Percona Software Downloads](https://www.percona.com/downloads) . The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 9.7.2-3 packages for CentOS 9:
+1. Download the packages of the desired series for your architecture from the [Percona Software Downloads](https://www.percona.com/downloads) . The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 9.7.4-4 packages for CentOS 9:
 
    ```shell
-   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/binary/redhat/9/aarch64/Percona-Server-9.7.2-3-rd76e81f4-el9-aarch64-bundle.tar
+   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/binary/redhat/9/aarch64/Percona-Server-9.7.4-4-rd76e81f4-el9-aarch64-bundle.tar
    ```
 
 1. Unpack the bundle to get the packages
 
    ```shell
-   tar xvf Percona-Server-9.7.2-3-rd76e81f4-el9-aarch64-bundle.tar
+   tar xvf Percona-Server-9.7.4-4-rd76e81f4-el9-aarch64-bundle.tar
    ```
 
    After you unpack the bundle, you should see the following packages: `ls \*.rpm`
@@ -110,13 +110,13 @@ Make a full backup (or dump if possible) of your database. Move the database con
 1. Install Percona Server for MySQL:
 
    ```shell
-   sudo rpm -ivh percona-server-server-9.7.2-3.el9.x86_64.rpm \
-   percona-server-client-9.7.2-3.el9.x86_64.rpm \
-   percona-server-shared-9.7.2-3.el9.x86_64.rpm \
-   percona-server-shared-compat-9.7.2-3.el9.x86_64.rpm
+   sudo rpm -ivh percona-server-server-9.7.4-4.el9.x86_64.rpm \
+   percona-server-client-9.7.4-4.el9.x86_64.rpm \
+   percona-server-shared-9.7.4-4.el9.x86_64.rpm \
+   percona-server-shared-compat-9.7.4-4.el9.x86_64.rpm
    ```
 
-   This command installs only packages required to run the Percona Server for MySQL 9.7.2-3.
+   This command installs only packages required to run the Percona Server for MySQL 9.7.4-4.
 
 1. You can install all the packages (for debugging, testing, etc.) with `sudo rpm -ivh \*.rpm`.
 
@@ -141,4 +141,4 @@ Make a full backup (or dump if possible) of your database. Move the database con
 
    The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/9.7/en/upgrading-what-is-upgraded.html)
 
-1. Restart the server with `service mysql restart`. After the service has been successfully restarted you can use the new Percona Server for MySQL 9.7.2-3.
+1. Restart the server with `service mysql restart`. After the service has been successfully restarted you can use the new Percona Server for MySQL 9.7.4-4.

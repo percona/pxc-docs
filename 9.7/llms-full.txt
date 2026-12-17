@@ -8,7 +8,7 @@ Each page below is also available as markdown. For the documentation of all Perc
 
 # Percona XtraDB Cluster 9.7 Documentation
 
-This documentation is for the latest release: [Percona XtraDB Cluster 9.7.2-3](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.2-3.md) release notes.
+This documentation is for the latest release: [Percona XtraDB Cluster 9.7.4-4](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.4-4.md) release notes.
 
 [Percona XtraDB Cluster](https://www.percona.com/software/mysql-database/percona-xtradb-cluster) is a database clustering solution for MySQL. It ensures high availability, prevents downtime and data loss, and provides linear scalability for a growing environment.
 
@@ -242,7 +242,7 @@ The following limitations apply to Percona XtraDB Cluster:
 
   A primary key keeps row order identical on every node. The `DELETE` statement is not supported on tables without a primary key.
 
-  When [`pxc_strict_mode`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`, Percona XtraDB Cluster sets [`sql_require_primary_key`](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON`. The cluster rejects any attempt to set `sql_require_primary_key` to `OFF`. `CREATE TABLE` and `ALTER TABLE` statements that would leave a table without a primary key fail. For details, see [Primary key requirement](https://docs.percona.com/percona-xtradb-cluster/9.7/strict-mode.md#primary-key-requirement).
+  When [`pxc_strict_mode`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`, the server denies DML statements that write to a table without an explicit primary key. To also block creating such tables, set [`sql_require_primary_key`](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON`. For details, see [Primary key requirement](https://docs.percona.com/percona-xtradb-cluster/9.7/strict-mode.md#primary-key-requirement).
 
   See also
 
@@ -319,7 +319,7 @@ A version number identifies the innovation product release. The product contains
 
 Percona uses semantic version numbering, which follows the pattern of base version and build version. Percona assigns unique, non-negative integers in increasing order for each version release. The version number combines the base Percona Server for MySQL version number, the minor build version, and the custom build version, if needed.
 
-The version numbers for Percona XtraDB Cluster 9.7.2-3 define the following information:
+The version numbers for Percona XtraDB Cluster 9.7.4-4 define the following information:
 
 - Base version - the leftmost numbers indicate [MySQL 9.7](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/) version used as a base.
 - Minor build version - an internal number that increases by one every time Percona XtraDB Cluster is released.
@@ -467,49 +467,25 @@ The [`wsrep_replicate_myisam`](https://docs.percona.com/percona-xtradb-cluster/9
 
 Percona XtraDB Cluster requires every replicated table to have an explicit primary key. A missing primary key prevents write-set replication from guaranteeing identical row order across nodes. The `DELETE` statement also fails on tables without a primary key. For related guidance, see [Limitations](https://docs.percona.com/percona-xtradb-cluster/9.7/limitation.md) and [`wsrep_certify_nonPK`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#wsrep_certify_nonpk).
 
-The [`sql_require_primary_key`](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_sql_require_primary_key) variable rejects `CREATE TABLE` and `ALTER TABLE` statements that would leave a table without a primary key. When [`pxc_strict_mode`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`, Percona XtraDB Cluster manages `sql_require_primary_key` to align both policies.
+In `ENFORCING` or `MASTER` mode, Percona XtraDB Cluster denies DML statements that write to a table without an explicit primary key and logs an error. You can still create or alter a table without a primary key. To reject `CREATE TABLE` and `ALTER TABLE` statements that would leave a table without a primary key, set [`sql_require_primary_key`](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON`. Percona XtraDB Cluster does not change the value of `sql_require_primary_key` in any mode.
 
-The following rules apply while [`pxc_strict_mode`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`:
+Version update
 
-- Switching to `ENFORCING` or `MASTER` sets the global `sql_require_primary_key` to `ON` when the previous value was `OFF`. The server log records the change:
-
-  ```text
-  Setting sql_require_primary_key=ON because pxc_strict_mode is being changed to ENFORCING.
-  ```
-
-- Setting `sql_require_primary_key=OFF` is rejected. Both `SET GLOBAL` and `SET SESSION` return the following error:
-
-  ```text
-  ERROR 42000: Variable 'sql_require_primary_key' can't be set to the value of 'OFF'
-  ```
-
-  The error log records the reason:
-
-  ```text
-  Cannot set sql_require_primary_key=OFF while pxc_strict_mode is ENFORCING.
-  ```
-
-- Existing sessions retain their session value of `sql_require_primary_key`. Reconnect or update the session value explicitly to inherit the updated global default.
-
-- Lowering [`pxc_strict_mode`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#pxc_strict_mode) to `DISABLED` or `PERMISSIVE` does not reset `sql_require_primary_key`. Set the variable explicitly to allow tables without a primary key.
+In Percona XtraDB Cluster 9.7.2-2 and 9.7.2-3, the `ENFORCING` and `MASTER` modes set `sql_require_primary_key` to `ON` and rejected the `OFF` value. Percona XtraDB Cluster 9.7.4-4 reverts this behavior.
 
 The following table summarizes startup and runtime behavior by mode:
 
-| Mode                   | Startup behavior                                                                                             | Runtime behavior                                                                                                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DISABLED`             | No validation runs. `sql_require_primary_key` keeps the configured value.                                    | All operations are permitted. `sql_require_primary_key` accepts `ON` or `OFF`.                                                                                                                                |
-| `ENFORCING` / `MASTER` | If Galera is active and `sql_require_primary_key` is `OFF`, Percona XtraDB Cluster forces the value to `ON`. | Switching to this mode sets `sql_require_primary_key` to `ON` when the previous value was `OFF`. Setting `sql_require_primary_key=OFF` is rejected. Creating or altering a table without a primary key fails. |
-| `PERMISSIVE`           | No validation runs. `sql_require_primary_key` keeps the configured value.                                    | All operations are permitted. A warning is logged for any undesirable operation on a table without an explicit primary key. `sql_require_primary_key` accepts `ON` or `OFF`.                                  |
+| Mode                   | Startup behavior    | Runtime behavior                                                                                                               |
+| ---------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `DISABLED`             | No validation runs. | The server permits all operations.                                                                                             |
+| `ENFORCING` / `MASTER` | No validation runs. | The server denies DML statements that write to a table without an explicit primary key and logs an error.                      |
+| `PERMISSIVE`           | No validation runs. | The server permits all operations and logs a warning for any undesirable operation on a table without an explicit primary key. |
 
-Error message when creating or altering a table without a primary key
+Error message for a DML statement on a table without a primary key
 
 ```text
-ERROR HY000: Unable to create or change a table without a primary key, when the system variable 'sql_require_primary_key' is set. Add a primary key to the table or unset this variable to avoid this message. Note that tables without a primary key can cause performance problems in row-based replication, so please consult your DBA before changing this setting.
+ERROR 1105 (HY000): Percona-XtraDB-Cluster prohibits use of DML command on a table (test.t1) without an explicit primary key with pxc_strict_mode = ENFORCING or MASTER
 ```
-
-Note
-
-Replication applier threads use replicated session metadata for each event. Events that originated on a non-strict source continue to apply on a strict-mode node. The events apply even when the source had `sql_require_primary_key` set to `OFF`. Use [`wsrep_certify_nonPK`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#wsrep_certify_nonpk) only as a fallback for existing tables without a primary key.
 
 ### Log output
 
@@ -1139,7 +1115,7 @@ Compile Percona XtraDB Cluster from source:
 
    The snippets target `Linux-x86_64`. On ARM64, rewrite filenames for your chip (`aarch64`, `arm64`, …); never reuse paths that disagree with your download.
 
-   Stage everything under `pxc-build/pxc_extra`, then rename to match the `mv` targets in the snippet. Map `glibc2.xx`, `9.7.x`, and `8.4.x` to the strings in your real filenames (for example `9.7.2-3` and `8.4.2-2`). Aim each `tar` and `mv` at the top-level folder that unpack creates.
+   Stage everything under `pxc-build/pxc_extra`, then rename to match the `mv` targets in the snippet. Map `glibc2.xx`, `9.7.x`, and `8.4.x` to the strings in your real filenames (for example `9.7.4-4` and `8.4.2-2`). Aim each `tar` and `mv` at the top-level folder that unpack creates.
 
    ```shell
    mkdir -p ./pxc-build/pxc_extra
@@ -2678,13 +2654,13 @@ Make a full backup (or dump if possible) of your database. Move the database con
    - `percona-server-common`
    - `libperconaserverclient21`
 
-   The following example downloads Percona Server for MySQL 9.7.2-3 packages for Debian 11.0:
+   The following example downloads Percona Server for MySQL 9.7.4-4 packages for Debian 11.0:
 
    ```shell
-   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/binary/debian/bullseye/x86_64/Percona-Server-9.7.2-3-rd76e81f4-bullseye-x86_64-bundle.tar
+   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/binary/debian/bullseye/x86_64/Percona-Server-9.7.4-4-rd76e81f4-bullseye-x86_64-bundle.tar
    ```
 
-1. Unpack the bundle to get the packages: `tar xvf Percona-Server-9.7.2-3-rd76e81f4-bullseye-x86_64-bundle.tar`.
+1. Unpack the bundle to get the packages: `tar xvf Percona-Server-9.7.4-4-rd76e81f4-bullseye-x86_64-bundle.tar`.
 
    After you unpack the bundle, you should see the following packages:
 
@@ -2695,16 +2671,16 @@ Make a full backup (or dump if possible) of your database. Move the database con
    Expected output
 
    ```text
-   llibperconaserverclient21-dev_9.7.2-3.bullseye_amd64.deb
-   percona-server-dbg_9.7.2-3.bullseye_amd64.deb
-   libperconaserverclient21_9.7.2-3.bullseye_amd64.deb
-   percona-server-rocksdb_9.7.2-3.bullseye_amd64.deb
-   percona-mysql-router_9.7.2-3.bullseye_amd64.deb
-   percona-server-server_9.7.2-3.bullseye_amd64.deb
-   percona-server-client_9.7.2-3.bullseye_amd64.deb
-   percona-server-source_9.7.2-3.bullseye_amd64.deb
-   percona-server-common_9.7.2-3.bullseye_amd64.deb
-   percona-server-test_9.7.2-3.bullseye_amd64.deb
+   llibperconaserverclient21-dev_9.7.4-4.bullseye_amd64.deb
+   percona-server-dbg_9.7.4-4.bullseye_amd64.deb
+   libperconaserverclient21_9.7.4-4.bullseye_amd64.deb
+   percona-server-rocksdb_9.7.4-4.bullseye_amd64.deb
+   percona-mysql-router_9.7.4-4.bullseye_amd64.deb
+   percona-server-server_9.7.4-4.bullseye_amd64.deb
+   percona-server-client_9.7.4-4.bullseye_amd64.deb
+   percona-server-source_9.7.4-4.bullseye_amd64.deb
+   percona-server-common_9.7.4-4.bullseye_amd64.deb
+   percona-server-test_9.7.4-4.bullseye_amd64.deb
    ```
 
 1. Install Percona Server for MySQL:
@@ -2713,17 +2689,17 @@ Make a full backup (or dump if possible) of your database. Move the database con
    sudo dpkg -i *.deb
    ```
 
-   This command installs the packages from the bundle. Another option is to download or specify only the packages you need for running Percona Server for MySQL installation (`libperconaserverclient21-dev_9.7.2-3.bullseye_amd64.deb`, `percona-server-client-9.7.2-3.bullseye_amd64.deb`, `percona-server-common-9.7.2-3.bullseye_amd64.deb`, and `percona-server-server-9.7.2-3.bullseye_amd64.deb`.
+   This command installs the packages from the bundle. Another option is to download or specify only the packages you need for running Percona Server for MySQL installation (`libperconaserverclient21-dev_9.7.4-4.bullseye_amd64.deb`, `percona-server-client-9.7.4-4.bullseye_amd64.deb`, `percona-server-common-9.7.4-4.bullseye_amd64.deb`, and `percona-server-server-9.7.4-4.bullseye_amd64.deb`.
 
    Warning
 
-   When installing packages manually, you must resolve all the dependencies and install missing packages yourself. At least the following packages should be installed before installing Percona Server for MySQL 9.7.2-3: * `libmecab2`, * `libjemalloc1`, * `zlib1g-dev`, * `libaio1`.
+   When installing packages manually, you must resolve all the dependencies and install missing packages yourself. At least the following packages should be installed before installing Percona Server for MySQL 9.7.4-4: * `libmecab2`, * `libjemalloc1`, * `zlib1g-dev`, * `libaio1`.
 
 1. Running the upgrade:
 
-   The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/9.7.2-3/en/upgrading-what-is-upgraded.html)
+   The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/9.7.4-4/en/upgrading-what-is-upgraded.html)
 
-1. Restart the service with `service mysql restart`. After the service has been successfully restarted use the new Percona Server for MySQL 9.7.2-3.
+1. Restart the service with `service mysql restart`. After the service has been successfully restarted use the new Percona Server for MySQL 9.7.4-4.
 
 **Red Hat-derived distributions**
 
@@ -2736,10 +2712,10 @@ Make a full backup (or dump if possible) of your database. Move the database con
    Expected output
 
    ```text
-   percona-server-shared-9.7.2-3.el9.x86_64
-   percona-server-shared-compat-9.7.2-3.el9.x86_64
-   percona-server-client-9.7.2-3.el9.x86_64
-   percona-server-server-9.7.2-3.el9.x86_64
+   percona-server-shared-9.7.4-4.el9.x86_64
+   percona-server-shared-compat-9.7.4-4.el9.x86_64
+   percona-server-client-9.7.4-4.el9.x86_64
+   percona-server-server-9.7.4-4.el9.x86_64
    ```
 
    You may have the `shared-compat` package, which is required for compatibility.
@@ -2754,16 +2730,16 @@ Make a full backup (or dump if possible) of your database. Move the database con
    rpm -qa | grep '^mysql-'| xargs rpm -e --nodeps`
    ```
 
-1. Download the packages of the desired series for your architecture from the [Percona Software Downloads](https://www.percona.com/downloads) . The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 9.7.2-3 packages for CentOS 9:
+1. Download the packages of the desired series for your architecture from the [Percona Software Downloads](https://www.percona.com/downloads) . The easiest way is to download the bundle which contains all the packages. The following example downloads Percona Server for MySQL 9.7.4-4 packages for CentOS 9:
 
    ```shell
-   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.2-3/binary/redhat/9/aarch64/Percona-Server-9.7.2-3-rd76e81f4-el9-aarch64-bundle.tar
+   wget https://downloads.percona.com/downloads/Percona-Server-9.7/Percona-Server-9.7.4-4/binary/redhat/9/aarch64/Percona-Server-9.7.4-4-rd76e81f4-el9-aarch64-bundle.tar
    ```
 
 1. Unpack the bundle to get the packages
 
    ```shell
-   tar xvf Percona-Server-9.7.2-3-rd76e81f4-el9-aarch64-bundle.tar
+   tar xvf Percona-Server-9.7.4-4-rd76e81f4-el9-aarch64-bundle.tar
    ```
 
    After you unpack the bundle, you should see the following packages: `ls \*.rpm`
@@ -2771,13 +2747,13 @@ Make a full backup (or dump if possible) of your database. Move the database con
 1. Install Percona Server for MySQL:
 
    ```shell
-   sudo rpm -ivh percona-server-server-9.7.2-3.el9.x86_64.rpm \
-   percona-server-client-9.7.2-3.el9.x86_64.rpm \
-   percona-server-shared-9.7.2-3.el9.x86_64.rpm \
-   percona-server-shared-compat-9.7.2-3.el9.x86_64.rpm
+   sudo rpm -ivh percona-server-server-9.7.4-4.el9.x86_64.rpm \
+   percona-server-client-9.7.4-4.el9.x86_64.rpm \
+   percona-server-shared-9.7.4-4.el9.x86_64.rpm \
+   percona-server-shared-compat-9.7.4-4.el9.x86_64.rpm
    ```
 
-   This command installs only packages required to run the Percona Server for MySQL 9.7.2-3.
+   This command installs only packages required to run the Percona Server for MySQL 9.7.4-4.
 
 1. You can install all the packages (for debugging, testing, etc.) with `sudo rpm -ivh \*.rpm`.
 
@@ -2802,7 +2778,7 @@ Make a full backup (or dump if possible) of your database. Move the database con
 
    The mysqld binary automatically runs the upgrade process. To find more information, see [MySQL Upgrade Process Upgrades](https://dev.mysql.com/doc/refman/9.7/en/upgrading-what-is-upgraded.html)
 
-1. Restart the server with `service mysql restart`. After the service has been successfully restarted you can use the new Percona Server for MySQL 9.7.2-3.
+1. Restart the server with `service mysql restart`. After the service has been successfully restarted you can use the new Percona Server for MySQL 9.7.4-4.
 # PXC security
 
 # Security basics
@@ -8656,7 +8632,7 @@ When changing `pxc_strict_mode` from `DISABLED` or `PERMISSIVE` to `ENFORCING` o
 
 The `SERIALIZABLE` isolation level is not allowed in `ENFORCING` mode.
 
-Switching to `ENFORCING` or `MASTER` also sets [`sql_require_primary_key`](https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON` when the previous value was `OFF`. Setting `sql_require_primary_key=OFF` is rejected while strict mode remains `ENFORCING` or `MASTER`. Existing sessions retain their session value until each session reconnects or updates the value explicitly. For details, see [Primary key requirement](https://docs.percona.com/percona-xtradb-cluster/9.7/strict-mode.md#primary-key-requirement).
+In `ENFORCING` or `MASTER` mode, the server denies DML statements that write to a table without an explicit primary key. For details, see [Primary key requirement](https://docs.percona.com/percona-xtradb-cluster/9.7/strict-mode.md#primary-key-requirement).
 
 For more information, see [PXC Strict Mode](https://docs.percona.com/percona-xtradb-cluster/9.7/strict-mode.md#percona-xtradb-cluster-strict-mode).
 
@@ -11926,9 +11902,72 @@ In the event of doubt as to any of the conditions or exceptions outlined in this
 
 # Percona XtraDB Cluster 9.7 release notes index
 
+- [Percona XtraDB Cluster 9.7.4-4 (2026-12-17)](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.4-4.md)
 - [Percona XtraDB Cluster 9.7.2-3 (2026-11-12)](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.2-3.md)
 - [Percona XtraDB Cluster 9.7.2-2 (2026-11-02)](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.2-2.md)
 - [Percona XtraDB Cluster 9.7.1-1 (2026-09-10)](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.1-1.md)
+
+# Percona XtraDB Cluster 9.7.4-4 (2026-12-17)
+
+Percona XtraDB Cluster (PXC) supports critical business applications in both cloud and on-premises environments, including public, private, and hybrid setups. Our free, open source, enterprise-grade solution includes the high availability and security features your business requires to meet your customer expectations and business goals.
+
+Percona XtraDB Cluster 9.7.4-4 is based on [Percona Server for MySQL 9.7.4-4](https://www.percona.com/mysql/software) that includes all the features and bug fixes available in the MySQL 9.7.4 Community edition and applicable security fixes from MySQL 9.7.4.1 Critical Security Patch Update (CSPU) notice in addition to enterprise-grade features developed by Percona.
+
+## Release highlights
+
+### Percona Server for MySQL 9.7.4-4
+
+Percona Server for MySQL 9.7.4-4 introduces the following new features and improvements:
+
+- Adds vector indexes as a [tech preview](https://docs.percona.com/percona-server/9.7/glossary.html#tech-preview) feature. A vector index speeds up similarity search on a `VECTOR` column, so queries such as `ORDER BY DISTANCE(...) LIMIT 10` stay fast on large tables. Percona Server for MySQL implements vector indexes in InnoDB with the Hierarchical Navigable Small World (HNSW) algorithm. The new `Innodb_hnsw_memory_used` status variable shows the memory that all vector index graphs use. Find more information in [Vector indexes](https://docs.percona.com/percona-server/9.7/vector-index.html).
+- Adds the [Keyring Encrypted File component](https://docs.percona.com/percona-server/9.7/use-percona-keyring-encrypted-file.html).
+- Adds improved MyRocks statistics that the query optimizer can use to choose better query plans.
+- Adds support for proxied users with long group names or IDs in the OpenID Connect (OIDC) authentication plugin. The OIDC plugin also includes an installation script, so you do not need to install and configure the plugin manually.
+- Adds support for regular expressions in Audit Log Filter component filters. The Audit Log Filter component also converts query text to UTF-8 instead of writing the text in the client character set, so JSON logs and `audit_log_read()` output no longer contain invalid UTF-8.
+- Adds the `dropping table` and `after drop` thread states, so `DROP TABLE` operations no longer appear as `checking permissions`.
+- Returns the snapshot GTID set in the OK packet of `START TRANSACTION WITH CONSISTENT SNAPSHOT` when you set `session_track_gtids` to `ALL_GTIDS`, so clients get the snapshot GTID set without an extra query.
+- Improves performance under heavy concurrent workloads by reducing contention on internal block mutexes and by improving how InnoDB tracks read-write lock holders.
+
+Find the complete list of changes in the [Percona Server for MySQL 9.7.4-4 (2026-12-07) release notes](https://docs.percona.com/percona-server/9.7/release-notes/9.7.4-4.html).
+
+### MySQL 9.7.4
+
+Improvements and bug fixes introduced by Oracle for MySQL 9.7.4 and included in Percona Server for MySQL are the following:
+
+- Resolved an issue where point lookups returned outdated data after a modified table’s tablespace was discarded and replaced with an older imported image. Outdated AHI entries are now safely bypassed as cache misses, forcing the system to perform a standard B-tree traversal.
+- Prevented an assertion error that could occur during page eviction if an `ALTER TABLE ... IMPORT TABLESPACE` command failed. The cleanup process now correctly preserves the index space identifier so that leftover AHI entries can be properly purged.
+- Addressed a severe vulnerability where InnoDB would ignore size discrepancies during page reorganization without logging the necessary redo data, risking database corruption or recovery failures after a crash. These mismatches are now appropriately classified as fatal errors to prevent inconsistent states from persisting.
+- Patched a bug that previously caused problems when attempting to rename columns bound by self-referencing foreign key constraints.
+
+Find the complete list of changes in the MySQL release notes:
+
+- [MySQL 9.7.4 release notes](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-4.html) .
+- [MySQL 9.7.4.1 release notes](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-4-1.html) : Critical Security Patch Update (CSPU)
+
+## Changed error code
+
+- The `ER_PXC_GR_INIT` error code changed from 7034 to 7600. Percona XtraDB Cluster now uses the 7600 range for this error, so the Percona Server for MySQL error codes from 7034 onward match the codes in Percona Server for MySQL. If your application or monitoring checks for error number 7034, update the check to 7600.
+
+## Improvements
+
+- [PXC-5338](https://perconadev.atlassian.net/browse/PXC-5338): Set `TimeoutStartSec` to 300 seconds in the `mysql@.service` systemd unit. Previously, the unit did not set `TimeoutStartSec`, so systemd applied its default of 90 seconds, and bootstrap could fail with a timeout when the gcache was large.
+
+## Bug fixes
+
+- [PXC-5140](https://perconadev.atlassian.net/browse/PXC-5140): Fixed an issue where nodes added an invisible primary key to tables created without a primary key. This happened even after you set `sql_generate_invisible_primary_key` to `OFF` on all nodes.
+- [PXC-5203](https://perconadev.atlassian.net/browse/PXC-5203): Prevented node failures and cluster blocking when a session that held a backup lock ran write statements. With `LOCK TABLES FOR BACKUP`, a DDL statement failed with error 7000, and the node left the cluster after an inconsistency vote. With `LOCK INSTANCE FOR BACKUP`, a blocked write could not be killed, and Flow Control eventually blocked writes on the whole cluster.
+- [PXC-5289](https://perconadev.atlassian.net/browse/PXC-5289): Resolved a State Snapshot Transfer (SST) failure that occurred when `wsrep_sst_method` was `clone` and `require_secure_transport` was `ON`. The joiner could not join the cluster.
+- [PXC-5290](https://perconadev.atlassian.net/browse/PXC-5290): Corrected clone SST for joiners that set `innodb_temp_tablespaces_dir` outside `datadir`. After a crash, leftover `temp_*.ibt` files caused data directory initialization to fail with a “File exists” error.
+- [PXC-5330](https://perconadev.atlassian.net/browse/PXC-5330): Stopped the clone SST joiner script from aborting with `Operation not permitted` on Ubuntu 24.04 when `datadir` already contained `*.pem` files. The `mv -n` command exited with status 1 under `errexit`, so a node that was already part of the cluster could not rejoin.
+- [PXC-5341](https://perconadev.atlassian.net/browse/PXC-5341): Reverted the behavior of `pxc_strict_mode` set to `ENFORCING` or `MASTER` to the behavior before Percona XtraDB Cluster 9.7.2-2. Percona XtraDB Cluster no longer changes `sql_require_primary_key` in these modes. You can again create or alter a table without a primary key, but the server still denies DML statements that write to that table.
+- [PXC-5370](https://perconadev.atlassian.net/browse/PXC-5370): Removed a misleading `[Galera] Internal library error: unexpected trx release state` error from the error log. The error appeared when a node replayed a brute-force (BF) aborted `INSERT ... ON DUPLICATE KEY UPDATE` statement that did not change any row. The transaction committed, and the data stayed consistent on all nodes.
+
+## Useful links
+
+- [Percona XtraDB Cluster installation instructions](https://docs.percona.com/percona-xtradb-cluster/9.7/install-index.html)
+- [Percona XtraDB Cluster downloads](https://www.percona.com/mysql/software/percona-xtradb-cluster)
+- [Percona XtraDB Cluster GitHub location](https://github.com/percona/percona-xtradb-cluster)
+- To contribute to the documentation, review the [Documentation Contribution Guide](https://github.com/percona/pxc-docs/blob/9.7/contributing.md)
 
 # Percona XtraDB Cluster 9.7.2-3 (2026-11-12)
 
