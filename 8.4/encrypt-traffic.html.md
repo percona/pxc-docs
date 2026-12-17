@@ -203,7 +203,7 @@ Galera replicates metadata and transactional state, not the keyring file itself.
 
 ### clone
 
-Clone SST uses MySQL’s native clone plugin rather than XtraBackup, so it doesn’t use the `[sst]` section `encrypt` option described in [xtrabackup](#xtrabackup). Instead, encryption relies on the standard MySQL SSL settings under `[mysqld]`/`[client]`, or on a set of variables specific to the Clone SST process.
+Clone SST uses MySQL’s native clone plugin rather than XtraBackup, so it doesn’t use the `[sst]` section `encrypt` option described in [Percona XtraBackup SST configuration](https://docs.percona.com/percona-xtradb-cluster/8.4/xtrabackup-sst.md#encrypt). Instead, encryption relies on the standard MySQL SSL settings under `[mysqld]`/`[client]`, or on a set of variables specific to the Clone SST process.
 
 Configure encryption using the shared MySQL SSL settings:
 
@@ -235,7 +235,7 @@ All nodes must use identical key and certificate files to ensure a consistent se
 
 For full configuration details, see [State Snapshot Transfer (SST) Method using Clone plugin](https://docs.percona.com/percona-xtradb-cluster/8.4/clone-sst.md).
 
-### Encrypt replication/IST traffic
+### Encrypt replication and IST traffic
 
 Replication traffic includes three components:
 
