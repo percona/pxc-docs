@@ -207,7 +207,7 @@ Percona recommends the same keyring setup on every node. Nodes can use different
 
 ### clone
 
-Clone SST uses MySQL's native clone plugin rather than XtraBackup, so it doesn't use the `[sst]` section `encrypt` option described in [xtrabackup](#xtrabackup). Instead, encryption relies on the standard MySQL SSL settings under `[mysqld]`/`[client]`, or on a set of variables specific to the Clone SST process.
+Clone SST uses MySQL's native clone plugin rather than XtraBackup, so it doesn't use the `[sst]` section `encrypt` option described in [Percona XtraBackup SST configuration](xtrabackup-sst.md#encrypt). Instead, encryption relies on the standard MySQL SSL settings under `[mysqld]`/`[client]`, or on a set of variables specific to the Clone SST process.
 
 Configure encryption using the shared MySQL SSL settings:
 
@@ -240,7 +240,7 @@ All nodes must use identical key and certificate files to ensure a consistent se
 
 For full configuration details, see [State Snapshot Transfer (SST) Method using Clone plugin](clone-sst.md).
 
-### Encrypt replication/IST traffic
+### Encrypt replication and IST traffic
 
 Replication traffic includes three components:
 
