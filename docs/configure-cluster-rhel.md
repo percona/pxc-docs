@@ -262,11 +262,11 @@ on the first node (`percona1`) contains the following:
 
 ## Test replication
 
-To test replication, let's create a new database on second node,
+To test replication, create a database on second node,
 create a table for that database on the third node,
 and add some records to the table on the first node.
 
-1. Create a new database on the second node (`percona2`):
+1. Create a database on the second node (`percona2`):
 
     ```sql
     CREATE DATABASE percona;
