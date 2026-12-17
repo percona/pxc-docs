@@ -1,7 +1,7 @@
 # How to set up a three-node cluster in EC2 environment
 
 This manual assumes you are running three EC2 instances
-with Red Hat Enterprise Linux 7 64-bit.
+with Red Hat Enterprise Linux 10 64-bit.
 
 * `node1`: `10.93.46.58`
 
@@ -17,9 +17,9 @@ with Red Hat Enterprise Linux 7 64-bit.
 
     * instances with NVMe are preferred
 
-    * GP2 SSD are preferred to GP3 SSD volume types due to I/O latency
+    * GP3 SSD volume types are preferred, because you set IOPS and throughput independently of the volume size
 
-    * over sized GP2 SSD are preferred to IO1 volume types due to cost
+    * IO2 volume types are for the cases where GP3 volumes are too slow
 
 3. Attach Elastic network interfaces with static IPs or assign Elastic IP addresses to your instances. Thereby IP addresses are preserved on instances in case of reboot or restart. This is required as each Percona XtraDB Cluster member includes the `wsrep_cluster_address` option in its configuration which points to other cluster members.
 
@@ -35,26 +35,39 @@ To set up Percona XtraDB Cluster:
 
 2. Install Percona XtraDB Cluster with [Install on Red Hat Enterprise Linux](yum.md#install-from-percona-software-repository).
 
-3. Create data directories:
+3. Create the data directory on all three nodes:
 
     ```shell
-    mkdir -p /mnt/data
-    mysql_install_db --datadir=/mnt/data --user=mysql
-    ```
-
-4. Stop the firewall service:
-
-    ```shell
-    service iptables stop
+    sudo mkdir -p /mnt/data
+    sudo chown mysql:mysql /mnt/data
     ```
 
     !!! note
 
-        Alternatively, you can keep the firewall running, but open ports 3306, 4444, 4567, 4568. For example to open port 4567 on 192.168.0.1:
+        If SELinux is in `Enforcing` mode, adjust the policy for the custom data directory. For more information, see [Enable SELinux](selinux.md).
 
-        ```shell
-        iptables -A INPUT -i eth0 -p tcp -m tcp --source 192.168.0.1/24 --dport 4567 -j ACCEPT
-        ```
+    Initialize the data directory on the first node only. The second and third nodes receive their data through SST:
+
+    ```shell
+    sudo mysqld --initialize --datadir=/mnt/data --user=mysql
+    ```
+
+    The command prints a line with the temporary password for `root@localhost`. Copy this password. If `log_error` is set in the configuration file, the line is in that log file:
+
+    ```{.text .no-copy}
+    2026-12-17T10:12:03.456789Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: <TEMPORARY_PASSWORD>
+    ```
+
+4. Open the ports 3306, 4444, 4567, and 4568 in the firewall on all nodes:
+
+    ```shell
+    sudo firewall-cmd --permanent --add-port={3306,4444,4567,4568}/tcp
+    sudo firewall-cmd --reload
+    ```
+
+    !!! note
+
+        Allow the same ports in the EC2 security group of each instance.
 
 5. Create `/etc/my.cnf` files:
 
@@ -64,7 +77,7 @@ To set up Percona XtraDB Cluster:
     [mysqld]
     datadir=/mnt/data
     user=mysql
-    wsrep_provider=/usr/lib64/libgalera_smm.so
+    wsrep_provider=/usr/lib64/galera4/libgalera_smm.so
     wsrep_cluster_address=gcomm://10.93.46.58,10.93.46.59,10.93.46.60
     wsrep_cluster_name=trimethylxanthine
     wsrep_sst_method=xtrabackup-v2
@@ -88,8 +101,7 @@ To set up Percona XtraDB Cluster:
     ??? example "Expected output"
 
         ```{.text .no-copy}
-        2014-01-30 11:52:35 23280 [Note] /usr/sbin/mysqld: ready for connections.
-        Version: '...'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  Percona XtraDB Cluster (GPL), Release ..., Revision ..., wsrep_version
+        ... [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '...'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  Percona XtraDB Cluster (GPL), Release ..., Revision ..., WSREP: ...
         ```
 
 7. Start the second and third nodes:
@@ -101,47 +113,36 @@ To set up Percona XtraDB Cluster:
     ??? example "Expected output"
 
         ```{.text .no-copy}
-        ... [Note] WSREP: Flow-control interval: [28, 28]
-        ... [Note] WSREP: Restored state OPEN -> JOINED (2)
-        ... [Note] WSREP: Member 2 (percona1) synced with group.
-        ... [Note] WSREP: Shifting JOINED -> SYNCED (TO: 2)
-        ... [Note] WSREP: New cluster view: global state: 4827a206-876b-11e3-911c-3e6a77d54953:2, view# 7: Primary, number of nodes: 3, my index: 2, protocol version 2
-        ... [Note] WSREP: SST complete, seqno: 2
-        ... [Note] Plugin 'FEDERATED' is disabled.
-        ... [Note] InnoDB: The InnoDB memory heap is disabled
-        ... [Note] InnoDB: Mutexes and rw_locks use GCC atomic builtins
-        ... [Note] InnoDB: Compressed tables use zlib 1.2.3
-        ... [Note] InnoDB: Using Linux native AIO
-        ... [Note] InnoDB: Not using CPU crc32 instructions
-        ... [Note] InnoDB: Initializing buffer pool, size = 128.0M
-        ... [Note] InnoDB: Completed initialization of buffer pool
-        ... [Note] InnoDB: Highest supported file format is Barracuda.
-        ... [Note] InnoDB: 128 rollback segment(s) are active.
-        ... [Note] InnoDB: Waiting for purge to start
-        ... [Note] InnoDB:  Percona XtraDB (http://www.percona.com) ... started; log sequence number 1626341
-        ... [Note] RSA private key file not found: /var/lib/mysql//private_key.pem. Some authentication plugins will not work.
-        ... [Note] RSA public key file not found: /var/lib/mysql//public_key.pem. Some authentication plugins will not work.
-        ... [Note] Server hostname (bind-address): '*'; port: 3306
-        ... [Note] IPv6 is available.
-        ... [Note]   - '::' resolves to '::';
-        ... [Note] Server socket created on IP: '::'.
-        ... [Note] Event Scheduler: Loaded 0 events
-        ... [Note] /usr/sbin/mysqld: ready for connections.
-        Version: '...'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  Percona XtraDB Cluster (GPL), Release ..., Revision ..., wsrep_version
-        ... [Note] WSREP: inited wsrep sidno 1
-        ... [Note] WSREP: wsrep_notify_cmd is not defined, skipping notification.
-        ... [Note] WSREP: REPL Protocols: 5 (3, 1)
-        ... [Note] WSREP: Assign initial position for certification: 2, protocol version: 3
-        ... [Note] WSREP: Service thread queue flushed.
-        ... [Note] WSREP: Synchronized with group, ready for connections
+        ... [Note] [MY-000000] [WSREP] Flow-control interval: [173, 173]
+        ... [Note] [MY-000000] [WSREP] Member 1.0 (node2) synced with group.
+        ... [System] [MY-000000] [WSREP] Shifting JOINED -> SYNCED (TO: 2)
+        ... [Note] [MY-000000] [WSREP] New cluster view: global state: 4827a206-876b-11e3-911c-3e6a77d54953:2, view# 7: Primary, number of nodes: 3, my index: 2, protocol version 4
+        ... [Note] [MY-000000] [WSREP] SST complete, seqno: 2
+        ... [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '...'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  Percona XtraDB Cluster (GPL), Release ..., Revision ..., WSREP: ...
+        ... [Note] [MY-000000] [WSREP] Synchronized with group, ready for connections
         ```
 
     When all nodes are in SYNCED state, your cluster is ready.
 
-8. You can try connecting to MySQL on any node and create a database:
+8. Connect to MySQL on the first node with the temporary password and change the password for `root`. MySQL requires this change before any other statement:
 
     ```shell
-    mysql -uroot
+    mysql -u root -p
+    ```
+
+    ```sql
+    ALTER USER 'root'@'localhost' IDENTIFIED BY '<NEW_ROOT_PASSWORD>';
+    ```
+
+    Replace `<NEW_ROOT_PASSWORD>` with a strong password.
+
+9. Connect to MySQL on any node with the new password and create a database:
+
+    ```shell
+    mysql -u root -p
+    ```
+
+    ```sql
     CREATE DATABASE hello_tom;
     ```
 
