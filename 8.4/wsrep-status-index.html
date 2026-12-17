@@ -3873,8 +3873,18 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </tr>
 <tr>
 <td><code>wsrep_local_recv_queue_avg</code></td>
-<td>Average length of receive queue</td>
+<td>Average length seen on arrival, since last <code>FLUSH STATUS</code></td>
 <td><a href="#wsrep_local_recv_queue_avg"><code>wsrep_local_recv_queue_avg</code></a></td>
+</tr>
+<tr>
+<td><code>wsrep_local_recv_queue_max</code></td>
+<td>Largest length of receive queue since last <code>FLUSH STATUS</code></td>
+<td><a href="#wsrep_local_recv_queue_max"><code>wsrep_local_recv_queue_max</code></a></td>
+</tr>
+<tr>
+<td><code>wsrep_local_recv_queue_min</code></td>
+<td>Smallest length of receive queue since last <code>FLUSH STATUS</code></td>
+<td><a href="#wsrep_local_recv_queue_min"><code>wsrep_local_recv_queue_min</code></a></td>
 </tr>
 <tr>
 <td><code>wsrep_local_replays</code></td>
@@ -4521,21 +4531,67 @@ writesets in GCache (usual for a single node).</p>
 <p><a href="https://mariadb.com/docs/galera-cluster/reference/galera-cluster-status-variables/#wsrep_local_index"><code>Galera status variable: wsrep_local_index</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
 </div>
 <h3 id="wsrep_local_recv_queue"><code>wsrep_local_recv_queue</code><a data-markdown-ignore class="headerlink" href="#wsrep_local_recv_queue" title="Permanent link">&para;</a></h3>
-<p>Current length of the receive queue (that is, the number of writesets waiting
-to be applied).</p>
+<p>The number of messages that wait in the node&rsquo;s receive queue for an applier thread.</p>
+<p>The node counts the following messages:</p>
+<table>
+<thead>
+<tr>
+<th>Counted messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write sets replicated by other nodes</td>
+</tr>
+<tr>
+<td>Other cluster messages, such as membership changes</td>
+</tr>
+</tbody>
+</table>
+<p>The node does not count the following messages:</p>
+<table>
+<thead>
+<tr>
+<th>Not counted messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write sets that an applier thread took from the queue</td>
+</tr>
+<tr>
+<td>Transactions from the clients of this node</td>
+</tr>
+<tr>
+<td>Write sets applied during IST</td>
+</tr>
+</tbody>
+</table>
+<p>Most of the counted messages are write sets.</p>
+<p>An applier thread removes a write set from the queue when the thread takes that write set. The removal happens before the thread applies the write set. Each applier thread holds at most one write set. Therefore, the node does not count up to <code>wsrep_applier_threads</code> write sets.</p>
+<p>The following relation applies:</p>
+<div class="language-text highlight"><pre><span></span><code>write sets received but not applied &lt;= wsrep_local_recv_queue + wsrep_applier_threads
+</code></pre></div>
+<p>Flow control uses the same count. The node asks the cluster to pause when the count exceeds the flow-control limit <code>gcs.fc_limit</code>. The cluster size scales the limit, unless you set <code>gcs.fc_single_primary</code>.</p>
+<p>Example: A node has four applier threads and receives seven write sets that are not yet applied. Each applier thread holds one write set. Three write sets wait in the queue. The value of <code>wsrep_local_recv_queue</code> is three.</p>
+<p>If only one applier thread holds a write set and no other write set waits, the value is zero.</p>
+<p>To see how far a node is behind, compare <code>wsrep_last_committed</code> across nodes. Do not rely on <code>wsrep_local_recv_queue</code> alone.</p>
 <div class="admonition admonition">
 <p class="admonition-title">See also</p>
 <p><a href="https://mariadb.com/docs/galera-cluster/reference/galera-cluster-status-variables/#wsrep_local_recv_queue"><code>Galera status variable: wsrep_local_recv_queue</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
 </div>
 <h3 id="wsrep_local_recv_queue_avg"><code>wsrep_local_recv_queue_avg</code><a data-markdown-ignore class="headerlink" href="#wsrep_local_recv_queue_avg" title="Permanent link">&para;</a></h3>
-<p>Average length of the receive queue since the last status query. When this
-number is bigger than <code>0</code> this means node can’t apply writesets as fast as
-they are received. This could be a sign that the node is overloaded and it may
-cause replication throttling.</p>
+<p>The average length of the receive queue that messages find when they arrive. The period starts at the last <code>FLUSH STATUS</code> or at node startup. Each time a message joins the queue, the node records the number of messages already in the queue. The variable is the average of these recorded numbers. The node does not average the recorded numbers over time. A status query does not reset the variable. Only <code>FLUSH STATUS</code> resets the variable. The value is zero if no message arrives after the reset.</p>
+<p>Example: after <code>FLUSH STATUS</code>, three messages arrive. The first finds the queue empty (zero messages). The second finds one message. Then an applier thread takes one message. The third finds one message. Then <code>wsrep_local_recv_queue_avg</code> = <code>(0 + 1 + 1) / 3</code> ≈ 0.67.</p>
+<p>A value much greater than zero means that messages often arrive while earlier messages wait for an applier thread. The node does not apply write sets as fast as they arrive. The value excludes write sets that an applier thread applies. With several applier threads, the value can be zero while all applier threads are busy.</p>
 <div class="admonition admonition">
 <p class="admonition-title">See also</p>
 <p><a href="https://mariadb.com/docs/galera-cluster/reference/galera-cluster-status-variables/#wsrep_local_recv_queue_avg"><code>Galera status variable: wsrep_local_recv_queue_avg</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
 </div>
+<h3 id="wsrep_local_recv_queue_max"><code>wsrep_local_recv_queue_max</code><a data-markdown-ignore class="headerlink" href="#wsrep_local_recv_queue_max" title="Permanent link">&para;</a></h3>
+<p>The largest value of <code>wsrep_local_recv_queue</code> since the last <code>FLUSH STATUS</code> or since node startup. The node checks the value each time a message joins the queue. The <code>FLUSH STATUS</code> statement sets this variable to the value of <code>wsrep_local_recv_queue</code> at that time.</p>
+<h3 id="wsrep_local_recv_queue_min"><code>wsrep_local_recv_queue_min</code><a data-markdown-ignore class="headerlink" href="#wsrep_local_recv_queue_min" title="Permanent link">&para;</a></h3>
+<p>The smallest value of <code>wsrep_local_recv_queue</code> since the last <code>FLUSH STATUS</code>. The node checks the value each time an applier thread takes a message from the queue. The value starts at zero when the node starts. The value can only decrease. The value is zero until the first <code>FLUSH STATUS</code>. The <code>FLUSH STATUS</code> statement sets this variable to the value of <code>wsrep_local_recv_queue</code> at that time.</p>
 <h3 id="wsrep_local_replays"><code>wsrep_local_replays</code><a data-markdown-ignore class="headerlink" href="#wsrep_local_replays" title="Permanent link">&para;</a></h3>
 <p>Number of transaction replays due to <em>asymmetric lock granularity</em>.</p>
 <div class="admonition admonition">
@@ -4799,7 +4855,7 @@ of cluster peers in the given <a href="wsrep-provider-index.html#gmcastsegment">
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="February 12, 2026 16:07:26 UTC">February 12, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 17, 2026 10:38:53 UTC">December 17, 2026</span>
   </span>
 
     
