@@ -8,11 +8,11 @@ Percona XtraDB Cluster (PXC) encrypts two types of traffic:
 
 Encryption prevents unauthorized access to both types of traffic. You can configure encryption automatically or manually.
 
-!!! important "Use identical certificates on every node"
+!!! important "Use certificates from the same CA on every node"
 
-    Every node must use the same key and certificate files. If certificates differ between nodes, encrypted connections between them fail. The node cannot join or stay in the cluster.
+    Every node must trust the same Certificate Authority (CA), and that CA must sign the certificate of every node. If nodes trust different CAs, encrypted connections between them fail. The node cannot join or stay in the cluster.
 
-    Generate certificates one time, typically on the first node. Copy the certificates to every other node over a secure channel.
+    The simplest setup uses identical files on every node. Generate certificates one time, typically on the first node. Copy the certificates to every other node over a secure channel. To give each node its own certificate from a dedicated cluster CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
     This requirement applies to every encryption type on this page.
 
@@ -110,6 +110,10 @@ ssl-ca=/etc/mysql/certs/ca.pem
 !!! warning "Use absolute paths"
     A bare filename, for example `server-key.pem`, resolves relative to the data directory. If you moved your certificates to `/etc/mysql/certs/` or another custom location, PXC cannot find them with a bare filename. Use an absolute path for every certificate option.
 
+!!! admonition "See also"
+
+    With `pxc_encrypt_cluster_traffic` enabled, cluster traffic and client connections use the same certificates. To secure cluster traffic with a dedicated CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
+
 ### How automatic certificate detection works
 
 PXC checks for explicit `ssl-ca`, `ssl-cert`, and `ssl-key` settings under `[mysqld]` first.
@@ -138,7 +142,7 @@ To disable `pxc_encrypt_cluster_traffic`:
 
 ## Configure encryption manually per channel
 
-Configure encryption manually when you need encryption on one channel only, or when different channels require different certificates. Every node must still use identical certificate files.
+Configure encryption manually when you need encryption on one channel only, or when different channels require different certificates. Every node must still use certificates from the same CA.
 
 Manual encryption settings are static. A change requires a full cluster restart.
 
@@ -236,7 +240,7 @@ clone_ssl_key = /path/to/client-key.pem
 
     Place these certificate files in a directory other than the data directory. The clone process modifies the data directory during SST, which can cause conflicts if certificates are stored there.
 
-All nodes must use identical key and certificate files to ensure a consistent security setup.
+All nodes must use certificates from the same CA.
 
 For full configuration details, see [State Snapshot Transfer (SST) Method using Clone plugin](clone-sst.md).
 
@@ -264,7 +268,7 @@ Configure encryption with three [wsrep provider options](wsrep-provider-index.md
 wsrep_provider_options="socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"
 ```
 
-Where possible, reuse the certificate files that you configured for [client-server communication](#encrypt-client-server-communication).
+You can reuse the certificate files that you configured for [client-server communication](#encrypt-client-server-communication). To keep cluster traffic separate from client connections, use a dedicated cluster CA instead. See [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
 To upgrade these certificates without downtime, see [Upgrade certificates](#upgrade-certificates).
 
