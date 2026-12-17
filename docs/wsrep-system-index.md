@@ -101,9 +101,7 @@ The variable defaults to `DISABLED` when the node acts as a standalone server or
 
     The `SERIALIZABLE` isolation level is not allowed in `ENFORCING` mode.
 
-    Switching to `ENFORCING` or `MASTER` also sets [`sql_require_primary_key` :octicons-link-external-16:](https://dev.mysql.com/doc/refman/{{vers}}/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON` when the previous value was `OFF`.
-    Setting `sql_require_primary_key=OFF` is rejected while strict mode remains `ENFORCING` or `MASTER`.
-    Existing sessions retain their session value until each session reconnects or updates the value explicitly.
+    In `ENFORCING` or `MASTER` mode, the server denies DML statements that write to a table without an explicit primary key.
     For details, see [Primary key requirement](strict-mode.md#primary-key-requirement).
 
 For more information, see [PXC Strict Mode](strict-mode.md#percona-xtradb-cluster-strict-mode).
