@@ -1,7 +1,7 @@
 # Configure a cluster on Red Hat-based distributions
 
 This tutorial describes how to install and configure three Percona XtraDB Cluster nodes
-on Red Hat Enterprise Linux (RHEL) 8 servers, using the packages from Percona repositories.
+on Red Hat Enterprise Linux (RHEL) 10 servers, using the packages from Percona repositories.
 
 * Node 1
 
@@ -25,12 +25,14 @@ on Red Hat Enterprise Linux (RHEL) 8 servers, using the packages from Percona re
 
 The procedure described in this tutorial requires the following:
 
-* All three nodes have Red Hat Enterprise Linux 8 installed.
+* All three nodes have Red Hat Enterprise Linux 10 installed.
 
 * The firewall on all nodes is configured to allow connecting
 to ports 3306, 4444, 4567 and 4568.
 
-* SELinux on all nodes is disabled.
+* SELinux on all nodes can remain in `Enforcing` mode. You do not need to disable SELinux.
+Percona XtraDB Cluster extends the default `mysqld` policy. If you use custom ports,
+a custom data directory, or custom certificate directories, adjust the policy as described in [Enable SELinux](selinux.md).
 
 Percona XtraDB Cluster {{vers}} creates the internal MySQL account [`mysql.pxc.internal.session`](glossary.md#mysqlpxcinternalsession), which the SST process uses to run the SQL needed for node synchronization.
 
@@ -90,7 +92,7 @@ on the first node (`percona1`) contains the following:
         +----------------------------+--------------------------------------+
         | Variable_name              | Value                                |
         +----------------------------+--------------------------------------+
-        | wsrep_local_state_uuid     | c2883338-834d-11e2-0800-03c9c68e41ec |
+        | wsrep_local_state_uuid     | 8e2f4d1a-7a3c-11f1-9b6e-52a1c4f0d3b7 |
         ...
         | wsrep_local_state          | 4                                    |
         | wsrep_local_state_comment  | Synced                               |
@@ -101,7 +103,6 @@ on the first node (`percona1`) contains the following:
         ...
         | wsrep_ready                | ON                                   |
         +----------------------------+--------------------------------------+
-        75 rows in set (0.00 sec)
         ```
 
     Copy the automatically generated temporary password for the superuser account:
@@ -192,7 +193,7 @@ on the first node (`percona1`) contains the following:
         +----------------------------+--------------------------------------+
         | Variable_name              | Value                                |
         +----------------------------+--------------------------------------+
-        | wsrep_local_state_uuid     | c2883338-834d-11e2-0800-03c9c68e41ec |
+        | wsrep_local_state_uuid     | 8e2f4d1a-7a3c-11f1-9b6e-52a1c4f0d3b7 |
         ...
         | wsrep_local_state          | 4                                    |
         | wsrep_local_state_comment  | Synced                               |
@@ -203,7 +204,6 @@ on the first node (`percona1`) contains the following:
         ...
         | wsrep_ready                | ON                                   |
         +----------------------------+--------------------------------------+
-        40 rows in set (0.01 sec)
         ```
 
 ## Step 4. Configure the third node
@@ -252,7 +252,7 @@ on the first node (`percona1`) contains the following:
         +----------------------------+--------------------------------------+
         | Variable_name              | Value                                |
         +----------------------------+--------------------------------------+
-        | wsrep_local_state_uuid     | c2883338-834d-11e2-0800-03c9c68e41ec |
+        | wsrep_local_state_uuid     | 8e2f4d1a-7a3c-11f1-9b6e-52a1c4f0d3b7 |
         ...
         | wsrep_local_state          | 4                                    |
         | wsrep_local_state_comment  | Synced                               |
@@ -263,7 +263,6 @@ on the first node (`percona1`) contains the following:
         ...
         | wsrep_ready                | ON                                   |
         +----------------------------+--------------------------------------+
-        40 rows in set (0.01 sec)
         ```
 
 ## Test replication

@@ -1,7 +1,7 @@
 # Configure a cluster on Debian or Ubuntu
 
 This tutorial describes how to install and configure three Percona XtraDB Cluster nodes
-on Ubuntu 14 LTS servers, using the packages from Percona repositories.
+on Ubuntu 26.04 LTS servers, using the packages from Percona repositories.
 
 * Node 1
 
@@ -23,14 +23,24 @@ on Ubuntu 14 LTS servers, using the packages from Percona repositories.
 
 ## Prerequisites
 
-The procedure described in this tutorial requires he following:
+The procedure described in this tutorial requires the following:
 
-* All three nodes have Ubuntu 14 LTS installed.
+* All three nodes have Ubuntu 26.04 LTS installed.
 
-* Firewall on all nodes is configured to allow connecting
-to ports 3306, 4444, 4567 and 4568.
+* The firewall on all nodes is configured to allow connecting
+to ports 3306, 4444, 4567 and 4568. For example, if you use `ufw`:
 
-* AppArmor profile for MySQL is [disabled :octicons-link-external-16:](https://www.mysqlperformanceblog.com/2012/12/20/percona-xtradb-cluster-selinux-is-not-always-the-culprit/).
+    ```shell
+    sudo ufw allow 3306,4444,4567,4568/tcp
+    ```
+
+* AppArmor on all nodes uses the profiles that Percona XtraDB Cluster installs. See [Enable AppArmor](apparmor.md) for profile adjustments.
+
+Percona XtraDB Cluster {{vers}} creates the internal MySQL account [`mysql.pxc.internal.session`](glossary.md#mysqlpxcinternalsession), which the SST process uses to run the SQL needed for node synchronization.
+
+During [SST](glossary.md#sst), that account creates the user `mysql.pxc.sst.user` on the donor node and assigns it the role [`mysql.pxc.sst.role`](glossary.md#mysqlpxcsstrole).
+
+Percona XtraDB Cluster {{vers}} encrypts cluster traffic by default. For details, see [Encrypt PXC traffic](encrypt-traffic.md).
 
 ## Step 1. Install PXC
 
@@ -39,7 +49,7 @@ Install Percona XtraDB Cluster on all three nodes as described in [Installing Pe
 !!! note
 
     Debian/Ubuntu installation prompts for root password.
-    For this tutorial, set it to `Passw0rd`.
+    Use a strong password and store it securely.
     After the packages have been installed,
     `mysqld` will start automatically.
     Stop `mysqld` on all three nodes using `sudo systemctl stop mysql`.
@@ -49,7 +59,7 @@ Install Percona XtraDB Cluster on all three nodes as described in [Installing Pe
 Individual nodes should be configured to be able to bootstrap the cluster.
 For more information about bootstrapping the cluster, see [Bootstrapping the First Node](bootstrap.md#bootstrap-the-first-node).
 
-1. Make sure that the configuration file `/etc/mysql/my.cnf`
+1. Make sure that the configuration file `/etc/mysql/mysql.conf.d/mysqld.cnf`
 for the first node (`pxc1`) contains the following:
 
     ```{.text .no-copy}
@@ -57,7 +67,7 @@ for the first node (`pxc1`) contains the following:
     datadir=/var/lib/mysql
     user=mysql
     # Path to Galera library
-    wsrep_provider=/usr/lib/libgalera_smm.so
+    wsrep_provider=/usr/lib/galera4/libgalera_smm.so
     # Cluster connection URL contains the IPs of node#1, node#2 and node#3
     wsrep_cluster_address=gcomm://192.168.70.61,192.168.70.62,192.168.70.63
     # Using the MyISAM storage engine is not recommended
@@ -72,22 +82,22 @@ for the first node (`pxc1`) contains the following:
     wsrep_cluster_name=my_ubuntu_cluster
     ```
 
-1. Start the first node, `[root@pxc1 ~]#`, with the following command:
+2. Start the first node (`pxc1`) with the following command:
 
     ```shell
     systemctl start mysql@bootstrap.service
     ```
 
-    This command will start the first node and bootstrap the cluster.
+    This command starts the first node and bootstraps the cluster.
 
-2. After the first node has been started,
-cluster status can be checked with the following command:
+3. After the first node has started,
+check the cluster status with the following command:
 
     ```sql
     show status like 'wsrep%';
     ```
 
-    The following outut shows the cluste status:
+    The following output shows the cluster status:
 
     ??? example "Expected output"
 
@@ -95,7 +105,7 @@ cluster status can be checked with the following command:
         +----------------------------+--------------------------------------+
         | Variable_name              | Value                                |
         +----------------------------+--------------------------------------+
-        | wsrep_local_state_uuid     | b598af3e-ace3-11e2-0800-3e90eb9cd5d3 |
+        | wsrep_local_state_uuid     | 8e2f4d1a-7a3c-11f1-9b6e-52a1c4f0d3b7 |
         ...
         | wsrep_local_state          | 4                                    |
         | wsrep_local_state_comment  | Synced                               |
@@ -106,27 +116,13 @@ cluster status can be checked with the following command:
         ...
         | wsrep_ready                | ON                                   |
         +----------------------------+--------------------------------------+
-        75 rows in set (0.00 sec)
         ```
 
     This output shows that the cluster has been successfully bootstrapped.
 
-To perform [State Snapshot Transfer](state-snapshot-transfer.md#state-snapshot-transfer) using *XtraBackup*,
-set up a new user with proper [privileges](https://docs.percona.com/percona-xtrabackup/{{vers}}/privileges.html):
-
-```shell
-CREATE USER 'sstuser'@'localhost' IDENTIFIED BY 's3cretPass';
-GRANT PROCESS, RELOAD, LOCK TABLES, REPLICATION CLIENT ON *.* TO 'sstuser'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-!!! note
-
-    MySQL root account can also be used for performing SST, but it is more secure to use a different (non-root) user for this.
-
 ## Step 3. Configure the second node
 
-1. Make sure that the configuration file `/etc/mysql/my.cnf`
+1. Make sure that the configuration file `/etc/mysql/mysql.conf.d/mysqld.cnf`
 on the second node (`pxc2`) contains the following:
 
     ```{.text .no-copy}
@@ -134,7 +130,7 @@ on the second node (`pxc2`) contains the following:
     datadir=/var/lib/mysql
     user=mysql
     # Path to Galera library
-    wsrep_provider=/usr/lib/libgalera_smm.so
+    wsrep_provider=/usr/lib/galera4/libgalera_smm.so
     # Cluster connection URL contains IPs of node#1, node#2 and node#3
     wsrep_cluster_address=gcomm://192.168.70.61,192.168.70.62,192.168.70.63
     # Using the MyISAM storage engine is not recommended
@@ -143,20 +139,20 @@ on the second node (`pxc2`) contains the following:
     innodb_autoinc_lock_mode=2
     # Node #2 address
     wsrep_node_address=192.168.70.62
+    # SST method
+    wsrep_sst_method=xtrabackup-v2
     # Cluster name
     wsrep_cluster_name=my_ubuntu_cluster
-    SST method
-    wsrep_sst_method=xtrabackup-v2
     ```
 
-2. Start the second node, `[root@pxc2 ~]#`, with the following command:
+2. Start the second node (`pxc2`) with the following command:
 
     ```shell
     systemctl start mysql
     ```
 
-3. After the server has been started, it should receive SST automatically.
-    Cluster status can now be checked on both nodes.
+3. After the server has started, the node receives SST automatically.
+    Check the cluster status on both nodes.
     The following is an example of status from the second node (`pxc2`):
 
     ```sql
@@ -171,7 +167,7 @@ on the second node (`pxc2`) contains the following:
         +----------------------------+--------------------------------------+
         | Variable_name              | Value                                |
         +----------------------------+--------------------------------------+
-        | wsrep_local_state_uuid     | b598af3e-ace3-11e2-0800-3e90eb9cd5d3 |
+        | wsrep_local_state_uuid     | 8e2f4d1a-7a3c-11f1-9b6e-52a1c4f0d3b7 |
         ...
         | wsrep_local_state          | 4                                    |
         | wsrep_local_state_comment  | Synced                               |
@@ -182,12 +178,11 @@ on the second node (`pxc2`) contains the following:
         ...
         | wsrep_ready                | ON                                   |
         +----------------------------+--------------------------------------+
-        40 rows in set (0.01 sec)
         ```
 
 ## Step 4. Configure the third node
 
-1. Make sure that the MySQL configuration file `/etc/mysql/my.cnf`
+1. Make sure that the MySQL configuration file `/etc/mysql/mysql.conf.d/mysqld.cnf`
 on the third node (`pxc3`) contains the following:
 
     ```{.text .no-copy}
@@ -195,7 +190,7 @@ on the third node (`pxc3`) contains the following:
     datadir=/var/lib/mysql
     user=mysql
     # Path to Galera library
-    wsrep_provider=/usr/lib/libgalera_smm.so
+    wsrep_provider=/usr/lib/galera4/libgalera_smm.so
     # Cluster connection URL contains IPs of node#1, node#2 and node#3
     wsrep_cluster_address=gcomm://192.168.70.61,192.168.70.62,192.168.70.63
     # Using the MyISAM storage engine is not recommended
@@ -210,51 +205,48 @@ on the third node (`pxc3`) contains the following:
     wsrep_sst_method=xtrabackup-v2
     ```
 
-    
-
-2. Start the third node, `[root@pxc3 ~]#`, with the following command:
+2. Start the third node (`pxc3`) with the following command:
 
     ```shell
     systemctl start mysql
     ```
 
-3. After the server has been started, it should receive SST automatically. Cluster status can be checked on all nodes. The following is an example of status from the third node (`pxc3`):
+3. After the server has started, the node receives SST automatically. Check the cluster status on all nodes. The following is an example of status from the third node (`pxc3`):
 
-```shell
-show status like 'wsrep%';
-```
-
-The following output confirms that the third node has joined the cluster.
-
-??? example "Expected output"
-
-    ```{.text .no-copy}
-    +----------------------------+--------------------------------------+
-    | Variable_name              | Value                                |
-    +----------------------------+--------------------------------------+
-    | wsrep_local_state_uuid     | b598af3e-ace3-11e2-0800-3e90eb9cd5d3 |
-    ...
-    | wsrep_local_state          | 4                                    |
-    | wsrep_local_state_comment  | Synced                               |
-    ...
-    | wsrep_cluster_size         | 3                                    |
-    | wsrep_cluster_status       | Primary                              |
-    | wsrep_connected            | ON                                   |
-    ...
-    | wsrep_ready                | ON                                   |
-    +----------------------------+--------------------------------------+
-    40 rows in set (0.01 sec)
+    ```sql
+    show status like 'wsrep%';
     ```
+
+    The following output confirms that the third node has joined the cluster.
+
+    ??? example "Expected output"
+
+        ```{.text .no-copy}
+        +----------------------------+--------------------------------------+
+        | Variable_name              | Value                                |
+        +----------------------------+--------------------------------------+
+        | wsrep_local_state_uuid     | 8e2f4d1a-7a3c-11f1-9b6e-52a1c4f0d3b7 |
+        ...
+        | wsrep_local_state          | 4                                    |
+        | wsrep_local_state_comment  | Synced                               |
+        ...
+        | wsrep_cluster_size         | 3                                    |
+        | wsrep_cluster_status       | Primary                              |
+        | wsrep_connected            | ON                                   |
+        ...
+        | wsrep_ready                | ON                                   |
+        +----------------------------+--------------------------------------+
+        ```
 
 ## Test replication
 
-To test replication, lets create a new database on the second node,
+To test replication, create a new database on the second node,
 create a table for that database on the third node,
 and add some records to the table on the first node.
 
-1. Create a new database on the second node, `mysql@percona2>`:
+1. Create a new database on the second node, `pxc2`:
 
-    ```shell
+    ```sql
     CREATE DATABASE percona;
     ```
 
@@ -266,9 +258,9 @@ and add some records to the table on the first node.
         Query OK, 1 row affected (0.01 sec)
         ```
 
-2. Switch to a newly created database, `mysql@percona3>`:
+2. Switch to a newly created database, `pxc3`:
 
-    ```shell
+    ```sql
     USE percona;
     ```
 
@@ -282,7 +274,7 @@ and add some records to the table on the first node.
 
 3. Create a table on the third node:
 
-    ```shell
+    ```sql
     CREATE TABLE example (node_id INT PRIMARY KEY, node_name VARCHAR(30));
     ```
 
@@ -294,9 +286,9 @@ and add some records to the table on the first node.
         Query OK, 0 rows affected (0.05 sec)
         ```
 
-4. Insert records on the first node, `mysql@percona1>`:
+4. Insert records on the first node, `pxc1`:
 
-    ```shell
+    ```sql
     INSERT INTO percona.example VALUES (1, 'percona1');
     ```
 
@@ -308,9 +300,9 @@ and add some records to the table on the first node.
         Query OK, 1 row affected (0.02 sec)
         ```
 
-5. Retrieve all the rows from that table on the second node, `mysql@percona2>`:
+5. Retrieve all the rows from that table on the second node, `pxc2`:
 
-    ```shell
+    ```sql
     SELECT * FROM percona.example;
     ```
 
@@ -327,5 +319,5 @@ and add some records to the table on the first node.
         1 row in set (0.00 sec)
         ```
 
-    This simple procedure should ensure that all nodes in the cluster are synchronized and working as intended.
+    This procedure confirms that all nodes in the cluster are synchronized.
 
