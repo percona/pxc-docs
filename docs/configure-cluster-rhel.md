@@ -1,7 +1,7 @@
 # Configure a cluster on Red Hat-based distributions
 
 This tutorial describes how to install and configure three Percona XtraDB Cluster nodes
-on Red Hat Enterprise Linux (RHEL) 8 servers, using the packages from Percona repositories.
+on Red Hat Enterprise Linux (RHEL) 10 servers, using the packages from Percona repositories.
 
 * Node 1
 
