@@ -30,7 +30,10 @@ The procedure described in this tutorial requires the following:
 * The firewall on all nodes is configured to allow connecting
 to ports 3306, 4444, 4567 and 4568.
 
-* SELinux on all nodes is disabled.
+* SELinux on all nodes can stay in `Enforcing` mode. Do not disable SELinux.
+Percona XtraDB Cluster extends the default `mysqld` policy.
+If you use custom ports, a custom data directory, or a custom certificate directory,
+adjust the policy as described in [Enable SELinux](selinux.md).
 
 Percona XtraDB Cluster {{vers}} creates the internal MySQL account [`mysql.pxc.internal.session`](glossary.md#mysqlpxcinternalsession), which the SST process uses to run the SQL needed for node synchronization.
 
