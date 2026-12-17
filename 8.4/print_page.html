@@ -18077,7 +18077,7 @@ if you don’t mind the joiner node waiting for the state transfer indefinitely)
 </tr>
 <tr>
 <td>Dynamic:</td>
-<td>Yes</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Default Value:</td>
@@ -18086,6 +18086,14 @@ if you don’t mind the joiner node waiting for the state transfer indefinitely)
 </tbody>
 </table>
 <p>Defines the method or script for <a href="#state-snapshot-transfer-state-snapshot-transfer">State Snapshot Transfer</a> (SST).</p>
+<p><code>wsrep_sst_method</code> is a read-only variable. Set <code>wsrep_sst_method</code> in the configuration file before the server starts. The following command returns an error:</p>
+<div class="language-sql highlight" id="wsrep-system-index-__highlight_14"><pre><span></span><code><span class="k">set</span><span class="w"> </span><span class="k">global</span><span class="w"> </span><span class="n">wsrep_sst_method</span><span class="o">=</span><span class="s1">'clone'</span><span class="p">;</span>
+</code></pre></div>
+<details class="example">
+<summary>Expected result</summary>
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_15"><pre><span></span><code>ERROR 1238 (HY000): Variable 'wsrep_sst_method' is a read only variable
+</code></pre></div>
+</details>
 <p>Available values are:</p>
 <ul>
 <li>
@@ -18215,22 +18223,22 @@ the cluster can be set up without the state transfer.</p>
 Checks ensure that the statement is executed on a node
 that is fully synced with the cluster.</p>
 <p>You can update the variable with a <a href="https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html#optimizer-hints-set-var">set_var hint <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
-<div class="language-sql highlight" id="wsrep-system-index-__highlight_14"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_sync_wait</span><span class="p">;</span>
+<div class="language-sql highlight" id="wsrep-system-index-__highlight_16"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_sync_wait</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_15"><pre><span></span><code>+---------------------+
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_17"><pre><span></span><code>+---------------------+
 | @@wsrep_sync_wait   |
 +---------------------+
 | 3                   |
 +---------------------+
 </code></pre></div>
 </details>
-<div class="language-sql highlight" id="wsrep-system-index-__highlight_16"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_sync_wait=7) */</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_sync_wait</span><span class="p">;</span>
+<div class="language-sql highlight" id="wsrep-system-index-__highlight_18"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_sync_wait=7) */</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_sync_wait</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_17"><pre><span></span><code>+---------------------+
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_19"><pre><span></span><code>+---------------------+
 | @@wsrep_sync_wait   |
 +---------------------+
 | 7                   |
@@ -18312,11 +18320,11 @@ and <code>REPLACE</code> statements.</p>
 <p>Defines the streaming replication fragment size. This variable is measured in the value defined by <code>wsrep_trx_fragment_unit</code>. The minimum value is 0 and the maximum value is 2147483647. A value of <code>0</code> disables streaming replication.</p>
 <p>For an overview of when and how to use streaming replication, see <a href="#streaming-replication">Streaming replication for large transactions</a>.</p>
 <p>You can update the variable with a <a href="https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html#optimizer-hints-set-var">set_var hint <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
-<div class="language-sql highlight" id="wsrep-system-index-__highlight_18"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
+<div class="language-sql highlight" id="wsrep-system-index-__highlight_20"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_19"><pre><span></span><code>+------------------------------+
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_21"><pre><span></span><code>+------------------------------+
 | @@wsrep_trx_fragment_unit    |
 +------------------------------+
 | statements                   |
@@ -18329,11 +18337,11 @@ and <code>REPLACE</code> statements.</p>
 +------------------------------+
 </code></pre></div>
 </details>
-<div class="language-sql highlight" id="wsrep-system-index-__highlight_20"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_trx_fragment_size=5) */</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
+<div class="language-sql highlight" id="wsrep-system-index-__highlight_22"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_trx_fragment_size=5) */</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_21"><pre><span></span><code>+------------------------------+
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_23"><pre><span></span><code>+------------------------------+
 | @@wsrep_trx_fragment_size    |
 +------------------------------+
 | 5                            |
@@ -18341,7 +18349,7 @@ and <code>REPLACE</code> statements.</p>
 </code></pre></div>
 </details>
 <p>You can also use set_var() in a Data Manipulation Language (DML) statement. This ability is useful when streaming large statements within a transaction.</p>
-<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_22"><pre><span></span><code>BEGIN;
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_24"><pre><span></span><code>BEGIN;
 Query OK, 0 rows affected (0.00 sec)
 INSERT /*+SET_VAR(wsrep_trx_fragment_size = 100)*/ INTO t1 SELECT * FROM t1; 
 Query OK, 65536 rows affected (15.15 sec)
@@ -18402,11 +18410,11 @@ Query OK, 131072 rows affected (15.09 sec)
 <p>Defines the type of measure for the <code>wsrep_trx_fragment_size</code>. The possible values are: bytes, rows, statements.</p>
 <p>For an overview of when and how to use streaming replication, see <a href="#streaming-replication">Streaming replication for large transactions</a>.</p>
 <p>You can update the variable with a <a href="https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html#optimizer-hints-set-var">set_var hint <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
-<div class="language-sql highlight" id="wsrep-system-index-__highlight_23"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
+<div class="language-sql highlight" id="wsrep-system-index-__highlight_25"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_24"><pre><span></span><code>+------------------------------+
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_26"><pre><span></span><code>+------------------------------+
 | @@wsrep_trx_fragment_unit    |
 +------------------------------+
 | statements                   |
@@ -18419,11 +18427,11 @@ Query OK, 131072 rows affected (15.09 sec)
 +------------------------------+
 </code></pre></div>
 </details>
-<div class="language-sql highlight" id="wsrep-system-index-__highlight_25"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_trx_fragment_unit=rows) */</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span>
+<div class="language-sql highlight" id="wsrep-system-index-__highlight_27"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_trx_fragment_unit=rows) */</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_26"><pre><span></span><code>+------------------------------+
+<div class="language-text no-copy highlight" id="wsrep-system-index-__highlight_28"><pre><span></span><code>+------------------------------+
 | @@wsrep_trx_fragment_unit    |
 +------------------------------+
 | rows                         |
