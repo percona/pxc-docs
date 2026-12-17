@@ -44,7 +44,7 @@ To set up Percona XtraDB Cluster:
 
     !!! note
 
-        If SELinux is in `Enforcing` mode, adjust the policy for the custom data directory. For more information, see [Enable SELinux](selinux.md).
+        If SELinux is in `Enforcing` mode, adjust the policy for the custom data directory. For more information, see [Label a custom data directory](selinux.md#label-a-custom-data-directory).
 
     Initialize the data directory on the first node only. The second and third nodes receive their data through State Snapshot Transfer (SST):
 
