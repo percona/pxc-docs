@@ -17,7 +17,7 @@ with Red Hat Enterprise Linux 10 64-bit.
 
     * instances with NVMe are preferred
 
-    * GP3 SSD volume types are preferred, because you set IOPS and throughput independently of the volume size
+    * GP3 SSD volume types are preferred for IOPS and throughput that do not depend on volume size
 
     * IO2 volume types are for the cases where GP3 volumes are too slow
 
@@ -46,7 +46,7 @@ To set up Percona XtraDB Cluster:
 
         If SELinux is in `Enforcing` mode, adjust the policy for the custom data directory. For more information, see [Enable SELinux](selinux.md).
 
-    Initialize the data directory on the first node only. The second and third nodes receive their data through SST:
+    Initialize the data directory on the first node only. The second and third nodes receive their data through State Snapshot Transfer (SST):
 
     ```shell
     sudo mysqld --initialize --datadir=/mnt/data --user=mysql
@@ -124,11 +124,13 @@ To set up Percona XtraDB Cluster:
 
     When all nodes are in SYNCED state, your cluster is ready.
 
-8. Connect to MySQL on the first node with the temporary password and change the password for `root`. MySQL requires this change before any other statement:
+8. Connect to MySQL on the first node with the temporary password:
 
     ```shell
     mysql -u root -p
     ```
+
+    Change the password for `root`. MySQL requires this change before any other statement:
 
     ```sql
     ALTER USER 'root'@'localhost' IDENTIFIED BY '<NEW_ROOT_PASSWORD>';
@@ -136,11 +138,13 @@ To set up Percona XtraDB Cluster:
 
     Replace `<NEW_ROOT_PASSWORD>` with a strong password.
 
-9. Connect to MySQL on any node with the new password and create a database:
+9. Connect to MySQL on any node with the password for `root`:
 
     ```shell
     mysql -u root -p
     ```
+
+    Create a database:
 
     ```sql
     CREATE DATABASE hello_tom;
