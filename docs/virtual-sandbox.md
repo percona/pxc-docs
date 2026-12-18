@@ -46,6 +46,13 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
     mysql -u admin -padmin -h 127.0.0.1 -P 6032
     ```
 
+    !!! note
+
+        A `mysql` client of version 9.x cannot connect while ProxySQL announces `mysql_native_password`.
+        Set `mysql-default_authentication_plugin` to `caching_sha2_password` in the ProxySQL configuration file.
+        This setting requires ProxySQL 2.6.2 or higher and a TLS connection, for example `--ssl-mode=REQUIRED`.
+        See [Connect with MySQL 9.x clients :octicons-link-external-16:](https://docs.percona.com/proxysql/mysql-9-authentication.html).
+
     ??? example "Expected output"
 
         ```{.text .no-copy}
@@ -173,7 +180,7 @@ This information is stored in the [runtime_]mysql_galera_hostgroups table.
 | offline_hostgroup       | The ID of the hostgroup that will eventually contain the WRITER node that will be put OFFLINE                                                                                                       |
 | active                  | `1` (Yes) to indicate that this configuration should be used; `0` (No) - otherwise                                                                                                                 |
 | max_writers             | The maximum number of WRITER nodes that must operate simultaneously. For most cases, a reasonable value is `1`. The value in this column may not exceed the total number of nodes.                  |
-| writer_is_also_reader   | `1` (Yes) to keep the given node in both `reader_hostgroup` and `writer_hostgroup`. `0` (No) to remove the given node from `reader_hostgroup` if it already belongs to `writer_hostgroup`.          |
+| writer_is_also_reader   | `1` (Yes) to keep the given node in both `reader_hostgroup` and `writer_hostgroup`. `0` (No) to remove the given node from `reader_hostgroup` if it already belongs to `writer_hostgroup`. `2` to keep only the nodes of `backup_writer_hostgroup` in `reader_hostgroup`.          |
 | max_transactions_behind | As soon as the value of [`wsrep_local_recv_queue`](wsrep-status-index.md#wsrep_local_recv_queue) exceeds the number stored in this column the given node is set to `OFFLINE`. Set the value carefully based on the behaviour of the node. |
 | comment                 | Helpful extra information about the given node                                                                                                                                                      |
 
@@ -306,18 +313,21 @@ elected for write requests.
 To enable monitoring of Percona XtraDB Cluster nodes in ProxySQL, create a user with `USAGE`
 privilege on any node in the cluster and configure the user in ProxySQL.
 
+Replace `<PROXYSQL_IP>` and `<MONITOR_PASSWORD>` in the following commands.
+Use the IP address of the ProxySQL node and a strong password.
+
 The following example adds a monitoring user on Node 2 if you are using the `caching_sha2_password` authentication method:
 
 ```sql
-CREATE USER 'proxysql'@'%'
+CREATE USER 'proxysql'@'<PROXYSQL_IP>'
         IDENTIFIED WITH caching_sha2_password
-        BY 'ProxySQLPa55';
+        BY '<MONITOR_PASSWORD>';
 ```
 
 For either authentication method, run the following command to give the user account named 'proxysql' permission to connect to any database and perform basic actions like checking if the database is read-only. This privilege is often used for tools that need to monitor or interact with a MySQL server.
 
 ```sql
-GRANT USAGE ON *.* TO 'proxysql'@'%';
+GRANT USAGE ON *.* TO 'proxysql'@'<PROXYSQL_IP>';
 ```
 
 The following example shows how to configure this user on the ProxySQL node:
@@ -325,7 +335,7 @@ The following example shows how to configure this user on the ProxySQL node:
 ```sql
 UPDATE global_variables SET variable_value='proxysql'
 WHERE variable_name='mysql-monitor_username';
-UPDATE global_variables SET variable_value='ProxySQLPa55'
+UPDATE global_variables SET variable_value='<MONITOR_PASSWORD>'
 WHERE variable_name='mysql-monitor_password';
 ```
 
