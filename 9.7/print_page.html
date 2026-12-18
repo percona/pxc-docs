@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="assets/mysql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -94,7 +94,7 @@
     
       <link rel="stylesheet" href="css/kapa.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -103,7 +103,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J4J70BNH0G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-J4J70BNH0G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J4J70BNH0G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J4J70BNH0G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-J4J70BNH0G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J4J70BNH0G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -10903,7 +10903,7 @@ member: 76de8ad9-2aac-11e4-8089-d27fd06893b9 0
 <p><strong>Based on material from Percona Database Performance Blog</strong></p>
 <p>This article is based on the blog post [Galera replication - how to recover a PXC cluster by <em>Przemysław Malkowski</em> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span>]: https://www.percona.com/blog/2014/09/01/galera-replication-how-to-recover-a-pxc-cluster/ </p></section><section class="print-page" id="configure-cluster-rhel" heading-number="11.2"><h1 aria-level="2" id="configure-cluster-rhel-configure-a-cluster-on-red-hat-based-distributions">Configure a cluster on Red Hat-based distributions<a class="headerlink" href="#configure-cluster-rhel-configure-a-cluster-on-red-hat-based-distributions" title="Permanent link">&para;</a></h1>
 <p>This tutorial describes how to install and configure three Percona XtraDB Cluster nodes
-on Red Hat Enterprise Linux (RHEL) 8 servers, using the packages from Percona repositories.</p>
+on Red Hat Enterprise Linux (RHEL) 10 servers, using the packages from Percona repositories.</p>
 <ul>
 <li>
 <p>Node 1</p>
@@ -10943,14 +10943,17 @@ on Red Hat Enterprise Linux (RHEL) 8 servers, using the packages from Percona re
 <p>The procedure described in this tutorial requires the following:</p>
 <ul>
 <li>
-<p>All three nodes have Red Hat Enterprise Linux 8 installed.</p>
+<p>All three nodes have Red Hat Enterprise Linux 10 installed.</p>
 </li>
 <li>
 <p>The firewall on all nodes is configured to allow connecting
 to ports 3306, 4444, 4567 and 4568.</p>
 </li>
 <li>
-<p>SELinux on all nodes is disabled.</p>
+<p>SELinux on all nodes can stay in <code>Enforcing</code> mode. Do not disable SELinux.
+Percona XtraDB Cluster extends the default <code>mysqld</code> policy.
+If you use custom ports, a custom data directory, or a custom certificate directory,
+adjust the policy as described in <a href="#selinux">Enable SELinux</a>.</p>
 </li>
 </ul>
 <p>Percona XtraDB Cluster 9.7 creates the internal MySQL account <a href="#glossary-mysqlpxcinternalsession"><code>mysql.pxc.internal.session</code></a>, which the SST process uses to run the SQL needed for node synchronization.</p>
@@ -10984,7 +10987,7 @@ wsrep_cluster_name=my_rhel_cluster
 </code></pre></div>
 </li>
 <li>
-<p>Start the first node, <code>[root@percona1 ~] #</code>, with the following command:</p>
+<p>Start the first node (<code>percona1</code>) with the following command:</p>
 <div class="language-shell highlight" id="configure-cluster-rhel-__highlight_2"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql@bootstrap.service
 </code></pre></div>
 <p>The previous command will start the cluster with initial <a href="#wsrep-system-index-wsrep_cluster_address"><code>wsrep_cluster_address</code></a> variable set to <code>gcomm://</code>. If the node or MySQL are restarted later, there will be no need to change the configuration file.</p>
@@ -11018,14 +11021,14 @@ wsrep_cluster_name=my_rhel_cluster
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_6"><pre><span></span><code>[Note] A temporary password is generated for root@localhost: xYz123AbC
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_6"><pre><span></span><code>2026-12-17T10:15:32.123456Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: xYz123AbC
 </code></pre></div>
 </details>
 <p>Use this password to log in as root:</p>
 <div class="language-shell highlight" id="configure-cluster-rhel-__highlight_7"><pre><span></span><code>mysql<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>-p
 </code></pre></div>
-<p>Change the password for the superuser account and log out. For example:</p>
-<div class="language-shell highlight" id="configure-cluster-rhel-__highlight_8"><pre><span></span><code>ALTER<span class="w"> </span>USER<span class="w"> </span><span class="s1">'root'</span>@<span class="s1">'localhost'</span><span class="w"> </span>IDENTIFIED<span class="w"> </span>BY<span class="w"> </span><span class="s1">'r00tP@$$'</span><span class="p">;</span>
+<p>Change the password for the superuser account and log out. Replace <code>&lt;NEW_ROOT_PASSWORD&gt;</code> with a strong password:</p>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_8"><pre><span></span><code><span class="k">ALTER</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'root'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'&lt;NEW_ROOT_PASSWORD&gt;'</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
@@ -11035,18 +11038,13 @@ wsrep_cluster_name=my_rhel_cluster
 <p>Exit the MySQL client:</p>
 <div class="language-sql highlight" id="configure-cluster-rhel-__highlight_10"><pre><span></span><code><span class="n">EXIT</span>
 </code></pre></div>
-<details class="example">
-<summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_11"><pre><span></span><code>Bye
-</code></pre></div>
-</details>
 </li>
 </ol>
 <h2 aria-level="3" id="configure-cluster-rhel-step-3-configure-the-second-node">Step 3. Configure the second node<a class="headerlink" href="#configure-cluster-rhel-step-3-configure-the-second-node" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>Make sure that the configuration file <code>/etc/my.cnf</code> on the second node (<code>percona2</code>) contains the following:</p>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_12"><pre><span></span><code>[mysqld]
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_11"><pre><span></span><code>[mysqld]
 datadir=/var/lib/mysql
 user=mysql
 # Path to Galera library
@@ -11066,20 +11064,20 @@ wsrep_sst_method=xtrabackup-v2
 </code></pre></div>
 </li>
 <li>
-<p>Start the second node, <code>[root@percona2 ~] #</code>, with the following command:</p>
-<div class="language-shell highlight" id="configure-cluster-rhel-__highlight_13"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
+<p>Start the second node (<code>percona2</code>) with the following command:</p>
+<div class="language-shell highlight" id="configure-cluster-rhel-__highlight_12"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
 </code></pre></div>
 </li>
 <li>
 <p>After the server has been started, it should receive SST automatically.
     Cluster status can be checked on both nodes.
     The following is an example of status from the second node (<code>percona2</code>):</p>
-<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_14"><pre><span></span><code><span class="k">show</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_13"><pre><span></span><code><span class="k">show</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
 </code></pre></div>
 <p>The output shows that the new node has been successfully added to the cluster.</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_15"><pre><span></span><code>+----------------------------+--------------------------------------+
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_14"><pre><span></span><code>+----------------------------+--------------------------------------+
 | Variable_name              | Value                                |
 +----------------------------+--------------------------------------+
 | wsrep_local_state_uuid     | c2883338-834d-11e2-0800-03c9c68e41ec |
@@ -11102,7 +11100,7 @@ wsrep_sst_method=xtrabackup-v2
 <ol>
 <li>
 <p>Make sure that the MySQL configuration file <code>/etc/my.cnf</code> on the third node (<code>percona3</code>) contains the following:</p>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_16"><pre><span></span><code>[mysqld]
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_15"><pre><span></span><code>[mysqld]
 datadir=/var/lib/mysql
 user=mysql
 # Path to Galera library
@@ -11122,20 +11120,20 @@ wsrep_sst_method=xtrabackup-v2
 </code></pre></div>
 </li>
 <li>
-<p>Start the third node, <code>[root@percona3 ~] #</code>, with the following command:</p>
-<div class="language-shell highlight" id="configure-cluster-rhel-__highlight_17"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
+<p>Start the third node (<code>percona3</code>) with the following command:</p>
+<div class="language-shell highlight" id="configure-cluster-rhel-__highlight_16"><pre><span></span><code>systemctl<span class="w"> </span>start<span class="w"> </span>mysql
 </code></pre></div>
 </li>
 <li>
 <p>After the server has been started, it should receive SST automatically.
     Cluster status can be checked on all three nodes.
     The following is an example of status from the third node (<code>percona3</code>):</p>
-<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_18"><pre><span></span><code><span class="k">show</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_17"><pre><span></span><code><span class="k">show</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'wsrep%'</span><span class="p">;</span>
 </code></pre></div>
 <p>The output confirms that the third node has joined the cluster.</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_19"><pre><span></span><code>+----------------------------+--------------------------------------+
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_18"><pre><span></span><code>+----------------------------+--------------------------------------+
 | Variable_name              | Value                                |
 +----------------------------+--------------------------------------+
 | wsrep_local_state_uuid     | c2883338-834d-11e2-0800-03c9c68e41ec |
@@ -11155,61 +11153,61 @@ wsrep_sst_method=xtrabackup-v2
 </li>
 </ol>
 <h2 aria-level="3" id="configure-cluster-rhel-test-replication">Test replication<a class="headerlink" href="#configure-cluster-rhel-test-replication" title="Permanent link">&para;</a></h2>
-<p>To test replication, lets create a new database on second node,
+<p>To test replication, create a database on second node,
 create a table for that database on the third node,
 and add some records to the table on the first node.</p>
 <ol>
 <li>
-<p>Create a new database on the second node, <code>mysql@percona2&gt;</code>:</p>
-<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_20"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">percona</span><span class="p">;</span>
+<p>Create a database on the second node (<code>percona2</code>):</p>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_19"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">percona</span><span class="p">;</span>
 </code></pre></div>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_21"><pre><span></span><code>Query OK, 1 row affected (0.01 sec)
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_20"><pre><span></span><code>Query OK, 1 row affected (0.01 sec)
 </code></pre></div>
 </details>
 </li>
 <li>
-<p>Switch to a newly created database, <code>mysql@percona3&gt;</code>:</p>
-<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_22"><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">percona</span><span class="p">;</span>
+<p>Switch to a newly created database on the third node (<code>percona3</code>):</p>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_21"><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">percona</span><span class="p">;</span>
 </code></pre></div>
 <p>The following output confirms that a database has been changed:</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_23"><pre><span></span><code>Database changed
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_22"><pre><span></span><code>Database changed
 </code></pre></div>
 </details>
 </li>
 <li>
-<p>Create a table on the third node, <code>mysql@percona3&gt;</code>:</p>
-<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_24"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="p">(</span><span class="n">node_id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">node_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
+<p>Create a table on the third node (<code>percona3</code>):</p>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_23"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">example</span><span class="w"> </span><span class="p">(</span><span class="n">node_id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">node_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
 </code></pre></div>
 <p>The following output confirms that a table has been created:</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_25"><pre><span></span><code>Query OK, 0 rows affected (0.05 sec)
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_24"><pre><span></span><code>Query OK, 0 rows affected (0.05 sec)
 </code></pre></div>
 </details>
 </li>
 <li>
-<p>Insert records on the first node, <code>mysql@percona1&gt;</code>:</p>
-<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_26"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">percona</span><span class="p">.</span><span class="n">example</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'percona1'</span><span class="p">);</span>
+<p>Insert records on the first node (<code>percona1</code>):</p>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_25"><pre><span></span><code><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">percona</span><span class="p">.</span><span class="n">example</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'percona1'</span><span class="p">);</span>
 </code></pre></div>
 <p>The following output confirms that the records have been inserted:</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_27"><pre><span></span><code>Query OK, 1 row affected (0.02 sec)
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_26"><pre><span></span><code>Query OK, 1 row affected (0.02 sec)
 </code></pre></div>
 </details>
 </li>
 <li>
-<p>Retrieve all the rows from that table on the second node, <code>mysql@percona2&gt;</code>:</p>
-<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_28"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">percona</span><span class="p">.</span><span class="n">example</span><span class="p">;</span>
+<p>Retrieve all the rows from that table on the second node (<code>percona2</code>):</p>
+<div class="language-sql highlight" id="configure-cluster-rhel-__highlight_27"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">percona</span><span class="p">.</span><span class="n">example</span><span class="p">;</span>
 </code></pre></div>
 <p>The following output confirms that all the rows have been retrieved:</p>
 <details class="example">
 <summary>Expected output</summary>
-<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_29"><pre><span></span><code>+---------+-----------+
+<div class="language-text no-copy highlight" id="configure-cluster-rhel-__highlight_28"><pre><span></span><code>+---------+-----------+
 | node_id | node_name |
 +---------+-----------+
 |       1 | percona1  |
