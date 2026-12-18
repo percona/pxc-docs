@@ -21,10 +21,9 @@ See: [Generating Keys and Certificates Manually](#generate-keys-and-certificates
 
 ### Ensuring Consistency Across Nodes
 
-All cluster nodes must use identical key and certificate files, which should 
-be stored in `/etc/` and configured in each node’s `my.cnf`. If the 
-certificates differ between nodes, encrypted communication will fail, 
-preventing nodes from joining the cluster.
+All cluster nodes must trust the same Certificate Authority (CA), and that CA must sign the certificate of every node. Store the files in `/etc/` and configure them in the `my.cnf` file of each node. If nodes trust different CAs, encrypted communication fails, and the nodes cannot join the cluster.
+
+To meet this requirement, you can use identical certificate files on every node. To give each node its own certificate from a dedicated cluster CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
 To maintain a secure and unified cluster setup, you must:
 
@@ -69,7 +68,7 @@ For detailed instructions on key creation, certificate signing, and configuratio
 Replication traffic refers to the inter-node traffic, which includes
 [the SST traffic](glossary.md#sst), [IST traffic](glossary.md#ist), and replication traffic.
 
-To ensure secure communication across the cluster, all nodes must use identical key and certificate files. Percona XtraDB Cluster provides a single configuration option to secure all replication traffic, known as SSL automatic configuration. This option ensures encrypted communication across the cluster.
+To ensure secure communication across the cluster, all nodes must use certificates from the same CA. Percona XtraDB Cluster provides a single configuration option to secure all replication traffic, known as SSL automatic configuration. This option ensures encrypted communication across the cluster.
 
 Administrators can enhance security by configuring each channel separately using independent parameters, but it is crucial to maintain consistency in the certificates used across all nodes to prevent communication failures.
 
@@ -79,11 +78,7 @@ Automatic SSL encryption relies on key and certificate files to secure
 communication. MySQL generates default key and certificate files during 
 initialization and stores them in the data directory.
 
-All cluster nodes must use the same SSL certificates to maintain a secure 
-and consistent encryption setup. Using different certificates on individual 
-nodes can create connectivity problems and weaken security. Configure each 
-node with identical SSL credentials to ensure reliable and encrypted 
-communication across the cluster.
+MySQL generates a separate CA on each node. If each node keeps the certificates from its own data directory, the nodes trust different CAs and cannot connect. Copy the same certificate files to every node, or configure every node with certificates from one CA.
 
 ### Configure SSL encryption
 
@@ -117,6 +112,10 @@ ssl-cert=server-cert.pem
 
 For [`wsrep_provider_options`](wsrep-system-index.md#wsrep_provider_options), only the mentioned options are affected (`socket.ssl_key`, `socket,ssl_cert`, and `socket.ssl_ca`), the rest is not modified.
 
+!!! admonition "See also"
+
+    With `pxc_encrypt_cluster_traffic` enabled, cluster traffic and client connections use the same certificates. To secure cluster traffic with a dedicated CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
+
 ### Authentication and security transport in replication
 
 Percona XtraDB Cluster enforces secure transport for both client and replication traffic. When using MySQL {{vers}}, administrators may encounter the following error during replication setup:
@@ -142,8 +141,8 @@ The default setting for [`PCX`](wsrep-system-index.md#pxc_encrypt_cluster_traffi
 When the option for [`pxc-encrypt-cluster-traffic`](wsrep-system-index.md#pxc_encrypt_cluster_traffic) remains disabled, individuals with access to the network can connect to any PXC node, either as a client or as another node attempting to join the cluster. This unrestricted access allows these individuals to query sensitive data or obtain a complete copy of the data stored within the cluster.
 
 To maintain a secure cluster, it is crucial to enable 
-`pxc-encrypt-cluster-traffic` and ensure that all nodes use identical SSL 
-certificates. If disabling `pxc-encrypt-cluster-traffic` becomes 
+`pxc-encrypt-cluster-traffic` and ensure that all nodes use certificates 
+from the same CA. If disabling `pxc-encrypt-cluster-traffic` becomes 
 necessary, follow these steps to ensure proper configuration. First, halt 
 the cluster to prevent any disruptions during the update process. Next, 
 locate the `[mysqld]` section of the configuration file for each node and 
@@ -179,8 +178,7 @@ A user who needs encryption for a specific channel or wants to use
 different certificates can configure encryption manually. This approach 
 provides greater flexibility, allowing users to customize security settings 
 based on operational requirements. However, it is essential that all nodes 
-use identical key and certificate files to maintain a secure and consistent 
-encryption setup.
+use certificates from the same CA. For a setup with a dedicated cluster CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
 To manually enable encryption, specify the locations of the required key 
 and certificate files in the Percona XtraDB Cluster configuration. If the 
@@ -215,8 +213,7 @@ keyring-file-data=/path/to/keyring/file
 ```
 
 The cluster will not work if keyring configuration across nodes is
-different. Additionally, all nodes must use identical key and certificate
-files to maintain a secure and consistent encryption setup.
+different. Additionally, all nodes must use certificates from the same CA.
 
 ### xtrabackup
 
@@ -234,7 +231,7 @@ To enable encryption for SST using XtraBackup, define the paths to the key and c
 
 !!! note
 
-    All nodes must use identical key and certificate files to ensure a consistent security setup.
+    All nodes must use certificates from the same CA.
 
 An example configuration in `my.cnf`:
 
@@ -288,7 +285,7 @@ To configure these encryption settings, define the required parameters in the co
 wsrep_provider_options="socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"
 ```
 
-All nodes must share the same key and certificate files to maintain a secure and consistent encryption setup. Ideally, use the same files configured for [Encrypt client-server](#encrypt-client-server-communication) communication to simplify management and ensure compatibility across the cluster.
+All nodes must use certificates from the same CA. You can reuse the files configured for [Encrypt client-server](#encrypt-client-server-communication) communication. To keep cluster traffic separate from client connections, use a dedicated cluster CA instead. See [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
 Check [upgrade-certificate](#upgrade-certificates) section on how to upgrade existing certificates.
 
