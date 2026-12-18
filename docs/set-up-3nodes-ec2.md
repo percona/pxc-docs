@@ -58,7 +58,31 @@ To set up Percona XtraDB Cluster:
     2026-12-17T10:12:03.456789Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: <TEMPORARY_PASSWORD>
     ```
 
-4. Open the ports 3306, 4444, 4567, and 4568 in the firewall on all nodes:
+4. Copy the SSL certificates from the first node to all nodes.
+
+    Percona XtraDB Cluster encrypts cluster traffic by default. All nodes must use identical certificates. Otherwise, the second and third nodes cannot join the cluster. For more information, see [Ensuring consistency across nodes](encrypt-traffic.md#ensuring-consistency-across-nodes).
+
+    The `mysqld --initialize` command creates the certificates in the data directory. Store a copy outside the data directory, because SST overwrites that directory. On the first node, run:
+
+    ```shell
+    sudo mkdir -p /etc/mysql/certs
+    sudo cp /mnt/data/ca.pem /mnt/data/server-cert.pem /mnt/data/server-key.pem /etc/mysql/certs/
+    ```
+
+    Copy the same three files to the `/etc/mysql/certs` directory on the second and third nodes. Run this command from the first node once for each node:
+
+    ```shell
+    sudo tar -C /etc/mysql/certs -cf - ca.pem server-cert.pem server-key.pem | ssh <USER>@<NODE_ADDRESS> "sudo mkdir -p /etc/mysql/certs && sudo tar -C /etc/mysql/certs -xf -"
+    ```
+
+    Set the owner and permissions on all three nodes:
+
+    ```shell
+    sudo chown -R mysql:mysql /etc/mysql/certs
+    sudo chmod 600 /etc/mysql/certs/*.pem
+    ```
+
+5. Open the ports 3306, 4444, 4567, and 4568 in the firewall on all nodes:
 
     ```shell
     sudo firewall-cmd --permanent --add-port={3306,4444,4567,4568}/tcp
@@ -69,7 +93,7 @@ To set up Percona XtraDB Cluster:
 
         Allow the same ports in the EC2 security group of each instance.
 
-5. Create the `/etc/my.cnf` file on each node. Use the same content on all three nodes. Change only the `wsrep_node_name` value.
+6. Create the `/etc/my.cnf` file on each node. Use the same content on all three nodes. Change only the `wsrep_node_name` value.
 
     Contents of the configuration file on the first node:
 
@@ -83,6 +107,15 @@ To set up Percona XtraDB Cluster:
     wsrep_sst_method=xtrabackup-v2
     wsrep_node_name=node1
     innodb_autoinc_lock_mode=2
+    ssl-ca=/etc/mysql/certs/ca.pem
+    ssl-cert=/etc/mysql/certs/server-cert.pem
+    ssl-key=/etc/mysql/certs/server-key.pem
+
+    [sst]
+    encrypt=4
+    ssl-ca=/etc/mysql/certs/ca.pem
+    ssl-cert=/etc/mysql/certs/server-cert.pem
+    ssl-key=/etc/mysql/certs/server-key.pem
     ```
 
     On the second node, set `wsrep_node_name` to the following value:
@@ -97,7 +130,7 @@ To set up Percona XtraDB Cluster:
     wsrep_node_name=node3
     ```
 
-6. Start and bootstrap Percona XtraDB Cluster on the first node:
+7. Start and bootstrap Percona XtraDB Cluster on the first node:
 
     ```shell
     systemctl start mysql@bootstrap.service
@@ -109,27 +142,28 @@ To set up Percona XtraDB Cluster:
         ... [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '...'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  Percona XtraDB Cluster (GPL), Release ..., Revision ..., WSREP: ...
         ```
 
-7. Start the second and third nodes:
+8. Start the second and third nodes:
 
     ```shell
     sudo systemctl start mysql
     ```
 
-    ??? example "Expected output"
+    ??? example "Expected output on the second node"
 
         ```{.text .no-copy}
-        ... [Note] [MY-000000] [WSREP] Flow-control interval: [173, 173]
-        ... [Note] [MY-000000] [WSREP] Member 1.0 (node2) synced with group.
-        ... [System] [MY-000000] [WSREP] Shifting JOINED -> SYNCED (TO: 2)
-        ... [Note] [MY-000000] [WSREP] New cluster view: global state: 4827a206-876b-11e3-911c-3e6a77d54953:2, view# 7: Primary, number of nodes: 3, my index: 2, protocol version 4
-        ... [Note] [MY-000000] [WSREP] SST complete, seqno: 2
+        ... [Note] [MY-000000] [WSREP-SST] Proceeding with SST.........
+        ... [Note] [MY-000000] [WSREP-SST] ............Waiting for SST streaming to complete!
+        ... [Note] [MY-000000] [WSREP-SST] ...........post-processing done
         ... [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '...'  socket: '/var/lib/mysql/mysql.sock'  port: 3306  Percona XtraDB Cluster (GPL), Release ..., Revision ..., WSREP: ...
+        ... [System] [MY-000000] [WSREP] SST completed
+        ... [Note] [MY-000000] [Galera] Member 1.0 (node2) synced with group.
+        ... [Note] [MY-000000] [Galera] Shifting JOINED -> SYNCED (TO: 3)
         ... [Note] [MY-000000] [WSREP] Synchronized with group, ready for connections
         ```
 
     When all nodes are in SYNCED state, your cluster is ready.
 
-8. Connect to MySQL on the first node with the temporary password:
+9. Connect to MySQL on the first node with the temporary password:
 
     ```shell
     mysql -u root -p
@@ -143,7 +177,7 @@ To set up Percona XtraDB Cluster:
 
     Replace `<NEW_ROOT_PASSWORD>` with a strong password.
 
-9. Connect to MySQL on any node with the password for `root`:
+10. Connect to MySQL on any node with the password for `root`:
 
     ```shell
     mysql -u root -p
