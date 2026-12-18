@@ -33,7 +33,7 @@ To set up Percona XtraDB Cluster:
 
 1. Remove any existing Percona XtraDB Cluster or Percona Server for MySQL packages from older versions before installing.
 
-2. Install Percona XtraDB Cluster with [Install on Red Hat Enterprise Linux](yum.md#install-from-percona-software-repository).
+2. Install Percona XtraDB Cluster on all three nodes. Follow [Install on Red Hat 9 or later](yum.md#install-on-red-hat-9-or-later).
 
 3. Create the data directory on all three nodes:
 
@@ -52,7 +52,15 @@ To set up Percona XtraDB Cluster:
     sudo mysqld --initialize --datadir=/mnt/data --user=mysql
     ```
 
-    The command prints a line with the temporary password for `root@localhost`. Copy this password. If `log_error` is set in the configuration file, the line is in that log file:
+    The command writes a line with the temporary password for `root@localhost`. The default `/etc/my.cnf` file sets `log-error=/var/log/mysqld.log`. The line is in that log file. If the configuration file has no `log-error` option, the command prints the line to the terminal.
+
+    Find the line and copy the password:
+
+    ```shell
+    sudo grep 'temporary password' /var/log/mysqld.log
+    ```
+
+    Example output:
 
     ```{.text .no-copy}
     2026-12-17T10:12:03.456789Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: <TEMPORARY_PASSWORD>

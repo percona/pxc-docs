@@ -73,7 +73,7 @@ sudo yum module disable mysql
 
 ```shell
 sudo yum install https://repo.percona.com/yum/percona-release-latest.noarch.rpm
-sudo percona-release setup {{pkg}}
+sudo percona-release enable-only {{pkg}} release
 sudo yum install percona-xtradb-cluster
 ```
 
@@ -102,17 +102,21 @@ sudo service mysql stop
 
 ## Install on Red Hat 9 or later
 
-RHEL 9 and subsequent versions use the `dnf` package manager and its module system. The default `mysql` module must be disabled to prevent conflicts with Percona's packages.
+RHEL 9 and later versions use the `dnf` package manager.
+
+On RHEL 9, the default `mysql` module hides the Percona packages. Disable the module:
 
 ```shell
 sudo dnf module disable mysql
 ```
 
+RHEL 10 has no `mysql` module. Skip the previous command on RHEL 10. If you run the command, `dnf` returns the error `missing groups or modules: mysql`.
+
 Next, install the Percona repository and the cluster.
 
 ```shell
 sudo dnf install https://repo.percona.com/yum/percona-release-latest.noarch.rpm
-sudo percona-release setup {{pkg}}
+sudo percona-release enable-only {{pkg}} release
 sudo dnf install percona-xtradb-cluster
 ```
 
