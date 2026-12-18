@@ -156,7 +156,7 @@ INSERT INTO mysql_servers (hostname,hostgroup_id,port,weight) VALUES ('192.168.7
 INSERT INTO mysql_servers (hostname,hostgroup_id,port,weight) VALUES ('192.168.70.73',10,3306,1000);
 ```
 
-ProxySQL 2.0 and later support PXC natively. It uses the concept of _hostgroups_
+ProxySQL 2.0 and higher support PXC natively. It uses the concept of _hostgroups_
 (see the value of hostgroup_id in the mysql_servers table) to group cluster
 nodes to balance the load in a cluster by routing different types of traffic to
 different groups.
@@ -257,8 +257,8 @@ select hostgroup_id,hostname,port,status,weight from runtime_mysql_servers;
 
 ### ProxySQL failover behavior
 
-Notice that all servers were inserted into the mysql_servers table with the
-WRITER hostgroup set to 10 (see the value of the hostgroup_id column):
+Notice that all servers were inserted into the `mysql_servers` table with the
+WRITER hostgroup set to 10 (see the value of the `hostgroup_id` column):
 
 ```sql
 SELECT * FROM mysql_servers;
@@ -382,7 +382,7 @@ LOAD MYSQL SERVERS TO RUNTIME;
 ProxySQL must have users that can access backend nodes to manage connections.
 
 Replace `<APPUSER_PASSWORD>` in the following commands with a strong password.
-Use the same password in every later step.
+Use the same password in every step that uses the `appuser` account.
 
 To add a user, insert credentials into `mysql_users` table:
 
