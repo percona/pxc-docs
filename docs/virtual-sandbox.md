@@ -400,7 +400,7 @@ The example of the output is the following:
 
 !!! note
 
-    ProxySQL currently doesn’t encrypt passwords.
+    ProxySQL can store user passwords in hashed form.
 
     !!! admonition "See also"
 
