@@ -4,10 +4,10 @@ This section describes how to set up Percona XtraDB Cluster in a virtualized tes
 based on ProxySQL. To test the cluster, we will use the sysbench benchmark
 tool.
 
-It is assumed that each PXC node is installed on Amazon T2.micro instances
-running RHEL 9. This procedure documents a single RHEL 9 path.
+It is assumed that each PXC node is installed on Amazon EC2 instances
+running RHEL 10. This procedure documents a single RHEL 10 path.
 
-Each of the tree Percona XtraDB Cluster nodes is installed on a separate virtual machine. One
+Each of the three Percona XtraDB Cluster nodes is installed on a separate virtual machine. One
 more virtual machine has ProxySQL, which redirects requests to the nodes.
 
 !!! admonition "Tip"
@@ -25,125 +25,125 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
 3.  When all cluster nodes are started, configure ProxySQL using the admin
     interface.
 
-        !!! admonition "Tip"
+    !!! admonition "Tip"
 
-            To connect to the ProxySQL admin interface, you need a ``mysql`` client.
-            You can either connect to the admin interface from Percona XtraDB Cluster nodes
-            that already have the ``mysql`` client installed (Node 1, Node 2, Node 3)
-            or install the client on Node 4 and connect locally.
+        To connect to the ProxySQL admin interface, you need a ``mysql`` client.
+        You can either connect to the admin interface from Percona XtraDB Cluster nodes
+        that already have the ``mysql`` client installed (Node 1, Node 2, Node 3)
+        or install the client on Node 4 and connect locally.
 
-        To connect to the admin interface, use the credentials, host name and port
-        specified in the [global variables :octicons-link-external-16:](https://github.com/sysown/proxysql/blob/master/doc/global_variables.md).
+    To connect to the admin interface, use the credentials, host name and port
+    specified in the [global variables :octicons-link-external-16:](https://github.com/sysown/proxysql/blob/master/doc/global_variables.md).
 
-        !!! warning
+    !!! warning
 
-            Do not use default credentials in production!
+        Do not use default credentials in production!
 
-        The following example shows how to connect to the ProxySQL admin interface
-        with default credentials (assuming that ProxySQL IP is 192.168.70.74):
+    The following example shows how to connect to the ProxySQL admin interface
+    with default credentials (assuming that ProxySQL IP is 192.168.70.74):
 
-        ```shell
-        mysql -u admin -padmin -h 127.0.0.1 -P 6032
+    ```shell
+    mysql -u admin -padmin -h 127.0.0.1 -P 6032
+    ```
+
+    ??? example "Expected output"
+
+        ```{.text .no-copy}
+        Welcome to the MySQL monitor.  Commands end with ; or \g.
+        Your MySQL connection id is 2
+        Server version: ... (ProxySQL Admin Module)
+        ...
+        Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+        mysql>
         ```
 
-        ??? example "Expected output"
+    To see the ProxySQL databases and tables use the `SHOW DATABASES` and
+    `SHOW TABLES` commands:
 
-            ```{.text .no-copy}
-            Welcome to the MySQL monitor.  Commands end with ; or \g.
-            Your MySQL connection id is 2
-            Server version: ... (ProxySQL Admin Module)
-            ...
-            Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
-            mysql>
-            ```
+    ```sql
+    SHOW DATABASES;
+    ```
 
-        To see the ProxySQL databases and tables use the `SHOW DATABASES` and
-        `SHOW TABLES` commands:
+    The following output shows the list of the ProxySQL databases:
 
-        ```sql
-        SHOW DATABASES;
+    ??? example "Expected output"
+
+        ```{.text .no-copy}
+        +-----+---------------+-------------------------------------+
+        | seq | name          | file                                |
+        +-----+---------------+-------------------------------------+
+        | 0   | main          |                                     |
+        | 2   | disk          | /var/lib/proxysql/proxysql.db       |
+        | 3   | stats         |                                     |
+        | 4   | monitor       |                                     |
+        | 5   | stats_monitor | /var/lib/proxysql/proxysql_stats.db |
+        +-----+---------------+-------------------------------------+
+        5 rows in set (0.00 sec)
         ```
 
-        The following output shows the list of the ProxySQL databases:
+    ```sql
+    SHOW TABLES;
+    ```
 
-        ??? example "Expected output"
+    The following output shows the list of tables:
 
-            ```{.text .no-copy}
-            +-----+---------------+-------------------------------------+
-            | seq | name          | file                                |
-            +-----+---------------+-------------------------------------+
-            | 0   | main          |                                     |
-            | 2   | disk          | /var/lib/proxysql/proxysql.db       |
-            | 3   | stats         |                                     |
-            | 4   | monitor       |                                     |
-            | 5   | stats_monitor | /var/lib/proxysql/proxysql_stats.db |
-            +-----+---------------+-------------------------------------+
-            5 rows in set (0.00 sec)
-            ```
+    ??? example "Expected output"
 
-        ```sql
-        SHOW TABLES;
+        ```{.text .no-copy}
+        +----------------------------------------------------+
+        | tables                                             |
+        +----------------------------------------------------+
+        | global_variables                                   |
+        | mysql_aws_aurora_hostgroups                        |
+        | mysql_collations                                   |
+        | mysql_firewall_whitelist_rules                     |
+        | mysql_firewall_whitelist_sqli_fingerprints         |
+        | mysql_firewall_whitelist_users                     |
+        | mysql_galera_hostgroups                            |
+        | mysql_group_replication_hostgroups                 |
+        | mysql_query_rules                                  |
+        | mysql_query_rules_fast_routing                     |
+        | mysql_replication_hostgroups                       |
+        | mysql_servers                                      |
+        | mysql_users                                        |
+        | proxysql_servers                                   |
+        | restapi_routes                                     |
+        | runtime_checksums_values                           |
+        | runtime_global_variables                           |
+        | runtime_mysql_aws_aurora_hostgroups                |
+        | runtime_mysql_firewall_whitelist_rules             |
+        | runtime_mysql_firewall_whitelist_sqli_fingerprints |
+        | runtime_mysql_firewall_whitelist_users             |
+        | runtime_mysql_galera_hostgroups                    |
+        | runtime_mysql_group_replication_hostgroups         |
+        | runtime_mysql_query_rules                          |
+        | runtime_mysql_query_rules_fast_routing             |
+        | runtime_mysql_replication_hostgroups               |
+        | runtime_mysql_servers                              |
+        | runtime_mysql_users                                |
+        | runtime_proxysql_servers                           |
+        | runtime_restapi_routes                             |
+        | runtime_scheduler                                  |
+        | scheduler                                          |
+        +----------------------------------------------------+
+        32 rows in set (0.00 sec)
         ```
 
-        The following output shows the list of tables:
+    For more information about admin databases and tables, see [Admin Tables :octicons-link-external-16:](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md)
 
-        ??? example "Expected output"
+    !!! note
 
-            ```{.text .no-copy}
-            +----------------------------------------------------+
-            | tables                                             |
-            +----------------------------------------------------+
-            | global_variables                                   |
-            | mysql_aws_aurora_hostgroups                        |
-            | mysql_collations                                   |
-            | mysql_firewall_whitelist_rules                     |
-            | mysql_firewall_whitelist_sqli_fingerprints         |
-            | mysql_firewall_whitelist_users                     |
-            | mysql_galera_hostgroups                            |
-            | mysql_group_replication_hostgroups                 |
-            | mysql_query_rules                                  |
-            | mysql_query_rules_fast_routing                     |
-            | mysql_replication_hostgroups                       |
-            | mysql_servers                                      |
-            | mysql_users                                        |
-            | proxysql_servers                                   |
-            | restapi_routes                                     |
-            | runtime_checksums_values                           |
-            | runtime_global_variables                           |
-            | runtime_mysql_aws_aurora_hostgroups                |
-            | runtime_mysql_firewall_whitelist_rules             |
-            | runtime_mysql_firewall_whitelist_sqli_fingerprints |
-            | runtime_mysql_firewall_whitelist_users             |
-            | runtime_mysql_galera_hostgroups                    |
-            | runtime_mysql_group_replication_hostgroups         |
-            | runtime_mysql_query_rules                          |
-            | runtime_mysql_query_rules_fast_routing             |
-            | runtime_mysql_replication_hostgroups               |
-            | runtime_mysql_servers                              |
-            | runtime_mysql_users                                |
-            | runtime_proxysql_servers                           |
-            | runtime_restapi_routes                             |
-            | runtime_scheduler                                  |
-            | scheduler                                          |
-            +----------------------------------------------------+
-            32 rows in set (0.00 sec)
-            ```
+        ProxySQL has 3 areas where the configuration can reside:
 
-        For more information about admin databases and tables, see [Admin Tables :octicons-link-external-16:](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md)
+        * MEMORY (your current working place)
 
-        !!! note
+        * RUNTIME (the production settings)
 
-            ProxySQL has 3 areas where the configuration can reside:
+        * DISK (durable configuration, saved inside an SQLITE database)
 
-            * MEMORY (your current working place)
-
-            * RUNTIME (the production settings)
-
-            * DISK (durable configuration, saved inside an SQLITE database)
-
-            When you change a parameter, you change it in MEMORY area.
-            That is done by design to allow you to test the changes
-            before pushing to production (RUNTIME), or saving them to disk.
+        When you change a parameter, you change it in MEMORY area.
+        That is done by design to allow you to test the changes
+        before pushing to production (RUNTIME), or saving them to disk.
 
 ### Adding cluster nodes to ProxySQL
 
@@ -156,7 +156,7 @@ INSERT INTO mysql_servers (hostname,hostgroup_id,port,weight) VALUES ('192.168.7
 INSERT INTO mysql_servers (hostname,hostgroup_id,port,weight) VALUES ('192.168.70.73',10,3306,1000);
 ```
 
-ProxySQL v2.0 supports PXC natlively. It uses the concept of _hostgroups_
+ProxySQL 2.0 and later support PXC natively. It uses the concept of _hostgroups_
 (see the value of hostgroup_id in the mysql_servers table) to group cluster
 nodes to balance the load in a cluster by routing different types of traffic to
 different groups.
@@ -171,10 +171,10 @@ This information is stored in the [runtime_]mysql_galera_hostgroups table.
 | backup_writer_hostgroup | The ID of the hostgroup that contains candidate WRITER servers                                                                                                                                      |
 | reader_hostgroup        | The ID of the hostgroup that contains candidate READER servers                                                                                                                                      |
 | offline_hostgroup       | The ID of the hostgroup that will eventually contain the WRITER node that will be put OFFLINE                                                                                                       |
-| active                  | `1` (Yes) to inidicate that this configuration should be used; `0` (No) - otherwise                                                                                                                 |
+| active                  | `1` (Yes) to indicate that this configuration should be used; `0` (No) - otherwise                                                                                                                 |
 | max_writers             | The maximum number of WRITER nodes that must operate simultaneously. For most cases, a reasonable value is `1`. The value in this column may not exceed the total number of nodes.                  |
 | writer_is_also_reader   | `1` (Yes) to keep the given node in both `reader_hostgroup` and `writer_hostgroup`. `0` (No) to remove the given node from `reader_hostgroup` if it already belongs to `writer_hostgroup`.          |
-| max_transactions_behind | As soon as the value of :variable:`wsrep_local_recv_queue` exceeds the number stored in this column the given node is set to `OFFLINE`. Set the value carefully based on the behaviour of the node. |
+| max_transactions_behind | As soon as the value of [`wsrep_local_recv_queue`](wsrep-status-index.md#wsrep_local_recv_queue) exceeds the number stored in this column the given node is set to `OFFLINE`. Set the value carefully based on the behaviour of the node. |
 | comment                 | Helpful extra information about the given node                                                                                                                                                      |
 
 Make sure that the variable mysql-server_version refers to the correct
@@ -446,40 +446,40 @@ Run the following checks after setup to confirm that the virtual sandbox is work
 
 1. Verify ProxySQL admin login:
 
-```shell
-mysql -u admin -padmin -h 127.0.0.1 -P 6032
-```
+    ```shell
+    mysql -u admin -padmin -h 127.0.0.1 -P 6032
+    ```
 
-Expected result: ProxySQL admin prompt opens without errors.
+    Expected result: ProxySQL admin prompt opens without errors.
 
 2. Verify backend status in ProxySQL:
-
-```sql
-SELECT hostgroup_id,hostname,port,status FROM runtime_mysql_servers;
-```
-
-Expected result: all configured backend nodes show `ONLINE`.
-
-3. Verify end-to-end query routing through ProxySQL:
-
-```shell
-mysql -u appuser -p$3kRetp@$sW0rd -h 127.0.0.1 -P 6033 -e "SELECT @@hostname;"
-```
-
-Expected result: query returns a backend node hostname.
-
-4. Verify failover behavior (sanity check):
-
-* Stop one backend node.
-
-* Re-run:
 
     ```sql
     SELECT hostgroup_id,hostname,port,status FROM runtime_mysql_servers;
     ```
 
-Expected result: stopped node changes from `ONLINE` to an offline state
-such as `OFFLINE_SOFT`, while remaining nodes continue serving traffic.
+    Expected result: all configured backend nodes show `ONLINE`.
+
+3. Verify end-to-end query routing through ProxySQL:
+
+    ```shell
+    mysql -u appuser -p$3kRetp@$sW0rd -h 127.0.0.1 -P 6033 -e "SELECT @@hostname;"
+    ```
+
+    Expected result: query returns a backend node hostname.
+
+4. Verify failover behavior (sanity check):
+
+    * Stop one backend node.
+
+    * Re-run:
+
+        ```sql
+        SELECT hostgroup_id,hostname,port,status FROM runtime_mysql_servers;
+        ```
+
+    Expected result: stopped node changes from `ONLINE` to an offline state
+    such as `OFFLINE_SOFT`, while remaining nodes continue serving traffic.
 
 ## Testing the cluster with the sysbench benchmark tool
 
@@ -489,17 +489,17 @@ the `sysbench` benchmarking tool.
 1.  Create a database (sysbenchdb in this example; you can use a
     different name):
 
-        ```sql
-        CREATE DATABASE sysbenchdb;
+    ```sql
+    CREATE DATABASE sysbenchdb;
+    ```
+
+    The following output confirms that a new database has been created:
+
+    ??? example "Expected output"
+
+        ```{.text .no-copy}
+        Query OK, 1 row affected (0.01 sec)
         ```
-
-        The following output confirms that a new database has been created:
-
-        ??? example "Expected output"
-
-            ```{.text .no-copy}
-            Query OK, 1 row affected (0.01 sec)
-            ```
 
 2.  Populate the table with data for the benchmark. Note that you
     should pass the database you have created as the value of the
