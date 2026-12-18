@@ -250,9 +250,23 @@ select hostgroup_id,hostname,port,status,weight from runtime_mysql_servers;
     5 rows in set (0.00 sec)
     ```
 
+ProxySQL routes the statements of `appuser` as follows:
+
+* `SELECT ... FOR UPDATE` statements go to the writer hostgroup `10`.
+
+* Other `SELECT` statements go to the reader hostgroup `11`.
+
+* All other statements go to the default hostgroup of `appuser`.
+
+You set the default hostgroup when you create `appuser`.
+
+This rule set is a basic example for a test environment.
+In production, review the `stats_mysql_query_digest` table.
+Then route only the selected queries to the readers.
+
 !!! admonition "See also"
 
-    [ProxySQL Blog: MySQL read/write split with ProxySQL :octicons-link-external-16:](https://proxysql.com/blog/configure-read-write-split/)
+    [ProxySQL Documentation: query routing tables :octicons-link-external-16:](https://proxysql.com/documentation/main-runtime/#query-routing)
     [ProxySQL Documentation: `mysql_query_rules` table :octicons-link-external-16:](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules)
 
 ### ProxySQL failover behavior
@@ -384,11 +398,13 @@ ProxySQL must have users that can access backend nodes to manage connections.
 Replace `<APPUSER_PASSWORD>` in the following commands with a strong password.
 Use the same password in every step that uses the `appuser` account.
 
-To add a user, insert credentials into `mysql_users` table:
+To add a user, insert the credentials and the default hostgroup into the `mysql_users` table:
 
 ```sql
-INSERT INTO mysql_users (username,password) VALUES ('appuser','<APPUSER_PASSWORD>');
+INSERT INTO mysql_users (username,password,default_hostgroup) VALUES ('appuser','<APPUSER_PASSWORD>',10);
 ```
+
+The value `10` is the writer hostgroup. ProxySQL sends statements that no query rule matches to this hostgroup.
 
 The example of the output is the following:
 
