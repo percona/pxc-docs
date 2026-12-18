@@ -19,7 +19,7 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
 2.  On the client node, install [ProxySQL](load-balance-proxysql.md#load-balance-with-proxysql) and `sysbench`:
 
     ```shell
-    dnf -y install proxysql sysbench
+    dnf -y install proxysql3 sysbench
     ```
 
 3.  When all cluster nodes are started, configure ProxySQL using the admin
@@ -84,7 +84,7 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
         | 2   | disk          | /var/lib/proxysql/proxysql.db       |
         | 3   | stats         |                                     |
         | 4   | monitor       |                                     |
-        | 5   | stats_monitor | /var/lib/proxysql/proxysql_stats.db |
+        | 5   | stats_history | /var/lib/proxysql/proxysql_stats.db |
         +-----+---------------+-------------------------------------+
         5 rows in set (0.00 sec)
         ```
@@ -212,21 +212,13 @@ VALUES (10, 12, 11, 13, 1, 1, 2, 100);
 
 This command configures ProxySQL as follows:
 
-WRITER hostgroup
+* WRITER hostgroup: `10`
 
-    hostgroup `10`
+* READER hostgroup: `11`
 
-READER hostgroup
+* BACKUP WRITER hostgroup: `12`
 
-    hostgroup `11`
-
-BACKUP WRITER hostgroup
-
-    hostgroup `12`
-
-OFFLINE hostgroup
-
-    hostgroup `13`
+* OFFLINE hostgroup: `13`
 
 Set up ProxySQL query rules for read/write split using the mysql_query_rules
 table:
@@ -278,8 +270,8 @@ Then route only the selected queries to the readers.
 
 ### ProxySQL failover behavior
 
-Notice that all servers were inserted into the `mysql_servers` table with the
-WRITER hostgroup set to 10 (see the value of the `hostgroup_id` column):
+Notice that all servers were inserted into the `mysql_servers` table with
+`hostgroup_id` set to 10:
 
 ```sql
 SELECT * FROM mysql_servers;
