@@ -6,6 +6,7 @@ tool.
 
 It is assumed that each PXC node is installed on Amazon EC2 instances
 running RHEL 10. This procedure documents a single RHEL 10 path.
+To choose instance types, see the [EC2 cluster tutorial](set-up-3nodes-ec2.md).
 
 Each of the three Percona XtraDB Cluster nodes is installed on a separate virtual machine. One
 more virtual machine has ProxySQL, which redirects requests to the nodes.
@@ -399,6 +400,7 @@ ProxySQL must have users that can access backend nodes to manage connections.
 
 Replace `<APPUSER_PASSWORD>` in the following commands with a strong password.
 Use the same password in every step that uses the `appuser` account.
+Replace `<PROXYSQL_IP>` with the IP address of the ProxySQL node.
 
 To add a user, insert the credentials and the default hostgroup into the `mysql_users` table:
 
@@ -450,15 +452,16 @@ mysql -u appuser -p<APPUSER_PASSWORD> -h 127.0.0.1 -P 6033
 The following example adds an `appuser` user account if you are using the `caching_sha2_password` authentication method:
 
 ```sql
-CREATE USER 'appuser'@'192.168.70.74'
+CREATE USER 'appuser'@'<PROXYSQL_IP>'
         IDENTIFIED WITH caching_sha2_password
         BY '<APPUSER_PASSWORD>';
 ```
 
-The following example command grants the `appuser` account all privileges on all databases and tables.
+The following example command grants the `appuser` account all privileges on the `sysbenchdb` database.
+If you use a different database name for `sysbench`, change the name here.
 
 ```sql
-GRANT ALL ON *.* TO 'appuser'@'192.168.70.74';
+GRANT ALL ON sysbenchdb.* TO 'appuser'@'<PROXYSQL_IP>';
 ```
 
 ## Verification checklist
