@@ -11,9 +11,9 @@ with Red Hat Enterprise Linux 10 64-bit.
 
 ### Recommendations on launching EC2 instances
 
-1. Select [instance types :octicons-link-external-16:](https://aws.amazon.com/ec2/instance-types/) that support Enhanced Networking functionality. Good network performance critical for synchronous replication used in Percona XtraDB Cluster.
+* Select [instance types :octicons-link-external-16:](https://aws.amazon.com/ec2/instance-types/) that support Enhanced Networking functionality. Good network performance critical for synchronous replication used in Percona XtraDB Cluster.
 
-2. When adding instance storage volumes, choose the ones with good I/O performance:
+* When adding instance storage volumes, choose the ones with good I/O performance:
 
     * instances with NVMe are preferred
 
@@ -21,9 +21,9 @@ with Red Hat Enterprise Linux 10 64-bit.
 
     * IO2 volume types are for the cases where GP3 volumes are too slow
 
-3. Attach Elastic network interfaces with static IPs or assign Elastic IP addresses to your instances. Thereby IP addresses are preserved on instances in case of reboot or restart. This is required as each Percona XtraDB Cluster member includes the `wsrep_cluster_address` option in its configuration which points to other cluster members.
+* Attach Elastic network interfaces with static IPs or assign Elastic IP addresses to your instances. Thereby IP addresses are preserved on instances in case of reboot or restart. This is required as each Percona XtraDB Cluster member includes the `wsrep_cluster_address` option in its configuration which points to other cluster members.
 
-4. Launch instances in different availability zones to avoid cluster downtime in case one of the zones experiences power loss or network connectivity issues.
+* Launch instances in different availability zones to avoid cluster downtime in case one of the zones experiences power loss or network connectivity issues.
 
     !!! admonition "See also"
 
@@ -69,7 +69,7 @@ To set up Percona XtraDB Cluster:
 
         Allow the same ports in the EC2 security group of each instance.
 
-5. Create `/etc/my.cnf` files:
+5. Create the `/etc/my.cnf` file on each node. Use the same content on all three nodes. Change only the `wsrep_node_name` value.
 
     Contents of the configuration file on the first node:
 
@@ -85,10 +85,15 @@ To set up Percona XtraDB Cluster:
     innodb_autoinc_lock_mode=2
     ```
 
-    For the second and third nodes change the following lines:
+    On the second node, set `wsrep_node_name` to the following value:
 
     ```{.text .no-copy}
     wsrep_node_name=node2
+    ```
+
+    On the third node, set `wsrep_node_name` to the following value:
+
+    ```{.text .no-copy}
     wsrep_node_name=node3
     ```
 
