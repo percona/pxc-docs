@@ -137,7 +137,7 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
         32 rows in set (0.00 sec)
         ```
 
-    For more information about admin databases and tables, see [Admin Tables :octicons-link-external-16:](https://github.com/sysown/proxysql/blob/master/doc/admin_tables.md)
+    For more information about admin databases and tables, see [Admin Schemas :octicons-link-external-16:](https://proxysql.com/documentation/the-admin-schemas/)
 
     !!! note
 
