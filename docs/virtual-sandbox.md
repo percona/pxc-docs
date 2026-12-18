@@ -20,7 +20,7 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
 2.  On the client node, install [ProxySQL](load-balance-proxysql.md#load-balance-with-proxysql) and `sysbench`:
 
     ```shell
-    dnf -y install proxysql3 sysbench
+    sudo dnf -y install proxysql3 sysbench
     ```
 
 3.  When all cluster nodes are started, configure ProxySQL using the admin
