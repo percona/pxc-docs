@@ -104,6 +104,62 @@ Review [How to set up the certificates](encrypt-traffic.md#encrypt-replication-t
   restorecon -v /etc/mysql/certs/*
   ```
 
+## Troubleshoot SELinux denials
+
+SELinux logs a denial when `mysqld` tries an action that the policy does not allow. Custom ports and custom directories cause most denials.
+
+The `mysqld_t` domain runs in permissive mode by default. In this mode, SELinux logs denials and does not block `mysqld`. Review the denials before you remove permissive mode.
+
+Find the denials in the audit log:
+
+```shell
+sudo ausearch -m avc -ts today
+```
+
+Look for `mysqld_t` in the `scontext` field of each denial.
+
+### Label a custom data directory
+
+Label a data directory outside the default location with the `mysqld_db_t` type. The following example labels `/mnt/data`:
+
+```shell
+sudo semanage fcontext -a -t mysqld_db_t "/mnt/data(/.*)?"
+sudo restorecon -Rv /mnt/data
+```
+
+### Label a custom certificate directory
+
+Label a certificate directory outside `/etc/mysql/certs` with the `mysqld_etc_t` type:
+
+```shell
+sudo semanage fcontext -a -t mysqld_etc_t "<CERTIFICATE_DIRECTORY>(/.*)?"
+sudo restorecon -Rv <CERTIFICATE_DIRECTORY>
+```
+
+### Check port labels
+
+Check the label of a denied port before you change the policy. Use the commands in [Modify policies](#modify-policies).
+
+If the port already has a label, `semanage port -a` modifies the label and prints "Port already defined, modifying instead". To change an existing label explicitly, use `-m` instead of `-a`.
+
+### Create a local policy module
+
+If denials remain after you label the directories and ports, generate a policy module from the logged denials:
+
+```shell
+sudo ausearch -m avc -ts today | audit2allow -M pxc_local
+```
+
+Review the `pxc_local.te` file before you install the module. The module must grant only the access that PXC needs.
+
+Install the module:
+
+```shell
+sudo semodule -i pxc_local.pp
+```
+
+Repeat the action that triggers the denial. Check the audit log again.
+
 ## Enable enforcing mode for PXC
 
 The process, mysqld, runs in permissive mode, by default, even if SELinux runs in enforcing mode:
