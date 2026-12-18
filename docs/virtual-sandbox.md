@@ -28,12 +28,13 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
     !!! admonition "Tip"
 
         To connect to the ProxySQL admin interface, you need a ``mysql`` client.
-        You can either connect to the admin interface from Percona XtraDB Cluster nodes
-        that already have the ``mysql`` client installed (Node 1, Node 2, Node 3)
-        or install the client on Node 4 and connect locally.
+        The default `admin` user connects only from the ProxySQL host.
+        Install the client on Node 4 and connect locally.
+        To connect from another node, add a second user to `admin-admin_credentials`.
 
     To connect to the admin interface, use the credentials, host name and port
-    specified in the [global variables :octicons-link-external-16:](https://github.com/sysown/proxysql/blob/master/doc/global_variables.md).
+    that the variables `admin-admin_credentials` and `admin-mysql_ifaces` define.
+    See [Admin Variables :octicons-link-external-16:](https://proxysql.com/documentation/global-variables/admin-variables/).
 
     !!! warning
 
