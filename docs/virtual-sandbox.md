@@ -273,8 +273,7 @@ Then route only the selected queries to the readers.
 
 !!! admonition "See also"
 
-    [ProxySQL Documentation: query routing tables :octicons-link-external-16:](https://proxysql.com/documentation/main-runtime/#query-routing)
-    [ProxySQL Documentation: `mysql_query_rules` table :octicons-link-external-16:](https://github.com/sysown/proxysql/wiki/Main-(runtime)#mysql_query_rules)
+    [ProxySQL Documentation: `mysql_query_rules` table :octicons-link-external-16:](https://proxysql.com/documentation/main-runtime/#query-routing)
 
 ### ProxySQL failover behavior
 
