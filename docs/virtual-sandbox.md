@@ -190,7 +190,7 @@ SAVE MYSQL SERVERS TO DISK;
 
 !!! admonition "See also"
 
-    [Percona Blogpost: ProxySQL Native Support for Percona XtraDB Cluster (PXC) :octicons-link-external-16:](https://www.percona.com/blog/2019/02/20/proxysql-native-support-for-percona-xtradb-cluster-pxc/)
+    [Percona Blogpost: ProxySQL Native Support for Percona XtraDB Cluster (PXC) :octicons-link-external-16:](https://www.percona.com/blog/proxysql-native-support-for-percona-xtradb-cluster-pxc/)
 
 Given the nodes from the mysql_servers table, you may set up the hostgroups as follows:
 
@@ -404,7 +404,7 @@ The example of the output is the following:
 
     !!! admonition "See also"
 
-        [More information about password encryption in ProxySQL :octicons-link-external-16:](https://github.com/sysown/proxysql/wiki/MySQL-{{vers}})
+        [More information about password management in ProxySQL :octicons-link-external-16:](https://proxysql.com/documentation/password-management/)
 
 Load the user into runtime space and save these changes to disk (ensuring that they persist after ProxySQL shuts down):
 
