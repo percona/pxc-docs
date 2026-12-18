@@ -140,7 +140,7 @@ sudo restorecon -Rv <CERTIFICATE_DIRECTORY>
 
 Check the label of a denied port before you change the policy. Use the commands in [Modify policies](#modify-policies).
 
-The `semanage port -a` command fails when the port already has a label. To change an existing label, replace `-a` with `-m`.
+If the port already has a label, `semanage port -a` modifies the label and prints "Port already defined, modifying instead". To change an existing label explicitly, use `-m` instead of `-a`.
 
 ### Create a local policy module
 
