@@ -1,19 +1,20 @@
 # Set up a testing environment with ProxySQL
 
-This section describes how to set up Percona XtraDB Cluster in a virtualized testing environment
-based on ProxySQL. To test the cluster, we will use the sysbench benchmark
-tool.
+Configure Percona XtraDB Cluster (PXC) in a virtualized testing environment
+based on ProxySQL. Use the `sysbench` benchmark tool to test the cluster.
 
-It is assumed that each PXC node is installed on Amazon EC2 instances
-running RHEL 10. This procedure documents a single RHEL 10 path.
+Each PXC node runs on an Amazon Elastic Compute Cloud (EC2) instance.
+The instances run Red Hat Enterprise Linux (RHEL) 10. This procedure documents a single RHEL 10 path.
 To choose instance types, see the [EC2 cluster tutorial](set-up-3nodes-ec2.md).
 
 Each of the three Percona XtraDB Cluster nodes is installed on a separate virtual machine. One
-more virtual machine has ProxySQL, which redirects requests to the nodes.
+more virtual machine has ProxySQL. ProxySQL redirects requests to the nodes.
 
 !!! admonition "Tip"
 
-    Running ProxySQL on an application server, instead of having it as a dedicated entity, removes the unnecessary extra network roundtrip, because the load balancing layer in Percona XtraDB Cluster scales well with application servers.
+    Run ProxySQL on an application server instead of a dedicated server.
+    This setup removes an extra network roundtrip.
+    The load balancing layer in Percona XtraDB Cluster scales well with application servers.
 
 1. Install Percona XtraDB Cluster on three cluster nodes, as described in [Configure on RHEL](configure-cluster-rhel.md#configure-a-cluster-on-red-hat-based-distributions).
 
@@ -28,7 +29,7 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
     sudo dnf -y install proxysql3 sysbench
     ```
 
-3.  When all cluster nodes are started, configure ProxySQL using the admin
+3.  After all cluster nodes start, configure ProxySQL with the admin
     interface.
 
     !!! admonition "Tip"
@@ -204,7 +205,7 @@ ProxySQL 2.0 and higher support PXC natively. It uses the concept of _hostgroups
 nodes to balance the load in a cluster by routing different types of traffic to
 different groups.
 
-This information is stored in the [runtime_]mysql_galera_hostgroups table.
+ProxySQL stores this information in the `[runtime_]mysql_galera_hostgroups` table.
 
 **Columns of the `[runtime_]mysql_galera_hostgroups` table**
 
@@ -220,8 +221,8 @@ This information is stored in the [runtime_]mysql_galera_hostgroups table.
 | max_transactions_behind | As soon as the value of [`wsrep_local_recv_queue`](wsrep-status-index.md#wsrep_local_recv_queue) exceeds the number stored in this column the given node is set to `OFFLINE`. Set the value carefully based on the behaviour of the node. |
 | comment                 | Helpful extra information about the given node                                                                                                                                                      |
 
-Make sure that the variable mysql-server_version refers to the correct
-version. For Percona XtraDB Cluster {{vers}}, set it to {{vers}} accordingly:
+Set the variable `mysql-server_version` to the version of your Percona XtraDB Cluster.
+For Percona XtraDB Cluster {{vers}}, use the value {{vers}}:
 
 ```sql
 UPDATE GLOBAL_VARIABLES
@@ -231,11 +232,7 @@ LOAD MYSQL SERVERS TO RUNTIME;
 SAVE MYSQL SERVERS TO DISK;
 ```
 
-!!! admonition "See also"
-
-    [Percona Blogpost: ProxySQL Native Support for Percona XtraDB Cluster (PXC) :octicons-link-external-16:](https://www.percona.com/blog/proxysql-native-support-for-percona-xtradb-cluster-pxc/)
-
-Given the nodes from the mysql_servers table, you may set up the hostgroups as follows:
+Configure the hostgroups for the nodes in the `mysql_servers` table:
 
 ```sql
 INSERT INTO mysql_galera_hostgroups (
@@ -330,13 +327,24 @@ SELECT * FROM mysql_servers;
     3 rows in set (0.00 sec)
     ```
 
-This configuration implies that ProxySQL elects the writer automatically. If
-the elected writer goes offline, ProxySQL assigns another (failover). You
-might tweak this mechanism by assigning a higher weight to a selected
-node. ProxySQL directs all write requests to this node. However, it also
-becomes the mostly utilized node for reading requests. In case of a failback (a
-node is put back online), the node with the highest weight is automatically
-elected for write requests.
+This configuration implies that ProxySQL elects the writer automatically.
+If the writer goes offline, ProxySQL elects another node as the writer (failover).
+ProxySQL ranks the nodes by weight, then by hostname, then by port.
+The highest value ranks first.
+With equal weights, the node with the highest hostname is the writer.
+To prefer a node, assign a higher weight to this node.
+ProxySQL directs all write requests to the writer.
+
+In this configuration, `writer_is_also_reader` is `2`.
+The writer does not serve read requests.
+Only the backup writers serve read requests.
+
+When a node returns online (failback), ProxySQL selects the writer again in the same order.
+The returning node becomes the writer if this node ranks first.
+
+!!! admonition "See also"
+
+    [ProxySQL Documentation: Galera Configuration :octicons-link-external-16:](https://proxysql.com/documentation/galera-configuration/)
 
 <!-- seealso: :ref:`proxysql.automatic-failover` -->
 
@@ -348,7 +356,7 @@ privilege on any node in the cluster and configure the user in ProxySQL.
 Replace `<PROXYSQL_IP>` and `<MONITOR_PASSWORD>` in the following commands.
 Use the IP address of the ProxySQL node and a strong password.
 
-The following example adds a monitoring user on Node 2 if you are using the `caching_sha2_password` authentication method:
+The following example adds a monitoring user on Node 2 if you use the `caching_sha2_password` authentication method:
 
 ```sql
 CREATE USER 'proxysql'@'<PROXYSQL_IP>'
@@ -356,7 +364,10 @@ CREATE USER 'proxysql'@'<PROXYSQL_IP>'
         BY '<MONITOR_PASSWORD>';
 ```
 
-For either authentication method, run the following command to give the user account named 'proxysql' permission to connect to any database and perform basic actions like checking if the database is read-only. This privilege is often used for tools that need to monitor or interact with a MySQL server.
+Run the following command for either authentication method.
+The command gives the `proxysql` user account permission to connect to any database.
+The user account can perform basic actions, such as a read-only check.
+Tools that monitor or interact with a MySQL server often use this privilege.
 
 ```sql
 GRANT USAGE ON *.* TO 'proxysql'@'<PROXYSQL_IP>';
@@ -382,7 +393,7 @@ LOAD MYSQL VARIABLES TO RUNTIME;
 SAVE MYSQL VARIABLES TO DISK;
 ```
 
-To ensure that monitoring is enabled, check the monitoring logs:
+To confirm that ProxySQL monitors the nodes, check the monitoring logs:
 
 ```sql
 SELECT * FROM monitor.mysql_server_connect_log ORDER BY time_start_us DESC LIMIT 6;
@@ -449,7 +460,7 @@ INSERT INTO mysql_users (username,password,default_hostgroup) VALUES ('appuser',
 
 The value `10` is the writer hostgroup. ProxySQL sends statements that no query rule matches to this hostgroup.
 
-The example of the output is the following:
+The following example shows the output:
 
 ??? example "Expected output"
 
@@ -459,20 +470,21 @@ The example of the output is the following:
 
 !!! note
 
-    ProxySQL can store user passwords in hashed form.
+    ProxySQL accepts user passwords in plain text or in hashed form.
 
     !!! admonition "See also"
 
         [More information about password management in ProxySQL :octicons-link-external-16:](https://proxysql.com/documentation/password-management/)
 
-Load the user into runtime space and save these changes to disk (ensuring that they persist after ProxySQL shuts down):
+Load the user into runtime space.
+Save these changes to disk so that they persist after ProxySQL stops:
 
 ```sql
 LOAD MYSQL USERS TO RUNTIME;
 SAVE MYSQL USERS TO DISK;
 ```
 
-To confirm that the user has been set up correctly, you can try to log in:
+To test the user account, connect as that user:
 
 ```shell
 mysql -u appuser -p<APPUSER_PASSWORD> -h 127.0.0.1 -P 6033
@@ -488,7 +500,7 @@ mysql -u appuser -p<APPUSER_PASSWORD> -h 127.0.0.1 -P 6033
     Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
     ```
 
-The following example adds an `appuser` user account if you are using the `caching_sha2_password` authentication method:
+The following example adds an `appuser` user account if you use the `caching_sha2_password` authentication method:
 
 ```sql
 CREATE USER 'appuser'@'<PROXYSQL_IP>'
@@ -505,7 +517,7 @@ GRANT ALL ON sysbenchdb.* TO 'appuser'@'<PROXYSQL_IP>';
 
 ## Verification checklist
 
-Run the following checks after setup to confirm that the virtual sandbox is working.
+Run the following checks after setup to confirm that the virtual sandbox works.
 
 1. Verify ProxySQL admin login:
 
@@ -523,7 +535,7 @@ Run the following checks after setup to confirm that the virtual sandbox is work
 
     Expected result: each backend node shows `ONLINE` in at least one hostgroup.
 
-3. Verify end-to-end query routing through ProxySQL:
+3. Verify that ProxySQL routes a query to a backend node:
 
     ```shell
     mysql -u appuser -p<APPUSER_PASSWORD> -h 127.0.0.1 -P 6033 -e "SELECT @@hostname;"
@@ -558,7 +570,7 @@ the `sysbench` benchmarking tool.
     CREATE DATABASE sysbenchdb;
     ```
 
-    The following output confirms that a new database has been created:
+    The following output confirms that MySQL created the database:
 
     ??? example "Expected output"
 
@@ -566,11 +578,9 @@ the `sysbench` benchmarking tool.
         Query OK, 1 row affected (0.01 sec)
         ```
 
-2.  Populate the table with data for the benchmark. Note that you
-    should pass the database you have created as the value of the
-    `--mysql-db` parameter, and the name of the user who has full
-    access to this database as the value of the `--mysql-user`
-    parameter:
+2.  Populate the table with data for the benchmark.
+    Set `--mysql-db` to the database that you created.
+    Set `--mysql-user` to the user with full access to this database:
 
     ```shell
     sysbench /usr/share/sysbench/oltp_insert.lua --mysql-db=sysbenchdb \
