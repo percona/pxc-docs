@@ -17,9 +17,14 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
 
 1. Install Percona XtraDB Cluster on three cluster nodes, as described in [Configure on RHEL](configure-cluster-rhel.md#configure-a-cluster-on-red-hat-based-distributions).
 
-2.  On the client node, install [ProxySQL](load-balance-proxysql.md#load-balance-with-proxysql) and `sysbench`:
+2.  On the client node, install [ProxySQL](load-balance-proxysql.md#load-balance-with-proxysql) and `sysbench`.
+    The `proxysql3` package comes from the Percona `proxysql` repository.
+    The `sysbench` package comes from Extra Packages for Enterprise Linux (EPEL).
 
     ```shell
+    sudo dnf -y install https://repo.percona.com/yum/percona-release-latest.noarch.rpm
+    sudo percona-release setup proxysql
+    sudo dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
     sudo dnf -y install proxysql3 sysbench
     ```
 
@@ -50,7 +55,8 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
 
     !!! note
 
-        A `mysql` client of version 9.x cannot connect while ProxySQL announces `mysql_native_password`.
+        Some `mysql` 9.x clients do not include the `mysql_native_password` plugin.
+        These clients cannot connect while ProxySQL announces `mysql_native_password`.
         Set `mysql-default_authentication_plugin` to `caching_sha2_password` in the ProxySQL configuration file.
         This setting requires ProxySQL 2.6.2 or higher and a TLS connection, for example `--ssl-mode=REQUIRED`.
         See [Connect with MySQL 9.x clients :octicons-link-external-16:](https://docs.percona.com/proxysql/mysql-9-authentication.html).
@@ -102,6 +108,7 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
         +----------------------------------------------------+
         | tables                                             |
         +----------------------------------------------------+
+        | coredump_filters                                   |
         | global_variables                                   |
         | mysql_aws_aurora_hostgroups                        |
         | mysql_collations                                   |
@@ -110,14 +117,28 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
         | mysql_firewall_whitelist_users                     |
         | mysql_galera_hostgroups                            |
         | mysql_group_replication_hostgroups                 |
+        | mysql_hostgroup_attributes                         |
         | mysql_query_rules                                  |
         | mysql_query_rules_fast_routing                     |
         | mysql_replication_hostgroups                       |
         | mysql_servers                                      |
+        | mysql_servers_ssl_params                           |
         | mysql_users                                        |
+        | pgsql_firewall_whitelist_rules                     |
+        | pgsql_firewall_whitelist_sqli_fingerprints         |
+        | pgsql_firewall_whitelist_users                     |
+        | pgsql_hostgroup_attributes                         |
+        | pgsql_ldap_mapping                                 |
+        | pgsql_query_rules                                  |
+        | pgsql_query_rules_fast_routing                     |
+        | pgsql_replication_hostgroups                       |
+        | pgsql_servers                                      |
+        | pgsql_servers_ssl_params                           |
+        | pgsql_users                                        |
         | proxysql_servers                                   |
         | restapi_routes                                     |
         | runtime_checksums_values                           |
+        | runtime_coredump_filters                           |
         | runtime_global_variables                           |
         | runtime_mysql_aws_aurora_hostgroups                |
         | runtime_mysql_firewall_whitelist_rules             |
@@ -125,17 +146,30 @@ more virtual machine has ProxySQL, which redirects requests to the nodes.
         | runtime_mysql_firewall_whitelist_users             |
         | runtime_mysql_galera_hostgroups                    |
         | runtime_mysql_group_replication_hostgroups         |
+        | runtime_mysql_hostgroup_attributes                 |
         | runtime_mysql_query_rules                          |
         | runtime_mysql_query_rules_fast_routing             |
         | runtime_mysql_replication_hostgroups               |
         | runtime_mysql_servers                              |
+        | runtime_mysql_servers_ssl_params                   |
         | runtime_mysql_users                                |
+        | runtime_pgsql_firewall_whitelist_rules             |
+        | runtime_pgsql_firewall_whitelist_sqli_fingerprints |
+        | runtime_pgsql_firewall_whitelist_users             |
+        | runtime_pgsql_hostgroup_attributes                 |
+        | runtime_pgsql_ldap_mapping                         |
+        | runtime_pgsql_query_rules                          |
+        | runtime_pgsql_query_rules_fast_routing             |
+        | runtime_pgsql_replication_hostgroups               |
+        | runtime_pgsql_servers                              |
+        | runtime_pgsql_servers_ssl_params                   |
+        | runtime_pgsql_users                                |
         | runtime_proxysql_servers                           |
         | runtime_restapi_routes                             |
         | runtime_scheduler                                  |
         | scheduler                                          |
         +----------------------------------------------------+
-        32 rows in set (0.00 sec)
+        60 rows in set (0.00 sec)
         ```
 
     For more information about admin databases and tables, see [Admin Schemas :octicons-link-external-16:](https://proxysql.com/documentation/the-admin-schemas/)
@@ -239,17 +273,22 @@ select hostgroup_id,hostname,port,status,weight from runtime_mysql_servers;
 ??? example "Expected output"
 
     ```{.text .no-copy}
-    +--------------+---------------+------+--------+--------+
-    | hostgroup_id | hostname      | port | status | weight |
-    +--------------+---------------+------+--------+--------+
-    | 10           | 192.168.70.73 | 3306 | ONLINE | 1000   |
-    | 11           | 192.168.70.72 | 3306 | ONLINE | 1000   |
-    | 11           | 192.168.70.71 | 3306 | ONLINE | 1000   |
-    | 12           | 192.168.70.72 | 3306 | ONLINE | 1000   |
-    | 12           | 192.168.70.71 | 3306 | ONLINE | 1000   |
-    +--------------+---------------+------+--------+--------+
-    5 rows in set (0.00 sec)
+    +--------------+---------------+------+---------+--------+
+    | hostgroup_id | hostname      | port | status  | weight |
+    +--------------+---------------+------+---------+--------+
+    | 10           | 192.168.70.73 | 3306 | ONLINE  | 1000   |
+    | 10           | 192.168.70.72 | 3306 | SHUNNED | 1000   |
+    | 10           | 192.168.70.71 | 3306 | SHUNNED | 1000   |
+    | 11           | 192.168.70.72 | 3306 | ONLINE  | 1000   |
+    | 11           | 192.168.70.71 | 3306 | ONLINE  | 1000   |
+    | 12           | 192.168.70.72 | 3306 | ONLINE  | 1000   |
+    | 12           | 192.168.70.71 | 3306 | ONLINE  | 1000   |
+    +--------------+---------------+------+---------+--------+
+    7 rows in set (0.00 sec)
     ```
+
+In hostgroup 10, only the writer node is `ONLINE`.
+The other two nodes show `SHUNNED` in hostgroup 10 and `ONLINE` in hostgroups 11 and 12.
 
 ProxySQL routes the statements of `appuser` as follows:
 
@@ -482,7 +521,7 @@ Run the following checks after setup to confirm that the virtual sandbox is work
     SELECT hostgroup_id,hostname,port,status FROM runtime_mysql_servers;
     ```
 
-    Expected result: all configured backend nodes show `ONLINE`.
+    Expected result: each backend node shows `ONLINE` in at least one hostgroup.
 
 3. Verify end-to-end query routing through ProxySQL:
 
@@ -494,7 +533,7 @@ Run the following checks after setup to confirm that the virtual sandbox is work
 
 4. Verify failover behavior (sanity check):
 
-    * Stop one backend node.
+    * Stop the node that is `ONLINE` in hostgroup 10.
 
     * Re-run:
 
@@ -502,8 +541,10 @@ Run the following checks after setup to confirm that the virtual sandbox is work
         SELECT hostgroup_id,hostname,port,status FROM runtime_mysql_servers;
         ```
 
-    Expected result: stopped node changes from `ONLINE` to an offline state
-    such as `OFFLINE_SOFT`, while remaining nodes continue serving traffic.
+    Expected result: the stopped node appears in hostgroup 13.
+    Hostgroup 13 is the offline hostgroup.
+    Another node becomes the `ONLINE` writer in hostgroup 10.
+    The remaining nodes continue serving traffic.
 
 ## Testing the cluster with the sysbench benchmark tool
 
@@ -544,7 +585,7 @@ the `sysbench` benchmarking tool.
     sysbench /usr/share/sysbench/oltp_read_write.lua --mysql-db=sysbenchdb \
     --mysql-host=127.0.0.1 --mysql-port=6033 --mysql-user=appuser \
     --mysql-password=<APPUSER_PASSWORD> --db-driver=mysql --threads=10 --tables=10 \
-    --skip-trx=true --table-size=1000 --time=100 --report-interval=10 run
+    --table-size=1000 --time=100 --report-interval=10 run
     ```
 
 ---
