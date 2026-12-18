@@ -238,15 +238,15 @@ select hostgroup_id,hostname,port,status,weight from runtime_mysql_servers;
 ??? example "Expected output"
 
     ```{.text .no-copy}
-    +--------------+----------------+------+--------+--------+
-    | hostgroup_id | hostname       | port | status | weight |
-    +--------------+----------------+------+--------+--------+
-    | 10           | 192.168.70.73 | 3306  | ONLINE | 1000   |
-    | 11           | 192.168.70.72 | 3306  | ONLINE | 1000   |
-    | 11           | 192.168.70.71 | 3306  | ONLINE | 1000   |
-    | 12           | 192.168.70.72 | 3306  | ONLINE | 1000   |
-    | 12           | 192.168.70.71 | 3306  | ONLINE | 1000   |
-    +--------------+----------------+------+--------+--------+
+    +--------------+---------------+------+--------+--------+
+    | hostgroup_id | hostname      | port | status | weight |
+    +--------------+---------------+------+--------+--------+
+    | 10           | 192.168.70.73 | 3306 | ONLINE | 1000   |
+    | 11           | 192.168.70.72 | 3306 | ONLINE | 1000   |
+    | 11           | 192.168.70.71 | 3306 | ONLINE | 1000   |
+    | 12           | 192.168.70.72 | 3306 | ONLINE | 1000   |
+    | 12           | 192.168.70.71 | 3306 | ONLINE | 1000   |
+    +--------------+---------------+------+--------+--------+
     5 rows in set (0.00 sec)
     ```
 
@@ -258,7 +258,7 @@ select hostgroup_id,hostname,port,status,weight from runtime_mysql_servers;
 ### ProxySQL failover behavior
 
 Notice that all servers were inserted into the mysql_servers table with the
-READER hostgroup set to 10 (see the value of the hostgroup_id column):
+WRITER hostgroup set to 10 (see the value of the hostgroup_id column):
 
 ```sql
 SELECT * FROM mysql_servers;
@@ -295,8 +295,8 @@ privilege on any node in the cluster and configure the user in ProxySQL.
 The following example adds a monitoring user on Node 2 if you are using the `caching_sha2_password` authentication method:
 
 ```sql
-CREATE USER 'proxysql'@'%' \
-        IDENTIFIED WITH caching_sha2_password \
+CREATE USER 'proxysql'@'%'
+        IDENTIFIED WITH caching_sha2_password
         BY 'ProxySQLPa55';
 ```
 
@@ -381,10 +381,13 @@ LOAD MYSQL SERVERS TO RUNTIME;
 
 ProxySQL must have users that can access backend nodes to manage connections.
 
+Replace `<APPUSER_PASSWORD>` in the following commands with a strong password.
+Use the same password in every later step.
+
 To add a user, insert credentials into `mysql_users` table:
 
 ```sql
-INSERT INTO mysql_users (username,password) VALUES ('appuser','$3kRetp@$sW0rd');
+INSERT INTO mysql_users (username,password) VALUES ('appuser','<APPUSER_PASSWORD>');
 ```
 
 The example of the output is the following:
@@ -413,7 +416,7 @@ SAVE MYSQL USERS TO DISK;
 To confirm that the user has been set up correctly, you can try to log in:
 
 ```shell
-mysql -u appuser -p$3kRetp@$sW0rd -h 127.0.0.1 -P 6033
+mysql -u appuser -p<APPUSER_PASSWORD> -h 127.0.0.1 -P 6033
 ```
 
 ??? example "Expected output"
@@ -429,9 +432,9 @@ mysql -u appuser -p$3kRetp@$sW0rd -h 127.0.0.1 -P 6033
 The following example adds an `appuser` user account if you are using the `caching_sha2_password` authentication method:
 
 ```sql
-CREATE USER 'appuser'@'192.168.70.74' \
-        IDENTIFIED WITH caching_sha2_password \
-        BY '$3kRetp@$sW0rd';
+CREATE USER 'appuser'@'192.168.70.74'
+        IDENTIFIED WITH caching_sha2_password
+        BY '<APPUSER_PASSWORD>';
 ```
 
 The following example command grants the `appuser` account all privileges on all databases and tables.
@@ -463,7 +466,7 @@ Run the following checks after setup to confirm that the virtual sandbox is work
 3. Verify end-to-end query routing through ProxySQL:
 
     ```shell
-    mysql -u appuser -p$3kRetp@$sW0rd -h 127.0.0.1 -P 6033 -e "SELECT @@hostname;"
+    mysql -u appuser -p<APPUSER_PASSWORD> -h 127.0.0.1 -P 6033 -e "SELECT @@hostname;"
     ```
 
     Expected result: query returns a backend node hostname.
@@ -510,7 +513,7 @@ the `sysbench` benchmarking tool.
     ```shell
     sysbench /usr/share/sysbench/oltp_insert.lua --mysql-db=sysbenchdb \
     --mysql-host=127.0.0.1 --mysql-port=6033 --mysql-user=appuser \
-    --mysql-password=$3kRetp@$sW0rd --db-driver=mysql --threads=10 --tables=10 \
+    --mysql-password=<APPUSER_PASSWORD> --db-driver=mysql --threads=10 --tables=10 \
     --table-size=1000 prepare
     ```
 
@@ -519,7 +522,7 @@ the `sysbench` benchmarking tool.
     ```shell
     sysbench /usr/share/sysbench/oltp_read_write.lua --mysql-db=sysbenchdb \
     --mysql-host=127.0.0.1 --mysql-port=6033 --mysql-user=appuser \
-    --mysql-password=$3kRetp@$sW0rd --db-driver=mysql --threads=10 --tables=10 \
+    --mysql-password=<APPUSER_PASSWORD> --db-driver=mysql --threads=10 --tables=10 \
     --skip-trx=true --table-size=1000 --time=100 --report-interval=10 run
     ```
 
