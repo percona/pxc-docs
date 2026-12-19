@@ -53,7 +53,7 @@ During a rolling upgrade, the donor node running 8.4 can use the keyring plugin.
 
 ### ProxySQL compatibility
 
-ProxySQL versions before 2.6.2 do not support the [--syncusers](proxysql-v2.md#proxysql-admin-utilities) option with `caching_sha2_password` users. Use the `mysql_native_password` authentication plugin for these versions. Load this authentication plugin manually.
+ProxySQL versions before 2.6.2 do not support the [--syncusers](proxysql-v2.md#proxysql-admin-utilities) option with `caching_sha2_password` users. PXC 9.7 does not include the `mysql_native_password` authentication plugin. Upgrade ProxySQL to 2.6.2 or higher before you upgrade PXC.
 
 ## Default security and compatibility settings
 
