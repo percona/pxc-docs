@@ -36,7 +36,7 @@ You can also check a node’s health with the `clustercheck` script.
 First set up the `clustercheck` user:
 
 ```sql
-CREATE USER 'clustercheck'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+CREATE USER 'clustercheck'@'localhost' IDENTIFIED BY 'password';
 ```
 
 ??? example "Expected output"
