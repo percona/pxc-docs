@@ -10,7 +10,7 @@ Before you add a node to the cluster, review the following:
 
 - When a node joins the cluster, State Snapshot Transfer replaces its existing data and configuration with data from the DONOR node.
 - When multiple nodes join at the same time, network traffic increases. Add nodes one at a time.
-- SSL certificates must exist on the first node and on every node you plan to add. Use identical key and certificate files on all nodes. See [Generate and copy SSL certificates](https://docs.percona.com/percona-xtradb-cluster/8.4/bootstrap.md#generate-and-copy-ssl-certificates).
+- SSL certificates must exist on the first node and on every node you plan to add. Use identical key and certificate files on all nodes. See [Generate SSL certificates for the cluster](https://docs.percona.com/percona-xtradb-cluster/8.4/generate-certificates.md#generate-ssl-certificates-for-the-cluster).
 
 Percona XtraDB Cluster uses [Percona XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup) for [State Snapshot Transfer](https://docs.percona.com/percona-xtradb-cluster/8.4/glossary.md#sst) by default. Starting with 8.4.4-4, [Clone SST](https://docs.percona.com/percona-xtradb-cluster/8.4/clone-sst.md) is also available. The [`wsrep_sst_method`](https://docs.percona.com/percona-xtradb-cluster/8.4/wsrep-system-index.md#wsrep_sst_method) variable defaults to `xtrabackup-v2`. To use Clone SST, set it to `clone` on the joining node. See [Enable the Clone SST Method](https://docs.percona.com/percona-xtradb-cluster/8.4/clone-sst.md#enable-the-clone-sst-method).
 

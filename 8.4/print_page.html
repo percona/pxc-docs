@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="assets/mysql-fav.svg">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
 
   <!-- Google Consent Mode v2 defaults (must run before gtag and Osano) -->
@@ -98,7 +98,7 @@
     
       <link rel="stylesheet" href="css/kapa.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -107,7 +107,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J4J70BNH0G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-J4J70BNH0G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J4J70BNH0G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-J4J70BNH0G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-J4J70BNH0G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-J4J70BNH0G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -1526,6 +1526,34 @@
     
   
     Run with Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="generate-certificates.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate SSL certificates for the cluster
   
 
     
@@ -3892,6 +3920,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#generate-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generate SSL certificates for the cluster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#configure-nodes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4505,7 +4544,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h1>Percona XtraDB Cluster 8.4, a high availability MySQL clustering solution with synchronous replication, with installation, configuration, upgrade, security and operations guides</h1>
  
 <h2>8.4.13-13 (December 15, 2026)</h2>
-<!--<h3>Percona Technical Documentation Team</h3>--></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Release notes</a><ul><li><a href="#release-notes-release-notes_index">Release notes index</a></li><li><a href="#release-notes-8.4.13-13">Percona XtraDB Cluster 8.4.13-13 (2026-12-15)</a></li><li><a href="#release-notes-8.4.11-12">Percona XtraDB Cluster 8.4.11-12 (2026-11-12)</a></li><li><a href="#release-notes-8.4.11-11">Percona XtraDB Cluster 8.4.11-11 (2026-10-05)</a></li><li><a href="#release-notes-8.4.10-10">Percona XtraDB Cluster 8.4.10-10 (2026-07-27)</a></li><li><a href="#release-notes-8.4.8-8">Percona XtraDB Cluster 8.4.8-8 (2026-04-16)</a></li><li><a href="#release-notes-8.4.7-7">Percona XtraDB Cluster 8.4.7-7 (2026-01-13)</a></li><li><a href="#release-notes-8.4.6-6">Percona XtraDB Cluster 8.4.6-6 (2025-10-06)</a></li><li><a href="#release-notes-8.4.5-5">Percona XtraDB Cluster 8.4.5-5 (2025-07-14)</a></li><li><a href="#release-notes-8.4.4-4">Percona XtraDB Cluster 8.4.4-4 (2025-04-16)</a></li><li><a href="#release-notes-8.4.3-3">Percona XtraDB Cluster 8.4.3-3 (2025-01-21)</a></li><li><a href="#release-notes-8.4.2-2">Percona XtraDB Cluster 8.4.2-2 (2024-12-11)</a></li></ul></li><li><a href="#section-4">Introduction</a><ul><li><a href="#intro">About Percona XtraDB Cluster</a></li><li><a href="#limitation">Percona XtraDB Cluster limitations</a></li><li><a href="#xtradb-cluster-version-numbers">Understand version numbers</a></li></ul></li><li><a href="#section-5">Features</a><ul><li><a href="#high-availability">High availability</a></li><li><a href="#strict-mode">Percona XtraDB Cluster strict mode</a></li><li><a href="#online-schema-upgrade">Online schema upgrade</a></li><li><a href="#nbo">Non-Blocking Operations (NBO) method for Online Scheme Upgrades (OSU)</a></li></ul></li><li><a href="#section-6">Quickstart guide</a><ul><li><a href="#quickstart-overview">Quickstart Guide for Percona XtraDB Cluster</a></li><li><a href="#get-started-cluster">Get started with Percona XtraDB Cluster</a></li></ul></li><li><a href="#section-7">Get started</a><ul><li><a href="#install-index">Install Percona XtraDB Cluster</a></li><li><a href="#download-instructions">Percona Software Download instructions</a></li><li><a href="#apt">Install on Debian or Ubuntu</a></li><li><a href="#yum">Install on Red Hat Enterprise Linux</a></li><li><a href="#tarball">Install from Binary Tarball</a></li><li><a href="#compile">Compile and install from source code</a></li><li><a href="#docker">Run in a Docker container</a></li><li><a href="#docker-compose">Run with Docker Compose</a></li><li><a href="#configure-nodes">Configure nodes for write-set replication</a></li><li><a href="#bootstrap">Bootstrap the first node</a></li><li><a href="#add-node">Add nodes to cluster</a></li><li><a href="#verify-replication">Verify replication</a></li></ul></li><li><a href="#section-8">Upgrade</a><ul><li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li><li><a href="#migrate-mysql-galera">Migrate from MySQL Galera Cluster to Percona XtraDB Cluster</a></li><li><a href="#upgrade-backup">Restore 8.0 backup to 8.4 cluster</a></li><li><a href="#upgrade-packages">Upgrade cluster from packages</a></li></ul></li><li><a href="#section-9">PXC security</a><ul><li><a href="#security-index">Security basics</a></li><li><a href="#secure-network">Secure the network</a></li><li><a href="#encrypt-traffic">Encrypt PXC traffic</a></li><li><a href="#apparmor">Enable AppArmor</a></li><li><a href="#selinux">Enable SELinux</a></li></ul></li><li><a href="#section-10">User's manual</a><ul><li><a href="#state-snapshot-transfer">State snapshot transfer</a></li><li><a href="#section-10-2">Solid State Transfer (SST)</a></li><li><a href="#restarting-nodes">Restart the cluster nodes</a></li><li><a href="#failover">Cluster failover</a></li><li><a href="#monitoring">Monitor the cluster</a></li><li><a href="#certification">Certification in Percona XtraDB Cluster</a></li><li><a href="#streaming-replication">Streaming replication for large transactions</a></li><li><a href="#threading-model">Percona XtraDB Cluster threading model</a></li><li><a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a></li><li><a href="#gcache-write-set-cache-encryption">GCache encryption and Write-Set cache encryption</a></li><li><a href="#performance-schema-instrumentation">Perfomance Schema instrumentation</a></li><li><a href="#data-at-rest-encryption">Data at Rest Encryption</a></li></ul></li><li><a href="#section-11">How-tos</a><ul><li><a href="#crash-recovery">Crash recovery</a></li><li><a href="#configure-cluster-rhel">Configure a cluster on Red Hat-based distributions</a></li><li><a href="#configure-cluster-ubuntu">Configure a cluster on Debian or Ubuntu</a></li><li><a href="#garbd-howto">Set up Galera arbitrator</a></li><li><a href="#singlebox">How to set up a three-node cluster on a single box</a></li><li><a href="#set-up-3nodes-ec2">How to set up a three-node cluster in EC2 environment</a></li><li><a href="#haproxy">Load balancing with HAProxy</a></li><li><a href="#load-balance-proxysql">Load balance with ProxySQL</a></li><li><a href="#proxysql-v2">ProxySQL admin utilities</a></li><li><a href="#virtual-sandbox">Set up a testing environment with ProxySQL</a></li></ul></li><li><a href="#section-12">Reference</a><ul><li><a href="#wsrep-status-index">Index of wsrep status variables</a></li><li><a href="#wsrep-system-index">Index of wsrep system variables</a></li><li><a href="#wsrep-provider-index">Index of wsrep_provider options</a></li><li><a href="#wsrep-files-index">Index of files created by Percona XtraDB Cluster</a></li><li><a href="#telemetry">Telemetry on Percona XtraDB Cluster</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#copyright-and-licensing-information">Copyright and licensing information</a></li><li><a href="#trademark-policy">Trademark policy</a></li></ul></li><li><a href="#index-contents">Topic Index</a></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><h1 id="index-percona-xtradb-cluster-84-documentation">Percona XtraDB Cluster 8.4 Documentation<a class="headerlink" href="#index-percona-xtradb-cluster-84-documentation" title="Permanent link">&para;</a></h1>
+<!--<h3>Percona Technical Documentation Team</h3>--></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Release notes</a><ul><li><a href="#release-notes-release-notes_index">Release notes index</a></li><li><a href="#release-notes-8.4.13-13">Percona XtraDB Cluster 8.4.13-13 (2026-12-15)</a></li><li><a href="#release-notes-8.4.11-12">Percona XtraDB Cluster 8.4.11-12 (2026-11-12)</a></li><li><a href="#release-notes-8.4.11-11">Percona XtraDB Cluster 8.4.11-11 (2026-10-05)</a></li><li><a href="#release-notes-8.4.10-10">Percona XtraDB Cluster 8.4.10-10 (2026-07-27)</a></li><li><a href="#release-notes-8.4.8-8">Percona XtraDB Cluster 8.4.8-8 (2026-04-16)</a></li><li><a href="#release-notes-8.4.7-7">Percona XtraDB Cluster 8.4.7-7 (2026-01-13)</a></li><li><a href="#release-notes-8.4.6-6">Percona XtraDB Cluster 8.4.6-6 (2025-10-06)</a></li><li><a href="#release-notes-8.4.5-5">Percona XtraDB Cluster 8.4.5-5 (2025-07-14)</a></li><li><a href="#release-notes-8.4.4-4">Percona XtraDB Cluster 8.4.4-4 (2025-04-16)</a></li><li><a href="#release-notes-8.4.3-3">Percona XtraDB Cluster 8.4.3-3 (2025-01-21)</a></li><li><a href="#release-notes-8.4.2-2">Percona XtraDB Cluster 8.4.2-2 (2024-12-11)</a></li></ul></li><li><a href="#section-4">Introduction</a><ul><li><a href="#intro">About Percona XtraDB Cluster</a></li><li><a href="#limitation">Percona XtraDB Cluster limitations</a></li><li><a href="#xtradb-cluster-version-numbers">Understand version numbers</a></li></ul></li><li><a href="#section-5">Features</a><ul><li><a href="#high-availability">High availability</a></li><li><a href="#strict-mode">Percona XtraDB Cluster strict mode</a></li><li><a href="#online-schema-upgrade">Online schema upgrade</a></li><li><a href="#nbo">Non-Blocking Operations (NBO) method for Online Scheme Upgrades (OSU)</a></li></ul></li><li><a href="#section-6">Quickstart guide</a><ul><li><a href="#quickstart-overview">Quickstart Guide for Percona XtraDB Cluster</a></li><li><a href="#get-started-cluster">Get started with Percona XtraDB Cluster</a></li></ul></li><li><a href="#section-7">Get started</a><ul><li><a href="#install-index">Install Percona XtraDB Cluster</a></li><li><a href="#download-instructions">Percona Software Download instructions</a></li><li><a href="#apt">Install on Debian or Ubuntu</a></li><li><a href="#yum">Install on Red Hat Enterprise Linux</a></li><li><a href="#tarball">Install from Binary Tarball</a></li><li><a href="#compile">Compile and install from source code</a></li><li><a href="#docker">Run in a Docker container</a></li><li><a href="#docker-compose">Run with Docker Compose</a></li><li><a href="#generate-certificates">Generate SSL certificates for the cluster</a></li><li><a href="#configure-nodes">Configure nodes for write-set replication</a></li><li><a href="#bootstrap">Bootstrap the first node</a></li><li><a href="#add-node">Add nodes to cluster</a></li><li><a href="#verify-replication">Verify replication</a></li></ul></li><li><a href="#section-8">Upgrade</a><ul><li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li><li><a href="#migrate-mysql-galera">Migrate from MySQL Galera Cluster to Percona XtraDB Cluster</a></li><li><a href="#upgrade-backup">Restore 8.0 backup to 8.4 cluster</a></li><li><a href="#upgrade-packages">Upgrade cluster from packages</a></li></ul></li><li><a href="#section-9">PXC security</a><ul><li><a href="#security-index">Security basics</a></li><li><a href="#secure-network">Secure the network</a></li><li><a href="#encrypt-traffic">Encrypt PXC traffic</a></li><li><a href="#apparmor">Enable AppArmor</a></li><li><a href="#selinux">Enable SELinux</a></li></ul></li><li><a href="#section-10">User's manual</a><ul><li><a href="#state-snapshot-transfer">State snapshot transfer</a></li><li><a href="#section-10-2">Solid State Transfer (SST)</a></li><li><a href="#restarting-nodes">Restart the cluster nodes</a></li><li><a href="#failover">Cluster failover</a></li><li><a href="#monitoring">Monitor the cluster</a></li><li><a href="#certification">Certification in Percona XtraDB Cluster</a></li><li><a href="#streaming-replication">Streaming replication for large transactions</a></li><li><a href="#threading-model">Percona XtraDB Cluster threading model</a></li><li><a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a></li><li><a href="#gcache-write-set-cache-encryption">GCache encryption and Write-Set cache encryption</a></li><li><a href="#performance-schema-instrumentation">Perfomance Schema instrumentation</a></li><li><a href="#data-at-rest-encryption">Data at Rest Encryption</a></li></ul></li><li><a href="#section-11">How-tos</a><ul><li><a href="#crash-recovery">Crash recovery</a></li><li><a href="#configure-cluster-rhel">Configure a cluster on Red Hat-based distributions</a></li><li><a href="#configure-cluster-ubuntu">Configure a cluster on Debian or Ubuntu</a></li><li><a href="#garbd-howto">Set up Galera arbitrator</a></li><li><a href="#singlebox">How to set up a three-node cluster on a single box</a></li><li><a href="#set-up-3nodes-ec2">How to set up a three-node cluster in EC2 environment</a></li><li><a href="#haproxy">Load balancing with HAProxy</a></li><li><a href="#load-balance-proxysql">Load balance with ProxySQL</a></li><li><a href="#proxysql-v2">ProxySQL admin utilities</a></li><li><a href="#virtual-sandbox">Set up a testing environment with ProxySQL</a></li></ul></li><li><a href="#section-12">Reference</a><ul><li><a href="#wsrep-status-index">Index of wsrep status variables</a></li><li><a href="#wsrep-system-index">Index of wsrep system variables</a></li><li><a href="#wsrep-provider-index">Index of wsrep_provider options</a></li><li><a href="#wsrep-files-index">Index of files created by Percona XtraDB Cluster</a></li><li><a href="#telemetry">Telemetry on Percona XtraDB Cluster</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#copyright-and-licensing-information">Copyright and licensing information</a></li><li><a href="#trademark-policy">Trademark policy</a></li></ul></li><li><a href="#index-contents">Topic Index</a></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><h1 id="index-percona-xtradb-cluster-84-documentation">Percona XtraDB Cluster 8.4 Documentation<a class="headerlink" href="#index-percona-xtradb-cluster-84-documentation" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
 <p>This documentation is for the latest release: <a href="#release-notes-8.4.13-13">Percona XtraDB Cluster 8.4.13-13</a> release notes.</p>
 </div>
@@ -7405,7 +7444,89 @@ docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"
 <li>
 <p>If problems persist, set <code>network_mode: slirp4netns</code> on the services, or run the stack rootful to use the default bridge.</p>
 </li>
-</ul></section><section class="print-page" id="configure-nodes" heading-number="7.9"><h1 aria-level="2" id="configure-nodes-configure-nodes-for-write-set-replication">Configure nodes for write-set replication<a class="headerlink" href="#configure-nodes-configure-nodes-for-write-set-replication" title="Permanent link">&para;</a></h1>
+</ul></section><section class="print-page" id="generate-certificates" heading-number="7.9"><h1 aria-level="2" id="generate-certificates-generate-ssl-certificates-for-the-cluster">Generate SSL certificates for the cluster<a class="headerlink" href="#generate-certificates-generate-ssl-certificates-for-the-cluster" title="Permanent link">&para;</a></h1>
+<p>Create the certificates one time.</p>
+<p>Run the commands on an administration host, or on the first node.</p>
+<p>Place the same certificate files on every node. Different certificate files stop a node from joining the cluster.</p>
+<p><code>ca-key.pem</code> signs the server certificate and the client certificate. Keep <code>ca-key.pem</code> off every cluster node. Delete <code>ca-key.pem</code> from a cluster node after you sign the certificates on that node.</p>
+<p>The server Common Name and the client Common Name must differ from the Certificate Authority Common Name.</p>
+<p>On the administration host, run the following commands. Replace each Common Name when your security policy requires a different value.</p>
+<div class="language-shell highlight" id="generate-certificates-__highlight_1"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/pxc-certs
+<span class="nb">cd</span><span class="w"> </span>~/pxc-certs
+openssl<span class="w"> </span>genrsa<span class="w"> </span>-out<span class="w"> </span>ca-key.pem<span class="w"> </span><span class="m">2048</span>
+openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-x509<span class="w"> </span>-nodes<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-key<span class="w"> </span>ca-key.pem<span class="w"> </span>-out<span class="w"> </span>ca.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-subj<span class="w"> </span><span class="s2">"/CN=PXC-CA"</span>
+openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-keyout<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server-req.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-subj<span class="w"> </span><span class="s2">"/CN=PXC-Server"</span>
+openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>server-key.pem<span class="w"> </span>-out<span class="w"> </span>server-key.pem
+openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>server-req.pem<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-CA<span class="w"> </span>ca.pem<span class="w"> </span>-CAkey<span class="w"> </span>ca-key.pem<span class="w"> </span>-set_serial<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-out<span class="w"> </span>server-cert.pem
+openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-keyout<span class="w"> </span>client-key.pem<span class="w"> </span>-out<span class="w"> </span>client-req.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-subj<span class="w"> </span><span class="s2">"/CN=PXC-Client"</span>
+openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>client-key.pem<span class="w"> </span>-out<span class="w"> </span>client-key.pem
+openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-in<span class="w"> </span>client-req.pem<span class="w"> </span>-days<span class="w"> </span><span class="m">3600</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-CA<span class="w"> </span>ca.pem<span class="w"> </span>-CAkey<span class="w"> </span>ca-key.pem<span class="w"> </span>-set_serial<span class="w"> </span><span class="m">01</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-out<span class="w"> </span>client-cert.pem
+openssl<span class="w"> </span>verify<span class="w"> </span>-CAfile<span class="w"> </span>ca.pem<span class="w"> </span>server-cert.pem<span class="w"> </span>client-cert.pem
+</code></pre></div>
+<p>Type <code>y</code> when OpenSSL asks to sign a certificate.</p>
+<p>The <code>openssl verify</code> command prints the following lines when the certificates are valid:</p>
+<div class="language-text highlight" id="generate-certificates-__highlight_2"><pre><span></span><code>server-cert.pem: OK
+client-cert.pem: OK
+</code></pre></div>
+<p>Copy the following files to each node:</p>
+<ul>
+<li>
+<p><code>ca.pem</code></p>
+</li>
+<li>
+<p><code>server-cert.pem</code></p>
+</li>
+<li>
+<p><code>server-key.pem</code></p>
+</li>
+<li>
+<p><code>client-cert.pem</code></p>
+</li>
+<li>
+<p><code>client-key.pem</code></p>
+</li>
+</ul>
+<p>Leave the following files on the administration host:</p>
+<ul>
+<li>
+<p><code>ca-key.pem</code></p>
+</li>
+<li>
+<p><code>server-req.pem</code></p>
+</li>
+<li>
+<p><code>client-req.pem</code></p>
+</li>
+</ul>
+<p>The host names match the example in <a href="#configure-nodes-configure-nodes-for-write-set-replication">Configure nodes for write-set replication</a>. Replace the host names with the names of your nodes.</p>
+<p>On Ubuntu, AppArmor allows the <code>mysql</code> user to read certificates under <code>/etc/mysql/</code>. See <a href="#apparmor-enable-apparmor">Enable AppArmor</a>.</p>
+<p>Grant the <code>mysql</code> user ownership of <code>/etc/mysql/certs/</code>. Limit private keys to the <code>mysql</code> user.</p>
+<p>Run the copy from the host that holds the certificate files. When that host is a cluster node, install the files locally and omit that host from the loop.</p>
+<div class="language-shell highlight" id="generate-certificates-__highlight_3"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/mysql/certs
+sudo<span class="w"> </span>cp<span class="w"> </span>~/pxc-certs/ca.pem<span class="w"> </span>~/pxc-certs/server-cert.pem<span class="w"> </span>~/pxc-certs/server-key.pem<span class="w"> </span>~/pxc-certs/client-cert.pem<span class="w"> </span>~/pxc-certs/client-key.pem<span class="w"> </span>/etc/mysql/certs/
+sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>mysql:mysql<span class="w"> </span>/etc/mysql/certs
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/etc/mysql/certs/*-key.pem
+rm<span class="w"> </span>-f<span class="w"> </span>~/pxc-certs/ca-key.pem
+</code></pre></div>
+<div class="language-shell highlight" id="generate-certificates-__highlight_4"><pre><span></span><code><span class="k">for</span><span class="w"> </span>host<span class="w"> </span><span class="k">in</span><span class="w"> </span>pxc1<span class="w"> </span>pxc2<span class="w"> </span>pxc3
+<span class="k">do</span>
+<span class="w">    </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$host</span><span class="s2">"</span><span class="w"> </span><span class="s1">'mkdir -p ~/pxc-certs'</span>
+<span class="w">    </span>scp<span class="w"> </span>ca.pem<span class="w"> </span>server-cert.pem<span class="w"> </span>server-key.pem<span class="w"> </span>client-cert.pem<span class="w"> </span>client-key.pem<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">host</span><span class="si">}</span><span class="s2">:~/pxc-certs/"</span>
+<span class="w">    </span>ssh<span class="w"> </span><span class="s2">"</span><span class="nv">$host</span><span class="s2">"</span><span class="w"> </span><span class="s1">'sudo mkdir -p /etc/mysql/certs &amp;&amp; sudo cp ~/pxc-certs/ca.pem ~/pxc-certs/server-cert.pem ~/pxc-certs/server-key.pem ~/pxc-certs/client-cert.pem ~/pxc-certs/client-key.pem /etc/mysql/certs/ &amp;&amp; sudo chown -R mysql:mysql /etc/mysql/certs &amp;&amp; sudo chmod 600 /etc/mysql/certs/*-key.pem &amp;&amp; rm -f ~/pxc-certs/ca-key.pem'</span>
+<span class="k">done</span>
+</code></pre></div>
+<p>Add the certificate paths on every node. See <a href="#configure-nodes-configure-nodes-for-write-set-replication">Configure nodes for write-set replication</a>.</p>
+<p>See <a href="#encrypt-traffic-generate-keys-and-certificates-manually">Generate keys and certificates manually</a>.</p></section><section class="print-page" id="configure-nodes" heading-number="7.10"><h1 aria-level="2" id="configure-nodes-configure-nodes-for-write-set-replication">Configure nodes for write-set replication<a class="headerlink" href="#configure-nodes-configure-nodes-for-write-set-replication" title="Permanent link">&para;</a></h1>
 <p>After installing Percona XtraDB Cluster on each node, you need to configure the cluster.
 In this section, we will demonstrate how to configure a three node cluster:</p>
 <table>
@@ -7434,6 +7555,8 @@ In this section, we will demonstrate how to configure a three node cluster:</p>
 </tr>
 </tbody>
 </table>
+<p>Allow traffic between the nodes on ports 3306, 4444, 4567, and 4568.</p>
+<p>See <a href="#secure-network-firewall-configuration">Firewall configuration</a>.</p>
 <ol>
 <li>
 <p>Stop the Percona XtraDB Cluster server. After the installation completes the server is not started. You need this step if you have started the server manually.</p>
@@ -7441,74 +7564,62 @@ In this section, we will demonstrate how to configure a three node cluster:</p>
 </code></pre></div>
 </li>
 <li>
-<p>Generate the SSL certificates on the first node. Ensure that all nodes use 
-   identical key and certificate files to maintain a consistent security setup. 
-   Store the certificates in <code>/etc/</code>, not in the data directory. After generating 
-   the certificates, copy them to all other nodes.</p>
-<div class="language-shell highlight" id="configure-nodes-__highlight_2"><pre><span></span><code>sudo<span class="w"> </span>openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>/etc/server-key.pem<span class="w"> </span><span class="se">\</span>
--x509<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-out<span class="w"> </span>/etc/server-cert.pem
-scp<span class="w"> </span>/etc/server-key.pem<span class="w"> </span>pxc2:/etc/
-scp<span class="w"> </span>/etc/server-cert.pem<span class="w"> </span>pxc2:/etc/
-scp<span class="w"> </span>/etc/server-key.pem<span class="w"> </span>pxc3:/etc/
-scp<span class="w"> </span>/etc/server-cert.pem<span class="w"> </span>pxc3:/etc/
-</code></pre></div>
+<p>Install the same SSL certificates on every node. Store the files in <code>/etc/mysql/certs/</code>.</p>
+<p>Follow <a href="#generate-certificates-generate-ssl-certificates-for-the-cluster">Generate SSL certificates for the cluster</a>.</p>
 </li>
 <li>
 <p>Edit the configuration file of the first node to provide the cluster settings.</p>
 <p><em>If you use Debian or Ubuntu</em>, edit <code>/etc/mysql/mysql.conf.d/mysqld.cnf</code>:</p>
-<div class="language-text highlight" id="configure-nodes-__highlight_3"><pre><span></span><code>wsrep_provider=/usr/lib/galera4/libgalera_smm.so
+<div class="language-text highlight" id="configure-nodes-__highlight_2"><pre><span></span><code>wsrep_provider=/usr/lib/galera4/libgalera_smm.so
 wsrep_cluster_name=pxc-cluster
 wsrep_cluster_address=gcomm://192.168.70.61,192.168.70.62,192.168.70.63
 </code></pre></div>
 <p><em>If you use Red Hat Enterprise Linux</em>, edit <code>/etc/my.cnf</code>. Note that on these systems you set
 the <code>wsrep_provider option</code> to a different value:</p>
-<div class="language-text highlight" id="configure-nodes-__highlight_4"><pre><span></span><code>wsrep_provider=/usr/lib64/galera4/libgalera_smm.so
+<div class="language-text highlight" id="configure-nodes-__highlight_3"><pre><span></span><code>wsrep_provider=/usr/lib64/galera4/libgalera_smm.so
 wsrep_cluster_name=pxc-cluster
 wsrep_cluster_address=gcomm://192.168.70.61,192.168.70.62,192.168.70.63
 </code></pre></div>
 </li>
 <li>
 <p>Configure <em>node 1</em>.</p>
-<div class="language-text highlight" id="configure-nodes-__highlight_5"><pre><span></span><code>wsrep_node_name=pxc1
+<div class="language-text highlight" id="configure-nodes-__highlight_4"><pre><span></span><code>wsrep_node_name=pxc1
 wsrep_node_address=192.168.70.61
 pxc_strict_mode=ENFORCING
 </code></pre></div>
 </li>
 <li>
 <p>Set up <em>node 2</em> and <em>node 3</em> in the same way: Stop the server and update the configuration file applicable to your system. All settings are the same except for <a href="#wsrep-system-index-wsrep_node_name"><code>wsrep_node_name</code></a> and <a href="#wsrep-system-index-wsrep_node_address"><code>wsrep_node_address</code></a>.</p>
-<p>For node 2</p>
-<div class="language-text highlight" id="configure-nodes-__highlight_6"><pre><span></span><code>```text
-wsrep_node_name=pxc2
+<p>For node 2:</p>
+<div class="language-text highlight" id="configure-nodes-__highlight_5"><pre><span></span><code>wsrep_node_name=pxc2
 wsrep_node_address=192.168.70.62
-```
 </code></pre></div>
-<p>For node 3</p>
-<div class="language-text highlight" id="configure-nodes-__highlight_7"><pre><span></span><code>```text
-wsrep_node_name=pxc3
+<p>For node 3:</p>
+<div class="language-text highlight" id="configure-nodes-__highlight_6"><pre><span></span><code>wsrep_node_name=pxc3
 wsrep_node_address=192.168.70.63
-```
 </code></pre></div>
 </li>
 <li>
-<p>Set up the traffic encryption settings. Each node of the cluster must use the same SSL certificates stored in <code>/etc/</code>.</p>
-<div class="language-text highlight" id="configure-nodes-__highlight_8"><pre><span></span><code>[mysqld]
-wsrep_provider_options=”socket.ssl_key=server-key.pem;socket.ssl_cert=server-cert.pem;socket.ssl_ca=ca.pem”
+<p>Configure traffic encryption on every node. Use the same paths on every node.</p>
+<p>These settings match <a href="#encrypt-traffic-ssl-manual-configuration">SSL manual configuration</a>.</p>
+<div class="language-text highlight" id="configure-nodes-__highlight_7"><pre><span></span><code>[mysqld]
+ssl-ca=/etc/mysql/certs/ca.pem
+ssl-cert=/etc/mysql/certs/server-cert.pem
+ssl-key=/etc/mysql/certs/server-key.pem
+wsrep_provider_options="socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"
+
 [sst]
 encrypt=4
-ssl-key=server-key.pem
-ssl-ca=ca.pem
-ssl-cert=server-cert.pem
+ssl-ca=/etc/mysql/certs/ca.pem
+ssl-cert=/etc/mysql/certs/server-cert.pem
+ssl-key=/etc/mysql/certs/server-key.pem
 </code></pre></div>
 </li>
 </ol>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>In Percona XtraDB Cluster 8.4, the <a href="#encrypt-traffic-encrypt-replication-traffic">Encrypting Replication Traffic</a> is
-enabled by default by the <code>pxc-encrypt-cluster-traffic</code> variable.</p>
-<p>The replication traffic encryption cannot be enabled on a running cluster. If
-it was disabled before the cluster was bootstrapped, the cluster must to
-stopped. Then set up the encryption, and bootstrap (see <a href="#bootstrap-bootstrap-the-first-node"><code>Bootstrapping the First Node</code></a>)
-again.</p>
+<p>Percona XtraDB Cluster 8.4 enables <a href="#encrypt-traffic-encrypt-replication-traffic">replication traffic encryption</a> with <a href="#wsrep-system-index-pxc_encrypt_cluster_traffic"><code>pxc_encrypt_cluster_traffic</code></a>.</p>
+<p>You cannot enable replication traffic encryption on a running cluster. Stop the cluster if <code>pxc_encrypt_cluster_traffic</code> is disabled before bootstrap. Configure encryption, then bootstrap the first node again. See <a href="#bootstrap-bootstrap-the-first-node">Bootstrap the first node</a>.</p>
 <div class="admonition admonition">
 <p class="admonition-title">See also</p>
 <p>More information about the security settings in Percona XtraDB Cluster
@@ -7520,7 +7631,7 @@ again.</p>
 <h2 aria-level="3" id="configure-nodes-template-of-the-configuration-file">Template of the configuration file<a class="headerlink" href="#configure-nodes-template-of-the-configuration-file" title="Permanent link">&para;</a></h2>
 <p>Here is an example of a full configuration file installed on Red Hat Enterprise Linux to
 <code>/etc/my.cnf</code>.</p>
-<div class="language-text highlight" id="configure-nodes-__highlight_9"><pre><span></span><code># Template my.cnf for PXC
+<div class="language-text highlight" id="configure-nodes-__highlight_8"><pre><span></span><code># Template my.cnf for PXC
 # Edit to your requirements.
 [client]
 socket=/var/lib/mysql/mysql.sock
@@ -7536,24 +7647,31 @@ binlog_expire_logs_seconds=604800
 # Path to Galera library
 wsrep_provider=/usr/lib64/galera4/libgalera_smm.so
 # Cluster connection URL contains IPs of nodes
-#If no IP is found, this implies that a new cluster needs to be created,
-#in order to do that you need to bootstrap this node
-wsrep_cluster_address=gcomm://
+wsrep_cluster_address=gcomm://192.168.70.61,192.168.70.62,192.168.70.63
 # Slave thread to use
 wsrep_applier_threads=8
 wsrep_log_conflicts
 # This changes how InnoDB autoincrement locks are managed and is a requirement for Galera
 innodb_autoinc_lock_mode=2
 # Node IP address
-#wsrep_node_address=192.168.70.63
+wsrep_node_address=192.168.70.61
 # Cluster name
 wsrep_cluster_name=pxc-cluster
 #If wsrep_node_name is not specified,  then system hostname will be used
 wsrep_node_name=pxc-cluster-node-1
 #pxc_strict_mode allowed values: DISABLED,PERMISSIVE,ENFORCING,MASTER
 pxc_strict_mode=ENFORCING
+ssl-ca=/etc/mysql/certs/ca.pem
+ssl-cert=/etc/mysql/certs/server-cert.pem
+ssl-key=/etc/mysql/certs/server-key.pem
+wsrep_provider_options="socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"
 # SST method
 wsrep_sst_method=xtrabackup-v2
+[sst]
+encrypt=4
+ssl-ca=/etc/mysql/certs/ca.pem
+ssl-cert=/etc/mysql/certs/server-cert.pem
+ssl-key=/etc/mysql/certs/server-key.pem
 </code></pre></div>
 <h2 aria-level="3" id="configure-nodes-next-steps-bootstrap-the-first-node">Next Steps: Bootstrap the first node<a class="headerlink" href="#configure-nodes-next-steps-bootstrap-the-first-node" title="Permanent link">&para;</a></h2>
 <p>After you configure all your nodes, initialize Percona XtraDB Cluster by bootstrapping the first
@@ -7592,7 +7710,7 @@ If this variable is not specified, the host name will be used.</p>
 <p>Specify the IP address of this particular node.</p>
 <p><a href="#wsrep-system-index-wsrep_sst_method"><code>wsrep_sst_method</code></a></p>
 <p>By default, Percona XtraDB Cluster uses Percona <a href="https://www.percona.com/software/mysql-database/percona-xtrabackup">XtraBackup <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> for <a href="#glossary-sst">State Snapshot Transfer</a>. <code>xtrabackup-v2</code> is the only supported option for this variable.
-This method requires a user for SST to be set up on the initial node.</p>
+Percona XtraDB Cluster creates <a href="#glossary-mysqlpxcinternalsession"><code>mysql.pxc.internal.session</code></a> for SST. During SST, that account creates <code>mysql.pxc.sst.user</code> on the donor and assigns <a href="#glossary-mysqlpxcsstrole"><code>mysql.pxc.sst.role</code></a>.</p>
 <p><a href="#wsrep-system-index-pxc_strict_mode"><code>pxc_strict_mode</code></a></p>
 <p><a href="#strict-mode-percona-xtradb-cluster-strict-mode">PXC Strict Mode</a> is enabled by default and set to <code>ENFORCING</code>, which blocks the use of tech preview features and unsupported features in Percona XtraDB Cluster.</p>
 <p><a href="https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_default_storage_engine"><code>default_storage_engine</code> <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
@@ -7604,9 +7722,11 @@ Set this variable to <code>default_storage_engine=InnoDB</code>.</p>
 <p>Galera supports only interleaved (<code>2</code>) lock mode for InnoDB.
 Setting the traditional (<code>0</code>) or consecutive (<code>1</code>) lock mode
 can cause replication to fail due to unresolved deadlocks.
-Set this variable to <code>innodb_autoinc_lock_mode=2</code>.</p></section><section class="print-page" id="bootstrap" heading-number="7.10"><h1 aria-level="2" id="bootstrap-bootstrap-the-first-node">Bootstrap the first node<a class="headerlink" href="#bootstrap-bootstrap-the-first-node" title="Permanent link">&para;</a></h1>
+Set this variable to <code>innodb_autoinc_lock_mode=2</code>.</p></section><section class="print-page" id="bootstrap" heading-number="7.11"><h1 aria-level="2" id="bootstrap-bootstrap-the-first-node">Bootstrap the first node<a class="headerlink" href="#bootstrap-bootstrap-the-first-node" title="Permanent link">&para;</a></h1>
 <p>After you <a href="#configure-nodes-configure-nodes-for-write-set-replication">configure all PXC nodes</a>, initialize the cluster by
 bootstrapping the first node. This node must contain all the data you want to replicate to other nodes.</p>
+<p>Create the SSL certificates before you bootstrap the first node.</p>
+<p>Use the certificate procedure in <a href="#generate-certificates-generate-ssl-certificates-for-the-cluster">Generate SSL certificates for the cluster</a>.</p>
 <p>Start the first node without any known cluster
 addresses: if the <code>wsrep_cluster_address</code> variable is empty, Percona XtraDB Cluster treats the node as the first node and initializes the cluster.</p>
 <p>Instead of changing the configuration, start the first node, <code>[root@pxc1 ~]#</code>, using the following command:</p>
@@ -7658,26 +7778,8 @@ you can then restart the first node as normal. Then the node uses the standard c
 <p>Connection status: fully connected and ready for write-set replication</p>
 </li>
 </ul>
-<h2 aria-level="3" id="bootstrap-generate-and-copy-ssl-certificates">Generate and copy SSL certificates<a class="headerlink" href="#bootstrap-generate-and-copy-ssl-certificates" title="Permanent link">&para;</a></h2>
-<p>Generate the SSL certificates on this node before you add other nodes to the cluster. Use identical key and certificate files on every node. Store the certificates in <code>/etc/</code>, outside the data directory.</p>
-<ol>
-<li>
-<p>Generate the SSL certificates, <code>[root@pxc1 ~]#</code>:</p>
-<div class="language-shell highlight" id="bootstrap-__highlight_4"><pre><span></span><code><span class="w">  </span>openssl<span class="w"> </span>req<span class="w"> </span>-newkey<span class="w"> </span>rsa:2048<span class="w"> </span>-nodes<span class="w"> </span>-keyout<span class="w"> </span>/etc/server-key.pem<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-x509<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-out<span class="w"> </span>/etc/server-cert.pem
-</code></pre></div>
-</li>
-<li>
-<p>Copy the certificates to the nodes you plan to add. For example:</p>
-<div class="language-shell highlight" id="bootstrap-__highlight_5"><pre><span></span><code><span class="w">  </span>scp<span class="w"> </span>/etc/server-key.pem<span class="w"> </span>pxc2:/etc/
-<span class="w">  </span>scp<span class="w"> </span>/etc/server-cert.pem<span class="w"> </span>pxc2:/etc/
-<span class="w">  </span>scp<span class="w"> </span>/etc/server-key.pem<span class="w"> </span>pxc3:/etc/
-<span class="w">  </span>scp<span class="w"> </span>/etc/server-cert.pem<span class="w"> </span>pxc3:/etc/
-</code></pre></div>
-</li>
-</ol>
 <h2 aria-level="3" id="bootstrap-next-steps">Next steps<a class="headerlink" href="#bootstrap-next-steps" title="Permanent link">&para;</a></h2>
-<p>After initializing the cluster, you can <a href="#add-node">add other nodes</a>.</p></section><section class="print-page" id="add-node" heading-number="7.11"><h1 aria-level="2" id="add-node-add-nodes-to-cluster">Add nodes to cluster<a class="headerlink" href="#add-node-add-nodes-to-cluster" title="Permanent link">&para;</a></h1>
+<p>After initializing the cluster, you can <a href="#add-node">add other nodes</a>.</p></section><section class="print-page" id="add-node" heading-number="7.12"><h1 aria-level="2" id="add-node-add-nodes-to-cluster">Add nodes to cluster<a class="headerlink" href="#add-node-add-nodes-to-cluster" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster uses the <a href="#wsrep-system-index-wsrep_cluster_address"><code>wsrep_cluster_address</code></a> variable to determine how a node starts. An empty value initializes the first node and starts the cluster. See <a href="#bootstrap">Bootstrap the first node</a>. A value with the address of at least one running node adds the new node to an existing cluster. Percona XtraDB Cluster provisions properly configured new nodes automatically.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -7690,7 +7792,7 @@ you can then restart the first node as normal. Then the node uses the standard c
 <p>When multiple nodes join at the same time, network traffic increases. Add nodes one at a time.</p>
 </li>
 <li>
-<p>SSL certificates must exist on the first node and on every node you plan to add. Use identical key and certificate files on all nodes. See <a href="#bootstrap-generate-and-copy-ssl-certificates">Generate and copy SSL certificates</a>.</p>
+<p>SSL certificates must exist on the first node and on every node you plan to add. Use identical key and certificate files on all nodes. See <a href="#generate-certificates-generate-ssl-certificates-for-the-cluster">Generate SSL certificates for the cluster</a>.</p>
 </li>
 </ul>
 </div>
@@ -7785,7 +7887,7 @@ you can then restart the first node as normal. Then the node uses the standard c
 </code></pre></div>
 </details>
 <h2 aria-level="3" id="add-node-next-steps">Next steps<a class="headerlink" href="#add-node-next-steps" title="Permanent link">&para;</a></h2>
-<p>After you add all nodes to the cluster, <a href="#verify-replication-verify-replication">verify replication</a>. Run queries and change data on different nodes. Confirm that the cluster synchronizes the changes across all nodes.</p></section><section class="print-page" id="verify-replication" heading-number="7.12"><h1 aria-level="2" id="verify-replication-verify-replication">Verify replication<a class="headerlink" href="#verify-replication-verify-replication" title="Permanent link">&para;</a></h1>
+<p>After you add all nodes to the cluster, <a href="#verify-replication-verify-replication">verify replication</a>. Run queries and change data on different nodes. Confirm that the cluster synchronizes the changes across all nodes.</p></section><section class="print-page" id="verify-replication" heading-number="7.13"><h1 aria-level="2" id="verify-replication-verify-replication">Verify replication<a class="headerlink" href="#verify-replication-verify-replication" title="Permanent link">&para;</a></h1>
 <p>Use the following procedure to verify replication
 by creating a new database on the second node,
 creating a table for that database on the third node,
@@ -21850,6 +21952,7 @@ manually when upgrading your system from an older version.</p>
 <li><a href="#encrypt-traffic">Encrypt PXC traffic</a></li>
 <li><a href="#faq">Frequently asked questions</a></li>
 <li><a href="#gcache-write-set-cache-encryption">GCache encryption and Write-Set cache encryption</a></li>
+<li><a href="#generate-certificates">Generate SSL certificates for the cluster</a></li>
 <li><a href="#get-help">Get help from Percona</a></li>
 <li><a href="#get-started-cluster">Get started with Percona XtraDB Cluster</a></li>
 <li><a href="#glossary">Glossary</a></li>
@@ -21900,6 +22003,7 @@ manually when upgrading your system from an older version.</p>
 <li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li>
 <li><a href="#verify-replication">Verify replication</a></li>
 </ul></section></div><style>
+
 
 
 
