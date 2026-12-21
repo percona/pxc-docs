@@ -1,7 +1,7 @@
 # Configure a cluster on Red Hat-based distributions
 
 This tutorial describes how to install and configure three Percona XtraDB Cluster nodes
-on Red Hat Enterprise Linux (RHEL) 8 servers, using the packages from Percona repositories.
+on Red Hat Enterprise Linux (RHEL) 10 servers, using the packages from Percona repositories.
 
 * Node 1
 
@@ -25,12 +25,15 @@ on Red Hat Enterprise Linux (RHEL) 8 servers, using the packages from Percona re
 
 The procedure described in this tutorial requires the following:
 
-* All three nodes have Red Hat Enterprise Linux 8 installed.
+* All three nodes have Red Hat Enterprise Linux 10 installed.
 
 * The firewall on all nodes is configured to allow connecting
 to ports 3306, 4444, 4567 and 4568.
 
-* SELinux on all nodes is disabled.
+* SELinux on all nodes can stay in `Enforcing` mode. Do not disable SELinux.
+Percona XtraDB Cluster extends the default `mysqld` policy.
+If you use custom ports, a custom data directory, or a custom certificate directory,
+adjust the policy as described in [Enable SELinux](selinux.md).
 
 Percona XtraDB Cluster {{vers}} creates the internal MySQL account [`mysql.pxc.internal.session`](glossary.md#mysqlpxcinternalsession), which the SST process uses to run the SQL needed for node synchronization.
 
@@ -68,7 +71,7 @@ on the first node (`percona1`) contains the following:
     wsrep_cluster_name=my_rhel_cluster
     ```
 
-2. Start the first node, `[root@percona1 ~] #`, with the following command:
+2. Start the first node (`percona1`) with the following command:
 
     ```shell
     systemctl start mysql@bootstrap.service
@@ -113,7 +116,7 @@ on the first node (`percona1`) contains the following:
     ??? example "Expected output"
 
         ```{.text .no-copy}
-        [Note] A temporary password is generated for root@localhost: xYz123AbC
+        2026-12-17T10:15:32.123456Z 6 [Note] [MY-010454] [Server] A temporary password is generated for root@localhost: xYz123AbC
         ```
 
     Use this password to log in as root:
@@ -122,10 +125,10 @@ on the first node (`percona1`) contains the following:
     mysql -u root -p
     ```
 
-    Change the password for the superuser account and log out. For example:
+    Change the password for the superuser account and log out. Replace `<NEW_ROOT_PASSWORD>` with a strong password:
 
-    ```shell
-    ALTER USER 'root'@'localhost' IDENTIFIED BY 'r00tP@$$';
+    ```sql
+    ALTER USER 'root'@'localhost' IDENTIFIED BY '<NEW_ROOT_PASSWORD>';
     ```
 
     ??? example "Expected output"
@@ -139,12 +142,6 @@ on the first node (`percona1`) contains the following:
     ```sql
     EXIT
     ```
-
-    ??? example "Expected output"
-
-        ```{.text .no-copy}
-        Bye
-        ```
 
 ## Step 3. Configure the second node
 
@@ -170,7 +167,7 @@ on the first node (`percona1`) contains the following:
     wsrep_sst_method=xtrabackup-v2
     ```
 
-2. Start the second node, `[root@percona2 ~] #`, with the following command:
+2. Start the second node (`percona2`) with the following command:
 
     ```shell
     systemctl start mysql
@@ -230,7 +227,7 @@ on the first node (`percona1`) contains the following:
     wsrep_sst_method=xtrabackup-v2
     ```
 
-2. Start the third node, `[root@percona3 ~] #`, with the following command:
+2. Start the third node (`percona3`) with the following command:
 
     ```shell
     systemctl start mysql
@@ -268,11 +265,11 @@ on the first node (`percona1`) contains the following:
 
 ## Test replication
 
-To test replication, lets create a new database on second node,
+To test replication, create a database on second node,
 create a table for that database on the third node,
 and add some records to the table on the first node.
 
-1. Create a new database on the second node, `mysql@percona2>`:
+1. Create a database on the second node (`percona2`):
 
     ```sql
     CREATE DATABASE percona;
@@ -284,7 +281,7 @@ and add some records to the table on the first node.
         Query OK, 1 row affected (0.01 sec)
         ```
 
-2. Switch to a newly created database, `mysql@percona3>`:
+2. Switch to a newly created database on the third node (`percona3`):
 
     ```sql
     USE percona;
@@ -298,7 +295,7 @@ and add some records to the table on the first node.
         Database changed
         ```
 
-3. Create a table on the third node, `mysql@percona3>`:
+3. Create a table on the third node (`percona3`):
 
     ```sql
     CREATE TABLE example (node_id INT PRIMARY KEY, node_name VARCHAR(30));
@@ -312,7 +309,7 @@ and add some records to the table on the first node.
         Query OK, 0 rows affected (0.05 sec)
         ```
 
-4. Insert records on the first node, `mysql@percona1>`:
+4. Insert records on the first node (`percona1`):
 
     ```sql
     INSERT INTO percona.example VALUES (1, 'percona1');
@@ -326,7 +323,7 @@ and add some records to the table on the first node.
         Query OK, 1 row affected (0.02 sec)
         ```
 
-5. Retrieve all the rows from that table on the second node, `mysql@percona2>`:
+5. Retrieve all the rows from that table on the second node (`percona2`):
 
     ```sql
     SELECT * FROM percona.example;

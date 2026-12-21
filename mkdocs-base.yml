@@ -1,7 +1,7 @@
 # MkDocs configuration for Netlify builds
 
 site_name: Percona XtraDB Cluster
-site_description: Documentation
+site_description: "Percona XtraDB Cluster 9.7, a high availability MySQL clustering solution with synchronous replication, with installation, configuration, upgrade, security and operations guides"
 site_author: Percona LLC
 copyright: >-
   <a href="https://www.percona.com/about">Percona LLC</a> and its affiliates &copy; 2026 — <a href="#" onclick="Osano.cm.showDrawer('osano-cm-dom-info-dialog-open')">Cookie Preferences</a>
@@ -162,6 +162,15 @@ plugins:
     path_to_pdf: ""
     include_css: true
     enabled: true
+  # llms.txt, llms-full.txt and a .md copy of every page, for AI agents.
+  # percona-llmstxt fills in the sections (from nav), base_url and the rest.
+  llmstxt:
+    full_output: llms-full.txt
+    markdown_description: >-
+      Each page below is also available as markdown. For the documentation of
+      all Percona products, see https://docs.percona.com/llms.txt.
+    sections: {}
+  percona-llmstxt: {}
 
 extra:
   version:
@@ -173,6 +182,9 @@ nav:
   - get-help.md
   - Release notes:
       - Release notes index: release-notes/release-notes-index.md
+      - release-notes/9.7.4-4.md
+      - release-notes/9.7.2-3.md
+      - release-notes/9.7.2-2.md
       - release-notes/9.7.1-1.md
   - Introduction:
       - intro.md
@@ -195,12 +207,14 @@ nav:
       - compile.md
       - docker.md
       - docker-compose.md
+      - generate-certificates.md
       - configure-nodes.md
       - bootstrap.md
       - add-node.md
       - verify-replication.md
   - Upgrade:
       - upgrade-guide.md
+      - migrate-mysql-galera.md
       - upgrade-backup.md
       - upgrade-packages.md
   - PXC security:

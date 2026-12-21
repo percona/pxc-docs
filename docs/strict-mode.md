@@ -151,53 +151,29 @@ A missing primary key prevents write-set replication from guaranteeing identical
 The `DELETE` statement also fails on tables without a primary key.
 For related guidance, see [Limitations](limitation.md) and [`wsrep_certify_nonPK`](wsrep-system-index.md#wsrep_certify_nonpk).
 
-The [`sql_require_primary_key` :octicons-link-external-16:](https://dev.mysql.com/doc/refman/{{vers}}/en/server-system-variables.html#sysvar_sql_require_primary_key) variable rejects `CREATE TABLE` and `ALTER TABLE` statements that would leave a table without a primary key.
-When [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`, Percona XtraDB Cluster manages `sql_require_primary_key` to align both policies.
+In `ENFORCING` or `MASTER` mode, Percona XtraDB Cluster denies DML statements that write to a table without an explicit primary key and logs an error.
+You can still create or alter a table without a primary key.
+To reject `CREATE TABLE` and `ALTER TABLE` statements that would leave a table without a primary key, set [`sql_require_primary_key` :octicons-link-external-16:](https://dev.mysql.com/doc/refman/{{vers}}/en/server-system-variables.html#sysvar_sql_require_primary_key) to `ON`.
+Percona XtraDB Cluster does not change the value of `sql_require_primary_key` in any mode.
 
-The following rules apply while [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) is `ENFORCING` or `MASTER`:
+!!! note "Version update"
 
-* Switching to `ENFORCING` or `MASTER` sets the global `sql_require_primary_key` to `ON` when the previous value was `OFF`. The server log records the change:
-
-    ```{.text .no-copy}
-    Setting sql_require_primary_key=ON because pxc_strict_mode is being changed to ENFORCING.
-    ```
-
-* Setting `sql_require_primary_key=OFF` is rejected. Both `SET GLOBAL` and `SET SESSION` return the following error:
-
-    ```{.text .no-copy}
-    ERROR 42000: Variable 'sql_require_primary_key' can't be set to the value of 'OFF'
-    ```
-
-    The error log records the reason:
-
-    ```{.text .no-copy}
-    Cannot set sql_require_primary_key=OFF while pxc_strict_mode is ENFORCING.
-    ```
-
-* Existing sessions retain their session value of `sql_require_primary_key`. Reconnect or update the session value explicitly to inherit the updated global default.
-
-* Lowering [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) to `DISABLED` or `PERMISSIVE` does not reset `sql_require_primary_key`. Set the variable explicitly to allow tables without a primary key.
+    In Percona XtraDB Cluster 9.7.2-2 and 9.7.2-3, the `ENFORCING` and `MASTER` modes set `sql_require_primary_key` to `ON` and rejected the `OFF` value.
+    Percona XtraDB Cluster 9.7.4-4 reverts this behavior.
 
 The following table summarizes startup and runtime behavior by mode:
 
-| Mode                   | Startup behavior                                                                                                  | Runtime behavior                                                                                                                                                                                                |
-|------------------------|-------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `DISABLED`             | No validation runs. `sql_require_primary_key` keeps the configured value.                                         | All operations are permitted. `sql_require_primary_key` accepts `ON` or `OFF`.                                                                                                                                  |
-| `ENFORCING` / `MASTER` | If Galera is active and `sql_require_primary_key` is `OFF`, Percona XtraDB Cluster forces the value to `ON`.      | Switching to this mode sets `sql_require_primary_key` to `ON` when the previous value was `OFF`. Setting `sql_require_primary_key=OFF` is rejected. Creating or altering a table without a primary key fails.   |
-| `PERMISSIVE`           | No validation runs. `sql_require_primary_key` keeps the configured value.                                         | All operations are permitted. A warning is logged for any undesirable operation on a table without an explicit primary key. `sql_require_primary_key` accepts `ON` or `OFF`.                                    |
+| Mode                   | Startup behavior     | Runtime behavior                                                                                                                  |
+|------------------------|----------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| `DISABLED`             | No validation runs.  | The server permits all operations.                                                                                                |
+| `ENFORCING` / `MASTER` | No validation runs.  | The server denies DML statements that write to a table without an explicit primary key and logs an error.                         |
+| `PERMISSIVE`           | No validation runs.  | The server permits all operations and logs a warning for any undesirable operation on a table without an explicit primary key.     |
 
-??? example "Error message when creating or altering a table without a primary key"
+??? example "Error message for a DML statement on a table without a primary key"
 
     ```{.text .no-copy}
-    ERROR HY000: Unable to create or change a table without a primary key, when the system variable 'sql_require_primary_key' is set. Add a primary key to the table or unset this variable to avoid this message. Note that tables without a primary key can cause performance problems in row-based replication, so please consult your DBA before changing this setting.
+    ERROR 1105 (HY000): Percona-XtraDB-Cluster prohibits use of DML command on a table (test.t1) without an explicit primary key with pxc_strict_mode = ENFORCING or MASTER
     ```
-
-!!! note
-
-    Replication applier threads use replicated session metadata for each event.
-    Events that originated on a non-strict source continue to apply on a strict-mode node.
-    The events apply even when the source had `sql_require_primary_key` set to `OFF`.
-    Use [`wsrep_certify_nonPK`](wsrep-system-index.md#wsrep_certify_nonpk) only as a fallback for existing tables without a primary key.
 
 ### Log output
 
