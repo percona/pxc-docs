@@ -10,7 +10,7 @@ When you run a long-running transaction on any particular node, it will try to a
 
 Keys are cached in HeapStore (which has `page-size=64K` and `total-size=4MB`). If the transaction data-size outgrows this limit, then the storage is switched from Heap to Page (which has `page-size=64MB` and `total-limit=free-space-on-disk`).
 
-All these limits are non-configurable, but having a memory-page size greater than 4MB per transaction can cause things to stall due to memory pressure, so this limit is reasonable. This is another limitation to address when Galera supports large transaction.
+All these limits are non-configurable, but having a memory-page size greater than 4MB per transaction can cause things to stall due to memory pressure, so this limit is reasonable. Use [streaming replication](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md) for a large or lengthy transaction that exceeds these caches.
 
 The same long-running transaction will also generate binlog data that also appends to out-write-set on commit (`HeapStore->FileStore`). This data can be significant, as it is a binlog image of rows inserted/updated/deleted by the transaction. The [`wsrep_max_ws_size`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#wsrep_max_ws_size) variable controls the size of this part of the write-set. The threshold doesn’t consider size allocated for caching-keys and the header.
 

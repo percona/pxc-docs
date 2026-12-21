@@ -1963,6 +1963,8 @@
       
         
       
+        
+      
     
     
     
@@ -2277,6 +2279,34 @@
     
   
     Certification in Percona XtraDB Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="streaming-replication.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Streaming replication for large transactions
   
 
     
@@ -4046,6 +4076,17 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 </li>
         
           <li class="md-nav__item">
+  <a href="#streaming-replication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Streaming replication for large transactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#threading-model" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4388,7 +4429,7 @@ box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 <h1>Percona XtraDB Cluster 9.7, a high availability MySQL clustering solution with synchronous replication, with installation, configuration, upgrade, security and operations guides</h1>
  
 <h2>9.7.4-4 (December 17, 2026)</h2>
-<!--<h3>Percona Technical Documentation Team</h3>--></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Release notes</a><ul><li><a href="#release-notes-release-notes-index">Release notes index</a></li><li><a href="#release-notes-9.7.4-4">Percona XtraDB Cluster 9.7.4-4 (2026-12-17)</a></li><li><a href="#release-notes-9.7.2-3">Percona XtraDB Cluster 9.7.2-3 (2026-11-12)</a></li><li><a href="#release-notes-9.7.2-2">Percona XtraDB Cluster 9.7.2-2 (2026-11-02)</a></li><li><a href="#release-notes-9.7.1-1">Percona XtraDB Cluster 9.7.1-1 (2026-09-10)</a></li></ul></li><li><a href="#section-4">Introduction</a><ul><li><a href="#intro">About Percona XtraDB Cluster</a></li><li><a href="#limitation">Percona XtraDB Cluster limitations</a></li><li><a href="#xtradb-cluster-version-numbers">Understand version numbers</a></li></ul></li><li><a href="#section-5">Features</a><ul><li><a href="#high-availability">High availability</a></li><li><a href="#strict-mode">Percona XtraDB Cluster strict mode</a></li><li><a href="#online-schema-upgrade">Online schema upgrade</a></li><li><a href="#nbo">Non-Blocking Operations (NBO) method for Online Scheme Upgrades (OSU)</a></li></ul></li><li><a href="#section-6">Quickstart guide</a><ul><li><a href="#quickstart-overview">Quickstart Guide for Percona XtraDB Cluster</a></li><li><a href="#get-started-cluster">Get started with Percona XtraDB Cluster</a></li></ul></li><li><a href="#section-7">Get started</a><ul><li><a href="#install-index">Install Percona XtraDB Cluster</a></li><li><a href="#download-instructions">Percona Software Download instructions</a></li><li><a href="#apt">Install on Debian or Ubuntu</a></li><li><a href="#yum">Install on Red Hat Enterprise Linux</a></li><li><a href="#tarball">Install from Binary Tarball</a></li><li><a href="#compile">Compile and install from source code</a></li><li><a href="#docker">Run in a Docker container</a></li><li><a href="#docker-compose">Run with Docker Compose</a></li><li><a href="#generate-certificates">Generate SSL certificates for the cluster</a></li><li><a href="#configure-nodes">Configure nodes for write-set replication</a></li><li><a href="#bootstrap">Bootstrap the first node</a></li><li><a href="#add-node">Add nodes to cluster</a></li><li><a href="#verify-replication">Verify replication</a></li></ul></li><li><a href="#section-8">Upgrade</a><ul><li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li><li><a href="#migrate-mysql-galera">Migrate from MySQL Galera Cluster to Percona XtraDB Cluster</a></li><li><a href="#upgrade-backup">Restore 8.4 backup to 9.7 cluster</a></li><li><a href="#upgrade-packages">Upgrade cluster from packages</a></li></ul></li><li><a href="#section-9">PXC security</a><ul><li><a href="#security-index">Security basics</a></li><li><a href="#secure-network">Secure the network</a></li><li><a href="#encrypt-traffic">Encrypt PXC traffic</a></li><li><a href="#apparmor">Enable AppArmor</a></li><li><a href="#selinux">Enable SELinux</a></li></ul></li><li><a href="#section-10">User's manual</a><ul><li><a href="#state-snapshot-transfer">State snapshot transfer</a></li><li><a href="#section-10-2">Solid State Transfer (SST)</a></li><li><a href="#restarting-nodes">Restart the cluster nodes</a></li><li><a href="#failover">Cluster failover</a></li><li><a href="#monitoring">Monitor the cluster</a></li><li><a href="#certification">Certification in Percona XtraDB Cluster</a></li><li><a href="#threading-model">Percona XtraDB Cluster threading model</a></li><li><a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a></li><li><a href="#gcache-write-set-cache-encryption">GCache encryption and Write-Set cache encryption</a></li><li><a href="#performance-schema-instrumentation">Perfomance Schema instrumentation</a></li><li><a href="#data-at-rest-encryption">Data at Rest Encryption</a></li></ul></li><li><a href="#section-11">How-tos</a><ul><li><a href="#crash-recovery">Crash recovery</a></li><li><a href="#configure-cluster-rhel">Configure a cluster on Red Hat-based distributions</a></li><li><a href="#configure-cluster-ubuntu">Configure a cluster on Debian or Ubuntu</a></li><li><a href="#garbd-howto">Set up Galera arbitrator</a></li><li><a href="#singlebox">How to set up a three-node cluster on a single box</a></li><li><a href="#set-up-3nodes-ec2">How to set up a three-node cluster in EC2 environment</a></li><li><a href="#haproxy">Load balancing with HAProxy</a></li><li><a href="#load-balance-proxysql">Load balance with ProxySQL</a></li><li><a href="#proxysql-v2">ProxySQL admin utilities</a></li><li><a href="#virtual-sandbox">Set up a testing environment with ProxySQL</a></li></ul></li><li><a href="#section-12">Reference</a><ul><li><a href="#wsrep-status-index">Index of wsrep status variables</a></li><li><a href="#wsrep-system-index">Index of wsrep system variables</a></li><li><a href="#wsrep-provider-index">Index of wsrep_provider options</a></li><li><a href="#wsrep-files-index">Index of files created by PXC</a></li><li><a href="#telemetry">Telemetry on Percona XtraDB Cluster</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#copyright-and-licensing-information">Copyright and licensing information</a></li><li><a href="#trademark-policy">Trademark policy</a></li></ul></li><li><a href="#index-contents">Topic Index</a></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><h1 id="index-percona-xtradb-cluster-97-documentation">Percona XtraDB Cluster 9.7 Documentation<a class="headerlink" href="#index-percona-xtradb-cluster-97-documentation" title="Permanent link">&para;</a></h1>
+<!--<h3>Percona Technical Documentation Team</h3>--></section><section class="print-page"><div id="print-page-toc"><nav role="navigation" class="print-page-toc-nav"><h1 class="print-page-toc-title">Table of Contents</h1><ul><li><a href="#index">Home</a></li><li><a href="#get-help">Get help from Percona</a></li><li><a href="#section-3">Release notes</a><ul><li><a href="#release-notes-release-notes-index">Release notes index</a></li><li><a href="#release-notes-9.7.4-4">Percona XtraDB Cluster 9.7.4-4 (2026-12-17)</a></li><li><a href="#release-notes-9.7.2-3">Percona XtraDB Cluster 9.7.2-3 (2026-11-12)</a></li><li><a href="#release-notes-9.7.2-2">Percona XtraDB Cluster 9.7.2-2 (2026-11-02)</a></li><li><a href="#release-notes-9.7.1-1">Percona XtraDB Cluster 9.7.1-1 (2026-09-10)</a></li></ul></li><li><a href="#section-4">Introduction</a><ul><li><a href="#intro">About Percona XtraDB Cluster</a></li><li><a href="#limitation">Percona XtraDB Cluster limitations</a></li><li><a href="#xtradb-cluster-version-numbers">Understand version numbers</a></li></ul></li><li><a href="#section-5">Features</a><ul><li><a href="#high-availability">High availability</a></li><li><a href="#strict-mode">Percona XtraDB Cluster strict mode</a></li><li><a href="#online-schema-upgrade">Online schema upgrade</a></li><li><a href="#nbo">Non-Blocking Operations (NBO) method for Online Scheme Upgrades (OSU)</a></li></ul></li><li><a href="#section-6">Quickstart guide</a><ul><li><a href="#quickstart-overview">Quickstart Guide for Percona XtraDB Cluster</a></li><li><a href="#get-started-cluster">Get started with Percona XtraDB Cluster</a></li></ul></li><li><a href="#section-7">Get started</a><ul><li><a href="#install-index">Install Percona XtraDB Cluster</a></li><li><a href="#download-instructions">Percona Software Download instructions</a></li><li><a href="#apt">Install on Debian or Ubuntu</a></li><li><a href="#yum">Install on Red Hat Enterprise Linux</a></li><li><a href="#tarball">Install from Binary Tarball</a></li><li><a href="#compile">Compile and install from source code</a></li><li><a href="#docker">Run in a Docker container</a></li><li><a href="#docker-compose">Run with Docker Compose</a></li><li><a href="#generate-certificates">Generate SSL certificates for the cluster</a></li><li><a href="#configure-nodes">Configure nodes for write-set replication</a></li><li><a href="#bootstrap">Bootstrap the first node</a></li><li><a href="#add-node">Add nodes to cluster</a></li><li><a href="#verify-replication">Verify replication</a></li></ul></li><li><a href="#section-8">Upgrade</a><ul><li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li><li><a href="#migrate-mysql-galera">Migrate from MySQL Galera Cluster to Percona XtraDB Cluster</a></li><li><a href="#upgrade-backup">Restore 8.4 backup to 9.7 cluster</a></li><li><a href="#upgrade-packages">Upgrade cluster from packages</a></li></ul></li><li><a href="#section-9">PXC security</a><ul><li><a href="#security-index">Security basics</a></li><li><a href="#secure-network">Secure the network</a></li><li><a href="#encrypt-traffic">Encrypt PXC traffic</a></li><li><a href="#apparmor">Enable AppArmor</a></li><li><a href="#selinux">Enable SELinux</a></li></ul></li><li><a href="#section-10">User's manual</a><ul><li><a href="#state-snapshot-transfer">State snapshot transfer</a></li><li><a href="#section-10-2">Solid State Transfer (SST)</a></li><li><a href="#restarting-nodes">Restart the cluster nodes</a></li><li><a href="#failover">Cluster failover</a></li><li><a href="#monitoring">Monitor the cluster</a></li><li><a href="#certification">Certification in Percona XtraDB Cluster</a></li><li><a href="#streaming-replication">Streaming replication for large transactions</a></li><li><a href="#threading-model">Percona XtraDB Cluster threading model</a></li><li><a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a></li><li><a href="#gcache-write-set-cache-encryption">GCache encryption and Write-Set cache encryption</a></li><li><a href="#performance-schema-instrumentation">Perfomance Schema instrumentation</a></li><li><a href="#data-at-rest-encryption">Data at Rest Encryption</a></li></ul></li><li><a href="#section-11">How-tos</a><ul><li><a href="#crash-recovery">Crash recovery</a></li><li><a href="#configure-cluster-rhel">Configure a cluster on Red Hat-based distributions</a></li><li><a href="#configure-cluster-ubuntu">Configure a cluster on Debian or Ubuntu</a></li><li><a href="#garbd-howto">Set up Galera arbitrator</a></li><li><a href="#singlebox">How to set up a three-node cluster on a single box</a></li><li><a href="#set-up-3nodes-ec2">How to set up a three-node cluster in EC2 environment</a></li><li><a href="#haproxy">Load balancing with HAProxy</a></li><li><a href="#load-balance-proxysql">Load balance with ProxySQL</a></li><li><a href="#proxysql-v2">ProxySQL admin utilities</a></li><li><a href="#virtual-sandbox">Set up a testing environment with ProxySQL</a></li></ul></li><li><a href="#section-12">Reference</a><ul><li><a href="#wsrep-status-index">Index of wsrep status variables</a></li><li><a href="#wsrep-system-index">Index of wsrep system variables</a></li><li><a href="#wsrep-provider-index">Index of wsrep_provider options</a></li><li><a href="#wsrep-files-index">Index of files created by PXC</a></li><li><a href="#telemetry">Telemetry on Percona XtraDB Cluster</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#copyright-and-licensing-information">Copyright and licensing information</a></li><li><a href="#trademark-policy">Trademark policy</a></li></ul></li><li><a href="#index-contents">Topic Index</a></li></ul></nav></div></section><section class="print-page" id="index" heading-number="1"><h1 id="index-percona-xtradb-cluster-97-documentation">Percona XtraDB Cluster 9.7 Documentation<a class="headerlink" href="#index-percona-xtradb-cluster-97-documentation" title="Permanent link">&para;</a></h1>
 <div class="admonition note">
 <p>This documentation is for the latest release: <a href="#release-notes-9.7.4-4">Percona XtraDB Cluster 9.7.4-4</a> release notes.</p>
 </div>
@@ -4977,6 +5018,10 @@ The default and recommended data transfer method is via Percona <a href="https:/
 <p>Maximum allowed transaction size is defined by the <a href="#wsrep-system-index-wsrep_max_ws_rows"><code>wsrep_max_ws_rows</code></a> and <a href="#wsrep-system-index-wsrep_max_ws_size"><code>wsrep_max_ws_size</code></a> variables.</p>
 <p><code>LOAD DATA INFILE</code> processing commits every 10 000 rows.
 Percona XtraDB Cluster splits large <code>LOAD DATA</code> transactions into a series of smaller transactions.</p>
+<p>Use <a href="#streaming-replication">streaming replication</a> for a transaction that exceeds these limits.</p>
+<p>Use streaming replication when a transaction causes replication lag or flow control.</p>
+<p>Galera 4 provides streaming replication.</p>
+<p>Leave the global limits unchanged.</p>
 </li>
 <li>
 <p>Transaction issuing <code>COMMIT</code> may still be aborted at that stage.</p>
@@ -10238,7 +10283,616 @@ That way errant packets don’t cause GTID to increment.</p>
 <p>Also, group packet <code>id</code> is not confused with GTID.
 Without errant packets,
 it may seem that these two counters are the same,
-but they are not related.</p></section><section class="print-page" id="threading-model" heading-number="10.7"><h1 aria-level="2" id="threading-model-percona-xtradb-cluster-threading-model">Percona XtraDB Cluster threading model<a class="headerlink" href="#threading-model-percona-xtradb-cluster-threading-model" title="Permanent link">&para;</a></h1>
+but they are not related.</p></section><section class="print-page" id="streaming-replication" heading-number="10.7"><h1 aria-level="2" id="streaming-replication-streaming-replication-for-large-transactions">Streaming replication for large transactions<a class="headerlink" href="#streaming-replication-streaming-replication-for-large-transactions" title="Permanent link">&para;</a></h1>
+<p>Streaming replication optimizes replication of large or long-running transactions in Percona XtraDB Cluster (PXC). In standard replication, the originating node executes the full transaction before <code>COMMIT</code>. The originating node replicates the complete <a href="#glossary-write-set">write-set</a> to other nodes at <code>COMMIT</code>. Standard replication works for most workloads. A very large or lengthy transaction can overwhelm standard replication.</p>
+<p>The originating node divides the transaction into smaller fragments. Galera <a href="#glossary-certification">certifies</a> and replicates each fragment while the transaction stays open. A certified fragment locks the fragment rows across the cluster. A conflicting transaction that commits first can still abort the streaming transaction. Streaming replication supports a transaction total larger than 2 GB. Each fragment must stay within the global write-set limits.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Streaming replication is available in Galera Cluster 4.0 and later. PXC uses Galera 4 (<code>libgalera_smm.so</code> in the <code>galera4</code> directory).</p>
+</div>
+<h2 aria-level="3" id="streaming-replication-prerequisites">Prerequisites<a class="headerlink" href="#streaming-replication-prerequisites" title="Permanent link">&para;</a></h2>
+<p>The following PXC concepts apply to streaming replication:</p>
+<ul>
+<li>
+<p><a href="#glossary-write-set">Write-set</a>: the replicated payload that describes row changes in a transaction or fragment.</p>
+</li>
+<li>
+<p><a href="#glossary-certification">Certification</a>: the conflict check that runs before Galera applies a write-set. See <a href="#certification">Certification in Percona XtraDB Cluster</a>.</p>
+</li>
+<li>
+<p><a href="#glossary-flow-control">Flow control</a>: the mechanism that throttles replication when a node lags. See <a href="#wsrep-status-index-flow-control-variables">Index of wsrep status variables</a>.</p>
+</li>
+<li>
+<p>Write-set cache: Galera buffers transaction data before commit. See <a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a>.</p>
+</li>
+</ul>
+<h2 aria-level="3" id="streaming-replication-when-should-you-use-streaming-replication">When should you use streaming replication?<a class="headerlink" href="#streaming-replication-when-should-you-use-streaming-replication" title="Permanent link">&para;</a></h2>
+<p>Standard replication is sufficient for most workloads. Streaming replication targets specific scenarios. Enable streaming replication at the session level for a transaction that requires fragmentation.</p>
+<h3 aria-level="4" id="streaming-replication-when-do-large-data-transactions-need-streaming-replication">When do large data transactions need streaming replication?<a class="headerlink" href="#streaming-replication-when-do-large-data-transactions-need-streaming-replication" title="Permanent link">&para;</a></h3>
+<p>A large data transaction is the primary use case. A large <code>UPDATE</code>, <code>DELETE</code>, or <code>INSERT</code> forces the originating node to hold the full transaction locally. The node sends one large write-set at commit time. A large write-set can cause the following problems:</p>
+<ul>
+<li>
+<p>Replication lag grows while the cluster transfers and applies the large write-set.</p>
+</li>
+<li>
+<p><a href="#glossary-flow-control">Flow control</a> on peer nodes. A peer node that applies a large transaction cannot commit other transactions. A busy peer node can trigger <a href="#wsrep-status-index-wsrep_flow_control_interval">flow control</a> and throttle the cluster.</p>
+</li>
+</ul>
+<p>Streaming replication sends fragments for the full transaction. Fragmentation spreads network load across the transaction. A peer node can apply other transactions between fragments. The cluster impact stays lower than one large write-set at commit.</p>
+<h3 aria-level="4" id="streaming-replication-when-do-long-running-transactions-need-streaming-replication">When do long-running transactions need streaming replication?<a class="headerlink" href="#streaming-replication-when-do-long-running-transactions-need-streaming-replication" title="Permanent link">&para;</a></h3>
+<p>A long-running transaction conflicts more often with smaller transactions that commit first. Galera aborts the long-running transaction when a conflict occurs at commit time.</p>
+<p>Streaming replication certifies the transaction in fragments. A later transaction cannot abort a certified fragment. A conflicting transaction that commits first can still abort the full streaming transaction. Galera aborts the streaming transaction with a brute-force abort. The client receives error 1213. The abort does not count as a certification failure in <code>wsrep_local_cert_failures</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Certification keys use record locks. Certification keys do not use gap locks. A streaming transaction that holds a gap lock does not block a write-set in the same gap. Another node can apply a write-set in the gap and abort the streaming transaction.</p>
+</div>
+<h3 aria-level="4" id="streaming-replication-when-do-high-contention-records-need-streaming-replication">When do high-contention records need streaming replication?<a class="headerlink" href="#streaming-replication-when-do-high-contention-records-need-streaming-replication" title="Permanent link">&para;</a></h3>
+<p>Some applications update the same row many times. Examples include counters, job queues, and lock schemes. Streaming replication can replicate a critical update before the transaction continues. The update locks the contended record on all nodes. Other transactions cannot modify the record until certification completes. A critical transaction then commits with a higher success rate.</p>
+<h2 aria-level="3" id="streaming-replication-how-does-fragment-certification-affect-rollbacks">How does fragment certification affect rollbacks?<a class="headerlink" href="#streaming-replication-how-does-fragment-certification-affect-rollbacks" title="Permanent link">&para;</a></h2>
+<p>Certified fragments and streaming transaction rollbacks operate at different levels.</p>
+<p>Galera does not abort a certified fragment after a later transaction conflicts on the fragment rows. The fragment stays applied on every node.</p>
+<p>The full streaming transaction stays open until <code>COMMIT</code>. A conflicting transaction can commit first. Galera then aborts the full streaming transaction with a brute-force abort. The client receives error 1213. Every node runs a rollback of all fragments from the aborted streaming transaction. The rollback includes fragments that already passed certification.</p>
+<p>Frequent rollbacks of a streaming transaction raise resource use on every node. Prefer a short transaction. Size each fragment to lower the conflict risk at certification.</p>
+<h2 aria-level="3" id="streaming-replication-how-do-global-write-set-limits-apply-to-fragments">How do global write-set limits apply to fragments?<a class="headerlink" href="#streaming-replication-how-do-global-write-set-limits-apply-to-fragments" title="Permanent link">&para;</a></h2>
+<p><a href="#wsrep-system-index-wsrep_max_ws_size"><code>wsrep_max_ws_size</code></a> and <a href="#wsrep-system-index-wsrep_max_ws_rows"><code>wsrep_max_ws_rows</code></a> apply to each fragment write-set. The limits do not apply to the full streaming transaction total.</p>
+<p>Galera checks each fragment at replication and at certification. Each fragment must pass <code>wsrep_max_ws_size</code> and <code>wsrep_max_ws_rows</code> on its own. A 5 GB transaction can succeed with streaming replication. Every fragment must stay under the configured limits.</p>
+<p>Leave <code>wsrep_max_ws_size</code> and <code>wsrep_max_ws_rows</code> unchanged for a large streaming transaction. Reduce the fragment size until each fragment meets the current limits. A higher global limit affects every transaction on the cluster. The change applies beyond the large job.</p>
+<p>When <code>wsrep_trx_fragment_unit</code> is <code>bytes</code>, compare the fragment threshold with <a href="#wsrep-system-index-wsrep_max_ws_size"><code>wsrep_max_ws_size</code></a>. When the unit is <code>rows</code>, compare the fragment threshold with <a href="#wsrep-system-index-wsrep_max_ws_rows"><code>wsrep_max_ws_rows</code></a>.</p>
+<h2 aria-level="3" id="streaming-replication-how-do-you-enable-streaming-replication">How do you enable streaming replication?<a class="headerlink" href="#streaming-replication-how-do-you-enable-streaming-replication" title="Permanent link">&para;</a></h2>
+<p>Enable streaming replication at the session level for a transaction that needs fragmentation. Two session variables control fragmentation:</p>
+<ul>
+<li>
+<p><a href="#wsrep-system-index-wsrep_trx_fragment_unit"><code>wsrep_trx_fragment_unit</code></a> defines the replication unit.</p>
+</li>
+<li>
+<p><a href="#wsrep-system-index-wsrep_trx_fragment_size"><code>wsrep_trx_fragment_size</code></a> defines how many units form one fragment.</p>
+</li>
+</ul>
+<p>Set both variables to enable streaming replication:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_1"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'statements'</span><span class="p">;</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">,</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that streaming replication is enabled for the session:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_2"><pre><span></span><code>Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
++--------------------------+---------------------------+
+| @@wsrep_trx_fragment_unit | @@wsrep_trx_fragment_size |
++--------------------------+---------------------------+
+| statements               | 10                        |
++--------------------------+---------------------------+
+1 row in set (0.00 sec)
+</code></pre></div>
+</details>
+<p>Galera creates, certifies, and replicates one fragment after every 10 SQL statements in the transaction.</p>
+<h3 aria-level="4" id="streaming-replication-configuration-variables">Configuration variables<a class="headerlink" href="#streaming-replication-configuration-variables" title="Permanent link">&para;</a></h3>
+<p>The following table lists the streaming replication variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable Name</th>
+<th>Default Value</th>
+<th>Scope</th>
+<th>Dynamic</th>
+<th>Valid Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wsrep_trx_fragment_unit</code></td>
+<td><code>bytes</code></td>
+<td>Global, Session</td>
+<td>Yes</td>
+<td><code>bytes</code>, <code>rows</code>, <code>statements</code></td>
+</tr>
+<tr>
+<td><code>wsrep_trx_fragment_size</code></td>
+<td><code>0</code></td>
+<td>Global, Session</td>
+<td>Yes</td>
+<td><code>0</code> to <code>2147483647</code> (<code>0</code> disables streaming replication)</td>
+</tr>
+<tr>
+<td><code>wsrep_SR_store</code></td>
+<td><code>table</code></td>
+<td>Global</td>
+<td>No</td>
+<td><code>table</code></td>
+</tr>
+</tbody>
+</table>
+<p>A value of <code>0</code> for <code>wsrep_trx_fragment_size</code> disables streaming replication.</p>
+<h3 aria-level="4" id="streaming-replication-fragment-unit-values">Fragment unit values<a class="headerlink" href="#streaming-replication-fragment-unit-values" title="Permanent link">&para;</a></h3>
+<p><code>wsrep_trx_fragment_unit</code> accepts the following values:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bytes</code></td>
+<td>Galera measures fragment size from the transaction binlog events buffer. Galera counts the internal write-set payload. Galera does not count SQL text or raw InnoDB page size.</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>Galera measures fragment size in affected rows.</td>
+</tr>
+<tr>
+<td><code>statements</code></td>
+<td>Galera measures fragment size in executed SQL statements.</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>wsrep_trx_fragment_unit</code> is <code>bytes</code>, set <code>wsrep_trx_fragment_size</code> from the write-set size. Do not set the value from the SQL statement length. A 1 MB SQL statement can produce a much larger write-set.</p>
+<h4 aria-level="5" id="streaming-replication-how-are-bytes-counted">How are bytes counted?<a class="headerlink" href="#streaming-replication-how-are-bytes-counted" title="Permanent link">&para;</a></h4>
+<p>Galera measures the transaction binlog events buffer for the current streaming transaction. The counter includes the internal write-set payload Galera builds for certification. The counter excludes SQL text length. The counter excludes result set size. The counter excludes raw InnoDB page size on disk.</p>
+<p>Galera creates a fragment when the buffer reaches <code>wsrep_trx_fragment_size</code> bytes after the previous fragment.</p>
+<h4 aria-level="5" id="streaming-replication-what-is-a-safe-byte-threshold">What is a safe byte threshold?<a class="headerlink" href="#streaming-replication-what-is-a-safe-byte-threshold" title="Permanent link">&para;</a></h4>
+<p>Use the following initial values. Tune the values from production results:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum practical size</td>
+<td><code>262144</code> (256 KB) or higher. A size under 256 KB often creates too many fragments.</td>
+</tr>
+<tr>
+<td>Common initial size</td>
+<td><code>1048576</code> (1 MB). Percona tests show that a 1 MB fragment balances cluster recovery and cost on the originating node.</td>
+</tr>
+<tr>
+<td>Upper bound</td>
+<td>Each fragment must stay under <a href="#wsrep-system-index-wsrep_max_ws_size"><code>wsrep_max_ws_size</code></a> (default 2 GB).</td>
+</tr>
+<tr>
+<td>Size signal</td>
+<td>A high <code>mysql.wsrep_streaming_log</code> row count with little row progress means the fragments are too small.</td>
+</tr>
+</tbody>
+</table>
+<p>Compare byte thresholds with <code>wsrep_max_ws_size</code>. Do not compare byte thresholds with SQL length or application payload estimates. Tune from <code>mysql.wsrep_streaming_log</code> growth and <a href="#wsrep-status-index-wsrep_replicated_bytes"><code>wsrep_replicated_bytes</code></a> rates on test jobs.</p>
+<p>Set <a href="#wsrep-system-index-wsrep_trx_fragment_size"><code>wsrep_trx_fragment_size</code></a> to <code>0</code> to disable streaming replication for the session:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_3"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that streaming replication is disabled for the session:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_4"><pre><span></span><code>Query OK, 0 rows affected (0.00 sec)
+
++---------------------------+
+| @@wsrep_trx_fragment_size |
++---------------------------+
+| 0                         |
++---------------------------+
+1 row in set (0.00 sec)
+</code></pre></div>
+</details>
+<p>Apply an optimizer <a href="#wsrep-system-index-wsrep_trx_fragment_size"><code>SET_VAR</code> hint</a> to one data manipulation language (DML) statement in a transaction. A hint helps when one statement dominates the transaction size.</p>
+<h3 aria-level="4" id="streaming-replication-how-do-set_var-hints-scope-inside-a-transaction">How do SET_VAR hints scope inside a transaction?<a class="headerlink" href="#streaming-replication-how-do-set_var-hints-scope-inside-a-transaction" title="Permanent link">&para;</a></h3>
+<p>A <code>SET_VAR</code> hint applies only to the statement that contains the hint. The hint does not change session variables for later statements in the same transaction.</p>
+<p>A session variable from <code>SET SESSION</code> applies to later statements. The session value stays until you change the session value. A <code>SET_VAR</code> hint overrides the session value only for the hinted statement.</p>
+<p>Example for one transaction:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_5"><pre><span></span><code><span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_trx_fragment_size = 500) */</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t2</span><span class="p">;</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t3</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+<p>The first <code>INSERT</code> uses a fragment size of 500 units. The second <code>INSERT</code> uses the session value of 10.</p>
+<p>Verify the session value after the hinted statement:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_6"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that the session value is unchanged:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_7"><pre><span></span><code>+---------------------------+
+| @@wsrep_trx_fragment_size |
++---------------------------+
+| 10                        |
++---------------------------+
+1 row in set (0.00 sec)
+</code></pre></div>
+</details>
+<p>Apply a hint on each statement in one transaction. The <a href="#wsrep-system-index-wsrep_trx_fragment_size">wsrep-system-index example</a> uses <code>SET_VAR(wsrep_trx_fragment_size = 100)</code> on separate <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> statements. Each statement gets a separate fragment threshold. Other statements in the transaction keep the session default.</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_8"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="cm">/*+ SET_VAR(wsrep_trx_fragment_size = 100) */</span><span class="w"> </span><span class="n">work_orders</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'active'</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that the optimizer hint applied the fragment size for the statement:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_9"><pre><span></span><code>Query OK, 150 rows affected (2.34 sec)
+Rows matched: 150  Changed: 150  Warnings: 0
+</code></pre></div>
+</details>
+<h2 aria-level="3" id="streaming-replication-how-do-you-monitor-active-streaming-replication">How do you monitor active streaming replication?<a class="headerlink" href="#streaming-replication-how-do-you-monitor-active-streaming-replication" title="Permanent link">&para;</a></h2>
+<p>Galera does not expose a <code>wsrep_streaming_*</code> status variable. Galera does not expose a cumulative fragment counter. Use <code>mysql.wsrep_streaming_log</code> to view fragments on an active transaction. Use <code>wsrep_*</code> status variables for cluster pressure on a streaming job.</p>
+<h3 aria-level="4" id="streaming-replication-which-wsrep-status-variables-should-you-watch">Which wsrep status variables should you watch?<a class="headerlink" href="#streaming-replication-which-wsrep-status-variables-should-you-watch" title="Permanent link">&para;</a></h3>
+<p>The following table lists variables for dashboards and alerts on a streaming replication workload:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+<th>Alert when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mysql.wsrep_streaming_log</code> row count</td>
+<td>Active certified fragments on this node (query with <code>SELECT COUNT(*)</code>)</td>
+<td>Count stays greater than zero outside a known maintenance window</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_local_recv_queue"><code>wsrep_local_recv_queue</code></a></td>
+<td>Applier backlog on the local node</td>
+<td>Sustained high values on a streaming job</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_local_recv_queue_avg"><code>wsrep_local_recv_queue_avg</code></a></td>
+<td>Smoothed applier backlog</td>
+<td>Sustained increase over the baseline</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_flow_control_sent"><code>wsrep_flow_control_sent</code></a></td>
+<td>Flow control pauses sent by this node</td>
+<td>Rate spikes on a large streaming job</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_flow_control_recv"><code>wsrep_flow_control_recv</code></a></td>
+<td>Flow control pauses received by this node</td>
+<td>Rate spikes on a large streaming job</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_flow_control_paused"><code>wsrep_flow_control_paused</code></a></td>
+<td>Time spent paused by flow control</td>
+<td>Sustained growth greater than zero</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_replicated"><code>wsrep_replicated</code></a></td>
+<td>Write-sets this node sent to the cluster, and fragment write-sets</td>
+<td>Unusual rate increase on the originating node</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_received"><code>wsrep_received</code></a></td>
+<td>Write-sets this node received, and fragment write-sets</td>
+<td>Unusual rate increase on a peer node</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_replicated_bytes"><code>wsrep_replicated_bytes</code></a></td>
+<td>Bytes this node sent in write-sets</td>
+<td>Sudden sustained increase on a streaming job</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_received_bytes"><code>wsrep_received_bytes</code></a></td>
+<td>Bytes this node received in write-sets</td>
+<td>Sudden sustained increase on a streaming job</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_local_cert_failures"><code>wsrep_local_cert_failures</code></a></td>
+<td>Certification failures and streaming aborts</td>
+<td>Any sustained increase</td>
+</tr>
+<tr>
+<td><a href="#wsrep-status-index-wsrep_local_bf_aborts"><code>wsrep_local_bf_aborts</code></a></td>
+<td>Local transactions aborted by a replicated transaction on the same rows</td>
+<td>Increase on a hot-row streaming job</td>
+</tr>
+</tbody>
+</table>
+<p>Galera counts each certified fragment as a separate write-set in <code>wsrep_replicated</code> and <code>wsrep_received</code>. A large streaming transaction increases <code>wsrep_replicated</code> and <code>wsrep_received</code> as each fragment certifies. The increase is not limited to the final <code>COMMIT</code>.</p>
+<p>Query the variables on every node:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_10"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="k">GLOBAL</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Variable_name</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span>
+<span class="w">  </span><span class="s1">'wsrep_local_recv_queue'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_local_recv_queue_avg'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_flow_control_sent'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_flow_control_recv'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_flow_control_paused'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_replicated'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_received'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_replicated_bytes'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_received_bytes'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_local_cert_failures'</span><span class="p">,</span>
+<span class="w">  </span><span class="s1">'wsrep_local_bf_aborts'</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>Combine the status query with <code>mysql.wsrep_streaming_log</code> on each node. See <a href="#monitoring">Monitor the cluster</a> for general PXC alert guidance.</p>
+<h3 aria-level="4" id="streaming-replication-check-active-fragments-in-mysqlwsrep_streaming_log">Check active fragments in mysql.wsrep_streaming_log<a class="headerlink" href="#streaming-replication-check-active-fragments-in-mysqlwsrep_streaming_log" title="Permanent link">&para;</a></h3>
+<p>Each row in <code>mysql.wsrep_streaming_log</code> represents one certified fragment from an open streaming transaction. Query metadata columns only. The <code>frag</code> column contains full binary log events. The column can exceed <a href="https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_max_allowed_packet"><code>max_allowed_packet</code></a>.</p>
+<p>Count active fragments on a node:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_11"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">active_fragments</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="n">wsrep_streaming_log</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output shows no active streaming transactions:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_12"><pre><span></span><code>+------------------+
+| active_fragments |
++------------------+
+|                0 |
++------------------+
+1 row in set (0.00 sec)
+</code></pre></div>
+</details>
+<p>List active streaming transactions on a large job:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_13"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">node_uuid</span><span class="p">,</span><span class="w"> </span><span class="n">trx_id</span><span class="p">,</span><span class="w"> </span><span class="n">seqno</span><span class="p">,</span><span class="w"> </span><span class="n">flags</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="n">wsrep_streaming_log</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output shows the latest certified fragment (<code>seqno = 4</code>) for one open transaction:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_14"><pre><span></span><code>+--------------------------------------+--------+-------+-------+
+| node_uuid                            | trx_id | seqno | flags |
++--------------------------------------+--------+-------+-------+
+| a006244a-7ed8-11e9-bf00-867215999c7c |     26 |     4 |     1 |
++--------------------------------------+--------+-------+-------+
+1 row in set (0.00 sec)
+</code></pre></div>
+</details>
+<p>The <code>seqno</code> value increases as Galera certifies more fragments for the same <code>trx_id</code>. The <code>node_uuid</code> column identifies the originating node for the streaming transaction.</p>
+<h3 aria-level="4" id="streaming-replication-check-related-cluster-status-variables">Check related cluster status variables<a class="headerlink" href="#streaming-replication-check-related-cluster-status-variables" title="Permanent link">&para;</a></h3>
+<p>The variables in the monitoring table cover cluster pressure on a streaming job. Query all wsrep status variables for wider context:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_15"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="k">GLOBAL</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'wsrep_%'</span><span class="p">;</span>
+</code></pre></div>
+<p>For wider cluster monitoring guidance, see <a href="#monitoring">Monitor the cluster</a>.</p>
+<h2 aria-level="3" id="streaming-replication-what-does-wsrep_sr_store-control">What does wsrep_SR_store control?<a class="headerlink" href="#streaming-replication-what-does-wsrep_sr_store-control" title="Permanent link">&para;</a></h2>
+<p><a href="#wsrep-system-index-wsrep_sr_store"><code>wsrep_SR_store</code></a> defines where Galera stores streaming replication fragments. The variable is global. You cannot change the variable at runtime. Change the value only at server startup.</p>
+<h3 aria-level="4" id="streaming-replication-when-wsrep_sr_store-is-table">When wsrep_SR_store is table<a class="headerlink" href="#streaming-replication-when-wsrep_sr_store-is-table" title="Permanent link">&para;</a></h3>
+<p>The default value is <code>table</code>. Galera writes each fragment to <code>mysql.wsrep_streaming_log</code> on every node. The table stores a partial streaming transaction on disk.</p>
+<p>Disk writes add overhead for an active streaming transaction. The disk writes support crash recovery. After a node crash, Galera can use the log to recover an open streaming transaction. Galera can also run a rollback of an open streaming transaction from the log.</p>
+<h3 aria-level="4" id="streaming-replication-when-wsrep_sr_store-is-none">When wsrep_SR_store is none<a class="headerlink" href="#streaming-replication-when-wsrep_sr_store-is-none" title="Permanent link">&para;</a></h3>
+<p>Do not set <code>wsrep_SR_store</code> to <code>none</code>. In Percona XtraDB Cluster 9.7.4, the server does not start with this value. The error log shows <code>Unsupported wsrep SR store type: 0</code>.</p>
+<p>Keep the default <code>table</code> value on every node.</p>
+<h3 aria-level="4" id="streaming-replication-what-is-the-lifecycle-of-mysqlwsrep_streaming_log">What is the lifecycle of mysql.wsrep_streaming_log?<a class="headerlink" href="#streaming-replication-what-is-the-lifecycle-of-mysqlwsrep_streaming_log" title="Permanent link">&para;</a></h3>
+<p>Galera manages <code>mysql.wsrep_streaming_log</code>. Do not run <code>DELETE</code> on the table. Do not run <code>TRUNCATE</code> on the table.</p>
+<p>The table holds rows only while a streaming transaction stays open. The transaction must have certified fragments. Each row stores metadata for one fragment. When <code>wsrep_SR_store</code> is <code>table</code>, the <code>frag</code> column stores the fragment payload.</p>
+<p>Galera removes fragment rows from every node after the transaction ends:</p>
+<ul>
+<li>
+<p><code>COMMIT</code>: Galera removes all fragment rows after the final fragment certifies.</p>
+</li>
+<li>
+<p><code>ROLLBACK</code>: Galera removes fragment rows. Galera runs a rollback of applied fragment data on every node.</p>
+</li>
+</ul>
+<p>The table is empty when no streaming transaction is active on the cluster. A <code>COUNT(*)</code> greater than zero in an idle period shows an open streaming transaction on the cluster.</p>
+<p>An abandoned client session can leave fragment rows until the server ends the transaction. The server runs a rollback when the client disconnects. The server also runs a rollback when <a href="https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_wait_timeout"><code>wait_timeout</code></a> closes the idle connection. The server also runs a rollback when <a href="https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_interactive_timeout"><code>interactive_timeout</code></a> closes the idle connection. Fragment rows and <code>frag</code> data stay on disk until the rollback completes.</p>
+<p>A long-running streaming transaction with an open connection can grow <code>mysql.wsrep_streaming_log</code> on every node. Monitor fragment counts on a large job. Size fragments to balance replication progress and log-table growth.</p>
+<h3 aria-level="4" id="streaming-replication-how-do-you-force-kill-a-runaway-streaming-transaction">How do you force-kill a runaway streaming transaction?<a class="headerlink" href="#streaming-replication-how-do-you-force-kill-a-runaway-streaming-transaction" title="Permanent link">&para;</a></h3>
+<p>Do not delete rows from <code>mysql.wsrep_streaming_log</code>. End the open transaction on the originating node. A connection-level <code>KILL</code> runs a rollback of the streaming transaction through Galera on every node. The <code>KILL</code> does not cause a cluster split-brain event. A network partition and quorum loss cause split-brain. Termination of one client session does not cause split-brain.</p>
+<p class="power-number">Use the following steps when log-table growth puts disk space at risk:</p>
+<ol>
+<li>
+<p>Confirm active streaming fragments on each node:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_16"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">active_fragments</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="n">wsrep_streaming_log</span><span class="p">;</span>
+</code></pre></div>
+</li>
+<li>
+<p>Identify the originating node and session. Query fragment metadata to find the originating node:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_17"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">node_uuid</span><span class="p">,</span><span class="w"> </span><span class="n">trx_id</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="n">wsrep_streaming_log</span><span class="p">;</span>
+</code></pre></div>
+<p>The <code>node_uuid</code> value identifies the cluster node where the streaming transaction started. Query <a href="https://mariadb.com/docs/galera-cluster/reference/galera-cluster-system-tables"><code>mysql.wsrep_cluster_members</code></a> on any node to map the UUID to a host name or address. Run <code>SHOW FULL PROCESSLIST</code> on the originating node:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_18"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="k">FULL</span><span class="w"> </span><span class="n">PROCESSLIST</span><span class="p">;</span>
+</code></pre></div>
+<p>Look for a long DML statement or an open transaction in the <code>State</code> column. Note the connection <code>Id</code>. The streaming log does not expose the connection <code>Id</code>.</p>
+</li>
+<li>
+<p>End the connection on the node where the session runs:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_19"><pre><span></span><code><span class="n">KILL</span><span class="w"> </span><span class="o">&lt;</span><span class="n">connection_id</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Replace <code>&lt;connection_id&gt;</code> with the <code>Id</code> from <code>SHOW FULL PROCESSLIST</code>. <code>KILL</code> is shorthand for <code>KILL CONNECTION</code>.</p>
+</li>
+<li>
+<p>Allow the Galera rollback to finish on all nodes. Rollback duration depends on the number of certified fragments.</p>
+</li>
+<li>
+<p>Verify cleanup on every node:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_20"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">active_fragments</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="n">wsrep_streaming_log</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that no fragments remain:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_21"><pre><span></span><code>+------------------+
+| active_fragments |
++------------------+
+|                0 |
++------------------+
+1 row in set (0.00 sec)
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Confirm cluster health:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_22"><pre><span></span><code><span class="k">SHOW</span><span class="w"> </span><span class="k">GLOBAL</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'wsrep_cluster_status'</span><span class="p">;</span>
+<span class="k">SHOW</span><span class="w"> </span><span class="k">GLOBAL</span><span class="w"> </span><span class="n">STATUS</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'wsrep_local_state_comment'</span><span class="p">;</span>
+</code></pre></div>
+<p>Expect <code>Primary</code> cluster status and <code>Synced</code> local state on a healthy node.</p>
+</li>
+</ol>
+<p><code>KILL QUERY &lt;connection_id&gt;</code> ends only the current statement. Use <code>KILL CONNECTION</code> when the session is idle in an open transaction.</p>
+<p>Do not rely on <a href="https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_wait_timeout"><code>wait_timeout</code></a> or <a href="https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html#sysvar_interactive_timeout"><code>interactive_timeout</code></a> when disk use is critical. A forced disconnect starts a rollback and log cleanup on every node.</p>
+<h2 aria-level="3" id="streaming-replication-do-tables-need-a-primary-key-for-streaming-replication">Do tables need a primary key for streaming replication?<a class="headerlink" href="#streaming-replication-do-tables-need-a-primary-key-for-streaming-replication" title="Permanent link">&para;</a></h2>
+<p>Streaming replication uses the same <a href="#glossary-certification">certification</a> and write-set path as standard Galera replication. A table in a streaming transaction must have a primary key.</p>
+<p>Galera uses primary key values to identify rows for certification. Galera uses primary key values for a cluster-wide lock. Galera cannot order individual rows across nodes without a primary key. Galera cannot lock individual rows for fragment certification without a primary key.</p>
+<p>Under <a href="#strict-mode-primary-key-requirement"><code>pxc_strict_mode=ENFORCING</code></a>, PXC denies <code>DELETE</code> and other undesirable writes on a table without an explicit primary key. Streaming replication does not relax the primary key check. A streaming <code>DELETE</code> on a table without a primary key fails when strict mode is <code>ENFORCING</code>.</p>
+<p>Define a primary key on every table in the cluster. See <a href="#limitation">Percona XtraDB Cluster limitations</a> and <a href="#strict-mode-primary-key-requirement">Primary key requirement</a>.</p>
+<h2 aria-level="3" id="streaming-replication-how-does-streaming-replication-interact-with-pxc_strict_mode">How does streaming replication interact with pxc_strict_mode?<a class="headerlink" href="#streaming-replication-how-does-streaming-replication-interact-with-pxc_strict_mode" title="Permanent link">&para;</a></h2>
+<p>Streaming replication does not require a dedicated <a href="#wsrep-system-index-pxc_strict_mode"><code>pxc_strict_mode</code></a> value. The default value <code>ENFORCING</code> is supported. Keep the default value <code>ENFORCING</code>.</p>
+<p>Streaming replication is a supported Galera 4 feature. <a href="#strict-mode">PXC Strict Mode</a> does not treat streaming replication as a tech preview feature.</p>
+<p>A strict mode check still applies in a streaming transaction. Strict mode blocks the same operations in a streaming transaction and in a standard transaction. Examples include an unsupported storage engine. Examples include a plugin that strict mode blocks. See <a href="#strict-mode-validations">PXC Strict Mode validations</a>.</p>
+<p>Keep <code>pxc_strict_mode=ENFORCING</code> on all cluster nodes. Streaming replication does not bypass strict mode checks on peer nodes.</p>
+<h2 aria-level="3" id="streaming-replication-how-does-streaming-replication-affect-binary-logging-and-async-replicas">How does streaming replication affect binary logging and async replicas?<a class="headerlink" href="#streaming-replication-how-does-streaming-replication-affect-binary-logging-and-async-replicas" title="Permanent link">&para;</a></h2>
+<p>Streaming replication affects Galera cluster nodes and downstream async replicas in different ways.</p>
+<h3 aria-level="4" id="streaming-replication-galera-cluster-replication-between-pxc-nodes">Galera cluster replication (between PXC nodes)<a class="headerlink" href="#streaming-replication-galera-cluster-replication-between-pxc-nodes" title="Permanent link">&para;</a></h3>
+<p>Galera replicates certified fragments to every cluster node while the transaction stays open. Fragments travel through the Galera write-set path. Fragments do not appear in the MySQL binary log while the transaction stays open. Galera stores partial fragment data in <code>mysql.wsrep_streaming_log</code> when <a href="#wsrep-system-index-wsrep_sr_store"><code>wsrep_SR_store</code></a> is <code>table</code>.</p>
+<p>Other cluster nodes apply certified fragments before the final <code>COMMIT</code>. Applied fragments hold cluster-wide row locks. The fragments stay part of an open transaction on every peer node. Under a normal isolation level, other sessions cannot read the uncommitted fragment data. A session that modifies the affected rows waits on the fragment locks. The wait ends when the originating session runs <code>COMMIT</code> or <code>ROLLBACK</code>. Only the full transaction boundary is atomic for the application.</p>
+<h3 aria-level="4" id="streaming-replication-binary-log-on-the-originating-pxc-node">Binary log on the originating PXC node<a class="headerlink" href="#streaming-replication-binary-log-on-the-originating-pxc-node" title="Permanent link">&para;</a></h3>
+<p>The MySQL binary log records the client transaction when the originating session issues <code>COMMIT</code>. Galera does not write streaming fragments to <code>log_bin</code> as separate binlog events while the transaction stays open.</p>
+<p>A streaming transaction produces one binlog transaction entry at commit time on the client node. The binlog event size matches the full committed change set. The binlog event size does not match individual fragment sizes.</p>
+<p>Galera builds row-format write-sets in the server. Set <code>binlog_format=ROW</code> on a node that serves as an async replication source. Set <code>binlog_format=ROW</code> on a node that requires row-based binary logging.</p>
+<h3 aria-level="4" id="streaming-replication-downstream-asynchronous-mysql-replicas">Downstream asynchronous MySQL replicas<a class="headerlink" href="#streaming-replication-downstream-asynchronous-mysql-replicas" title="Permanent link">&para;</a></h3>
+<p>A downstream async replica does not receive streaming fragments before commit. The replica SQL thread applies the transaction when the source node commits. The source node writes the binlog event at commit.</p>
+<p>A large streaming transaction can still cause a sudden downstream replication lag spike at commit time. The async replica receives one large binlog transaction. PXC nodes apply fragments in steps while the transaction stays open.</p>
+<p>Configure the PXC source node for async replication as described in <a href="#faq-does-percona-xtradb-cluster-work-with-regular-mysql-replication">Does Percona XtraDB Cluster work with regular MySQL replication?</a>:</p>
+<ul>
+<li>
+<p>Set a non-zero <code>server_id</code> on the source node. The value must differ from the <code>server_id</code> of every async replica.</p>
+</li>
+<li>
+<p>Enable <code>log_bin</code> on the node that acts as the replication source. The source node writes local client changes to the binary log at commit time.</p>
+</li>
+<li>
+<p>Keep <a href="https://dev.mysql.com/doc/refman/9.7/en/replication-options-replica.html#sysvar_log_replica_updates"><code>log_replica_updates</code></a> enabled when the source node must relay writes from other PXC nodes. The default value is <code>ON</code>. <code>log_slave_updates</code> is the deprecated name for <code>log_replica_updates</code>. Galera delivers the relayed writes to the source node. With <code>log_replica_updates</code> set to <code>OFF</code>, only local writes appear in the source binary log.</p>
+</li>
+</ul>
+<p>Streaming replication reduces lag and flow control between PXC nodes while the transaction stays open. Streaming replication does not spread downstream async apply load across the transaction. Plan async replica capacity for the peak binlog volume at commit time.</p>
+<h2 aria-level="3" id="streaming-replication-how-do-you-manage-a-hot-record">How do you manage a hot record?<a class="headerlink" href="#streaming-replication-how-do-you-manage-a-hot-record" title="Permanent link">&para;</a></h2>
+<p>A work-order queue must assign each user a unique queue position. Streaming replication can protect the critical update that increments the queue position.</p>
+<h3 aria-level="4" id="streaming-replication-why-not-use-select-for-update">Why not use SELECT &hellip; FOR UPDATE?<a class="headerlink" href="#streaming-replication-why-not-use-select-for-update" title="Permanent link">&para;</a></h3>
+<p><code>SELECT ... FOR UPDATE</code> locks rows on the local node only. Galera uses optimistic replication by default. Other nodes do not see the local locks until the transaction commits. Other nodes do not see the local locks until the write-set replicates. A concurrent transaction on another node can modify the same row and win certification first.</p>
+<p>Streaming replication certifies and applies the critical fragment on all nodes before the transaction continues. The fragment creates cluster-wide locks for the rows in the fragment. Other nodes block a change to the locked rows at certification. The queue update reaches every node before other work in the same transaction runs.</p>
+<p><code>SELECT ... FOR UPDATE</code> still helps local read consistency on one node. Streaming replication addresses cluster-wide order under the Galera certification model.</p>
+<p class="power-number">Configure streaming replication for the queue update with the following steps:</p>
+<ol>
+<li>
+<p>Begin the transaction:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_23"><pre><span></span><code><span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that the transaction has started:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_24"><pre><span></span><code>Query OK, 0 rows affected (0.00 sec)
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Read the work-order row that you are about to update:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_25"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">queue_position</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">work_orders</span>
+<span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output shows the current queue position:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_26"><pre><span></span><code>+------+----------------+
+| id   | queue_position |
++------+----------------+
+| 1001 |              5 |
++------+----------------+
+1 row in set (0.00 sec)
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Enable streaming replication for the next statement:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_27"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'statements'</span><span class="p">;</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that streaming replication is enabled for the next statement:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_28"><pre><span></span><code>Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Run the critical update. Galera fragments and replicates the statement before the next statement:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_29"><pre><span></span><code><span class="k">UPDATE</span><span class="w"> </span><span class="n">work_orders</span>
+<span class="w">   </span><span class="k">SET</span><span class="w"> </span><span class="n">queue_position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queue_position</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that the queue position was updated:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_30"><pre><span></span><code>Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Disable streaming replication for the rest of the transaction:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_31"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that streaming replication is disabled:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_32"><pre><span></span><code>Query OK, 0 rows affected (0.00 sec)
+</code></pre></div>
+</details>
+</li>
+<li>
+<p>Run any remaining statements for the work order. Streaming replication is now off, so Galera replicates these statements at commit, as the transaction normally does. </p>
+</li>
+<li>
+<p>Commit the transaction as soon as the remaining work is done. The fragments replicated in step 4 keep the hot record protected until the transaction ends, so a long-running transaction blocks other writers:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_33"><pre><span></span><code><span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+<p>The following output confirms that the transaction committed:</p>
+<details class="example">
+<summary>Expected output</summary>
+<div class="language-text no-copy highlight" id="streaming-replication-__highlight_34"><pre><span></span><code>Query OK, 0 rows affected (0.01 sec)
+</code></pre></div>
+</details>
+</li>
+</ol>
+<p>The <code>queue_position</code> update replicates and certifies on the cluster before the transaction continues. A race on queue assignment is less likely.</p>
+<h2 aria-level="3" id="streaming-replication-what-happens-when-the-initiating-node-crashes-mid-transaction">What happens when the initiating node crashes mid-transaction?<a class="headerlink" href="#streaming-replication-what-happens-when-the-initiating-node-crashes-mid-transaction" title="Permanent link">&para;</a></h2>
+<p>A streaming transaction stays incomplete until the originating session issues <code>COMMIT</code>. Certified fragments on a node that remains in the cluster are not committed application data. The fragments stay uncommitted until the full transaction completes.</p>
+<h3 aria-level="4" id="streaming-replication-when-the-originating-node-fails">When the originating node fails<a class="headerlink" href="#streaming-replication-when-the-originating-node-fails" title="Permanent link">&para;</a></h3>
+<p>The open transaction is lost when the originating node crashes. The open transaction is lost when the cluster evicts the originating node. A node that remains in the cluster keeps the certified fragments. The node keeps fragments that the node already applied.</p>
+<p>Galera treats the incomplete streaming transaction as aborted. The rollbacker thread runs a rollback of applied fragment data on every other node. Galera also removes the related rows from <code>mysql.wsrep_streaming_log</code> on the other nodes. Other nodes do not keep partial streaming changes as committed data.</p>
+<p>Galera has no separate administrator timeout for an orphaned streaming fragment on a healthy node. Cleanup runs in the Galera abort process when the originating node leaves the cluster. Cleanup also runs when the transaction fails.</p>
+<h3 aria-level="4" id="streaming-replication-when-the-crashed-node-rejoins">When the crashed node rejoins<a class="headerlink" href="#streaming-replication-when-the-crashed-node-rejoins" title="Permanent link">&para;</a></h3>
+<p>The node that returns was behind the cluster state at the failure. The node usually receives an <a href="#glossary-ist">IST</a> or <a href="#glossary-sst">SST</a> from a donor. See <a href="#crash-recovery">Crash recovery</a>.</p>
+<p>When <code>wsrep_SR_store</code> is <code>table</code>, Galera can use <code>mysql.wsrep_streaming_log</code> on the restarted node. Galera can recover the partial streaming state of the restarted node after a crash. Galera can run a rollback of the partial streaming state after a crash.</p>
+<h3 aria-level="4" id="streaming-replication-when-the-entire-cluster-stops-during-streaming">When the entire cluster stops during streaming<a class="headerlink" href="#streaming-replication-when-the-entire-cluster-stops-during-streaming" title="Permanent link">&para;</a></h3>
+<p>A power loss or a full cluster outage can leave a node with <code>seqno: -1</code> in <code>grastate.dat</code>. Follow <a href="#crash-recovery">Crash recovery</a> to identify the most advanced node and bootstrap the cluster. Galera resolves streaming log rows from an incomplete transaction at startup. Galera resolves the rows in transaction recovery on each node.</p>
+<h2 aria-level="3" id="streaming-replication-what-are-the-limitations">What are the limitations?<a class="headerlink" href="#streaming-replication-what-are-the-limitations" title="Permanent link">&para;</a></h2>
+<p>Review the following limitations before you enable streaming replication.</p>
+<h3 aria-level="4" id="streaming-replication-what-is-the-performance-overhead">What is the performance overhead?<a class="headerlink" href="#streaming-replication-what-is-the-performance-overhead" title="Permanent link">&para;</a></h3>
+<p>Galera records write-sets in <code>mysql.wsrep_streaming_log</code> on every node when streaming replication is enabled. The log provides crash recovery for a partial transaction. Log writes add overhead. Use streaming replication only when a transaction requires fragmentation.</p>
+<h3 aria-level="4" id="streaming-replication-what-is-the-rollback-cost">What is the rollback cost?<a class="headerlink" href="#streaming-replication-what-is-the-rollback-cost" title="Permanent link">&para;</a></h3>
+<p>Galera runs a rollback of every certified fragment on all nodes when a streaming transaction aborts after partial certification. A failure in any fragment aborts the full streaming transaction. Frequent rollbacks of a streaming transaction raise resource use on every node.</p>
+<p>Prefer a short transaction in the application. For a large transaction, use streaming replication and size the fragments to meet the current limits. Leave <a href="#wsrep-system-index-wsrep_max_ws_size"><code>wsrep_max_ws_size</code></a> and <a href="#wsrep-system-index-wsrep_max_ws_rows"><code>wsrep_max_ws_rows</code></a> unchanged.</p>
+<h3 aria-level="4" id="streaming-replication-what-happens-with-savepoints-inside-a-streaming-transaction">What happens with SAVEPOINTs inside a streaming transaction?<a class="headerlink" href="#streaming-replication-what-happens-with-savepoints-inside-a-streaming-transaction" title="Permanent link">&para;</a></h3>
+<p>Avoid <code>SAVEPOINT</code>, <code>ROLLBACK TO SAVEPOINT</code>, and <code>RELEASE SAVEPOINT</code> in a streaming transaction. Galera replicates fragments before the transaction commits. A savepoint rollback must stay consistent with the fragments that peer nodes already certified.</p>
+<p>In Percona XtraDB Cluster 9.7, <code>ROLLBACK TO SAVEPOINT</code> undoes only the statements that ran after the savepoint. The transaction continues. The statements before the savepoint commit with the transaction.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A savepoint rollback does not abort the streaming transaction. The <code>mysql.wsrep_streaming_log</code> table keeps its rows until the transaction ends with <code>COMMIT</code> or <code>ROLLBACK</code>.</p>
+</div>
+<h4 aria-level="5" id="streaming-replication-explicit-savepoints">Explicit savepoints<a class="headerlink" href="#streaming-replication-explicit-savepoints" title="Permanent link">&para;</a></h4>
+<p>The following transaction streams one fragment after each statement. The transaction rolls back to a savepoint, and then commits:</p>
+<div class="language-sql highlight" id="streaming-replication-__highlight_35"><pre><span></span><code><span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'statements'</span><span class="p">;</span>
+<span class="k">SET</span><span class="w"> </span><span class="k">SESSION</span><span class="w"> </span><span class="n">wsrep_trx_fragment_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">sp1</span><span class="p">;</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+<span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">sp1</span><span class="p">;</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+</code></pre></div>
+<p>After <code>COMMIT</code>, every node holds the rows with the values <code>1</code> and <code>2</code>. No node holds the row with the value <code>3</code>. The streaming log is empty on every node.</p>
+<p>Between <code>ROLLBACK TO SAVEPOINT</code> and <code>COMMIT</code>, the streaming log on a peer node can hold one more row than the log on the originating node. Do not use the row count to decide whether the savepoint rollback succeeded.</p>
+<h4 aria-level="5" id="streaming-replication-implicit-statement-rollbacks">Implicit statement rollbacks<a class="headerlink" href="#streaming-replication-implicit-statement-rollbacks" title="Permanent link">&para;</a></h4>
+<p>An implicit statement rollback occurs when one statement fails in an open transaction. MySQL reverses the failed statement on the local node. Examples include a duplicate-key error. Examples include a constraint violation on a multi-row <code>INSERT</code>.</p>
+<p>After the failed statement replicates one or more fragments, Galera cannot reverse only the failed statement on peer nodes. Galera aborts the full streaming transaction. Galera runs a rollback of all certified fragments on every node.</p>
+<p>The client receives error 1213 (<code>ER_LOCK_DEADLOCK</code>) instead of the original error, such as a duplicate-key error. After the abort, the streaming log is empty on every node.</p>
+<h4 aria-level="5" id="streaming-replication-application-guidance">Application guidance<a class="headerlink" href="#streaming-replication-application-guidance" title="Permanent link">&para;</a></h4>
+<p>Prefer plain <code>BEGIN</code>, <code>COMMIT</code>, and <code>ROLLBACK</code> boundaries for a streaming transaction. Split complex logic into separate transactions. Do not use a nested savepoint. For general cluster limits on transaction types, see <a href="#limitation">Percona XtraDB Cluster limitations</a>.</p></section><section class="print-page" id="threading-model" heading-number="10.8"><h1 aria-level="2" id="threading-model-percona-xtradb-cluster-threading-model">Percona XtraDB Cluster threading model<a class="headerlink" href="#threading-model-percona-xtradb-cluster-threading-model" title="Permanent link">&para;</a></h1>
 <p>Percona XtraDB Cluster creates a set of threads to service its operations,
 which are not related to existing MySQL threads.
 There are three main groups of threads:</p>
@@ -10323,7 +10977,7 @@ SST creates threads for donor and joiner
 IST creates receiver and async sender threads,
 PageStore creates a background thread for removing the files that were created.</p>
 <p>If the checksum is enabled and the replicated write-set is big enough,
-the checksum is done as part of a separate thread.</p></section><section class="print-page" id="gcache-record-set-cache-difference" heading-number="10.8"><h1 aria-level="2" id="gcache-record-set-cache-difference-understand-gcache-and-record-set-cache">Understand GCache and Record-Set cache<a class="headerlink" href="#gcache-record-set-cache-difference-understand-gcache-and-record-set-cache" title="Permanent link">&para;</a></h1>
+the checksum is done as part of a separate thread.</p></section><section class="print-page" id="gcache-record-set-cache-difference" heading-number="10.9"><h1 aria-level="2" id="gcache-record-set-cache-difference-understand-gcache-and-record-set-cache">Understand GCache and Record-Set cache<a class="headerlink" href="#gcache-record-set-cache-difference-understand-gcache-and-record-set-cache" title="Permanent link">&para;</a></h1>
 <p>In Percona XtraDB Cluster, there is a concept of GCache and Record-Set cache
 (which can also be called transaction write-set cache).
 The use of these two caches is often confusing
@@ -10344,8 +10998,7 @@ then the storage is switched from Heap to Page
 <p>All these limits are non-configurable,
 but having a memory-page size greater than 4MB per transaction
 can cause things to stall due to memory pressure,
-so this limit is reasonable. This is another
-limitation to address when Galera supports large transaction.</p>
+so this limit is reasonable. Use <a href="#streaming-replication">streaming replication</a> for a large or lengthy transaction that exceeds these caches.</p>
 <p>The same long-running transaction will also generate binlog data
 that also appends to out-write-set on commit (<code>HeapStore-&gt;FileStore</code>).
 This data can be significant,
@@ -10384,7 +11037,7 @@ similar to the following:</p>
 -rw------- 1 xxx xxx 67108864 Apr 11 12:26 0x00000707_data.000001
 -rw------- 1 xxx xxx 67108864 Apr 11 12:26 0x00000707_data.000002
 -rw------- 1 xxx xxx 67108864 Apr 11 12:26 0x00000707_keys.000000
-</code></pre></div></section><section class="print-page" id="gcache-write-set-cache-encryption" heading-number="10.9"><h1 aria-level="2" id="gcache-write-set-cache-encryption-gcache-encryption-and-write-set-cache-encryption">GCache encryption and Write-Set cache encryption<a class="headerlink" href="#gcache-write-set-cache-encryption-gcache-encryption-and-write-set-cache-encryption" title="Permanent link">&para;</a></h1>
+</code></pre></div></section><section class="print-page" id="gcache-write-set-cache-encryption" heading-number="10.10"><h1 aria-level="2" id="gcache-write-set-cache-encryption-gcache-encryption-and-write-set-cache-encryption">GCache encryption and Write-Set cache encryption<a class="headerlink" href="#gcache-write-set-cache-encryption-gcache-encryption-and-write-set-cache-encryption" title="Permanent link">&para;</a></h1>
 <p>These features are <a href="#glossary-tech-preview">tech preview</a>. Before using these features in production, we recommend that you test restoring production from physical backups in your environment, and also use the alternative backup method for redundancy.</p>
 <h2 aria-level="3" id="gcache-write-set-cache-encryption-gcache-and-write-set-cache-encryption">GCache and Write-Set cache encryption<a class="headerlink" href="#gcache-write-set-cache-encryption-gcache-and-write-set-cache-encryption" title="Permanent link">&para;</a></h2>
 <p>Enabling this feature encrypts the Galera GCache and Write-Set cache files with a File Key.  </p>
@@ -10519,7 +11172,7 @@ All variables are read-only.</p>
 <p>Every Write-Set encrypted file has an encryption.cache, which consists of pages. Use <code>allocator.encryption_cache_size</code> to configure the size of the <code>encryption.cache</code>. </p>
 <p>Configure the page size in the cache with <a href="#gcache-write-set-cache-encryption-allocatorencryption_cache_page_size"><code>allocator.encryption_cache_page_size</code></a>. </p>
 <p>The maximum size for the encryption.cache is 512 pages. This value is a hint. If the value is larger than the maximum, the value is rounded down to 512 x gcache.encryption_cache_page_size.</p>
-<p>The minimum size for the encryption.cache is 2 pages. If the value is smaller, the value is rounded up.</p></section><section class="print-page" id="performance-schema-instrumentation" heading-number="10.10"><h1 aria-level="2" id="performance-schema-instrumentation-perfomance-schema-instrumentation">Perfomance Schema instrumentation<a class="headerlink" href="#performance-schema-instrumentation-perfomance-schema-instrumentation" title="Permanent link">&para;</a></h1>
+<p>The minimum size for the encryption.cache is 2 pages. If the value is smaller, the value is rounded up.</p></section><section class="print-page" id="performance-schema-instrumentation" heading-number="10.11"><h1 aria-level="2" id="performance-schema-instrumentation-perfomance-schema-instrumentation">Perfomance Schema instrumentation<a class="headerlink" href="#performance-schema-instrumentation-perfomance-schema-instrumentation" title="Permanent link">&para;</a></h1>
 <p>To improve monitoring <em>Percona XtraDB Cluster</em> has implemented an
 infrastructure to expose Galera instruments (mutexes, cond-variables, files,
 threads) as a part of <code>PERFORMANCE_SCHEMA</code>.</p>
@@ -10618,7 +11271,7 @@ information.</p>
 +-----------+--------------------------------------+--------+-------------+---------+
 3 rows in set (0.00 sec)
 </code></pre></div>
-</details></section><section class="print-page" id="data-at-rest-encryption" heading-number="10.11"><h1 aria-level="2" id="data-at-rest-encryption-data-at-rest-encryption">Data at Rest Encryption<a class="headerlink" href="#data-at-rest-encryption-data-at-rest-encryption" title="Permanent link">&para;</a></h1>
+</details></section><section class="print-page" id="data-at-rest-encryption" heading-number="10.12"><h1 aria-level="2" id="data-at-rest-encryption-data-at-rest-encryption">Data at Rest Encryption<a class="headerlink" href="#data-at-rest-encryption-data-at-rest-encryption" title="Permanent link">&para;</a></h1>
 <h2 aria-level="3" id="data-at-rest-encryption-introduction">Introduction<a class="headerlink" href="#data-at-rest-encryption-introduction" title="Permanent link">&para;</a></h2>
 <p>Data at rest encryption refers to encrypting data stored on a disk on a server. If an unauthorized user accesses the data files from the file system, encryption ensures the user cannot read the file contents. Percona Server allows you to enable, disable, and apply encryptions to the following objects:</p>
 <ul>
@@ -15751,6 +16404,7 @@ that produced the conflict.</p>
 The maximum allowed value is <code>1048576</code>.</p>
 <div class="admonition admonition">
 <p class="admonition-title">See also</p>
+<p><a href="#streaming-replication">Streaming replication for large transactions</a></p>
 <p><a href="https://mariadb.com/docs/galera-cluster/reference/galera-cluster-system-variables#wsrep_max_ws_rows">MySQL wsrep option: wsrep_max_ws_rows <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
 </div>
 <h3 aria-level="4" id="wsrep-system-index-wsrep_max_ws_size"><code>wsrep_max_ws_size</code><a class="headerlink" href="#wsrep-system-index-wsrep_max_ws_size" title="Permanent link">&para;</a></h3>
@@ -15787,8 +16441,11 @@ The maximum allowed value is <code>1048576</code>.</p>
 <p>Defines the maximum write-set size (in bytes).
 Anything bigger than the specified value will be rejected.</p>
 <p>You can set it to any value between <code>1024</code> and the default <code>2147483647</code>.</p>
+<p>Use <a href="#streaming-replication">streaming replication</a> for a transaction that exceeds this limit.</p>
+<p>Leave the global limit unchanged.</p>
 <div class="admonition admonition">
 <p class="admonition-title">See also</p>
+<p><a href="#streaming-replication">Streaming replication for large transactions</a></p>
 <p><a href="https://mariadb.com/docs/galera-cluster/reference/galera-cluster-system-variables#wsrep_max_ws_size">MySQL wsrep option: wsrep_max_ws_size <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a></p>
 </div>
 <h3 aria-level="4" id="wsrep-system-index-wsrep_mode"><code>wsrep_mode</code><a class="headerlink" href="#wsrep-system-index-wsrep_mode" title="Permanent link">&para;</a></h3>
@@ -16495,7 +17152,13 @@ active RSU traffic while performing the operation.</p>
 </tr>
 </tbody>
 </table>
-<p>Defines storage for streaming replication fragments. The available values are <code>table</code>, the default value, and <code>none</code>, which disables the variable. </p>
+<p>Defines storage for streaming replication fragments. The valid value is <code>table</code>. The default value is <code>table</code>.</p>
+<p>Galera writes each fragment to <code>mysql.wsrep_streaming_log</code> on every node. The log supports crash recovery for an open streaming transaction.</p>
+<p>In Percona XtraDB Cluster 9.7.4, the server does not start when the value is <code>none</code>.</p>
+<div class="admonition admonition">
+<p class="admonition-title">See also</p>
+<p><a href="#streaming-replication-what-does-wsrep_sr_store-control">What does wsrep_SR_store control?</a> </p>
+</div>
 <h3 aria-level="4" id="wsrep-system-index-wsrep_sst_allowed_methods"><code>wsrep_sst_allowed_methods</code><a class="headerlink" href="#wsrep-system-index-wsrep_sst_allowed_methods" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -16844,7 +17507,8 @@ and <code>REPLACE</code> statements.</p>
 </tr>
 </tbody>
 </table>
-<p>Defines the the streaming replication fragment size. This variable is measured in the value defined by <code>wsrep_trx_fragment_unit</code>. The minimum value is 0 and the maximum value is 2147483647.</p>
+<p>Defines the streaming replication fragment size. The unit comes from <code>wsrep_trx_fragment_unit</code>. The minimum value is <code>0</code>. The maximum value is <code>2147483647</code>. A value of <code>0</code> disables streaming replication.</p>
+<p>See <a href="#streaming-replication">Streaming replication for large transactions</a>.</p>
 <p>You can update the variable with a <a href="https://dev.mysql.com/doc/refman/9.7/en/optimizer-hints.html#optimizer-hints-set-var">set_var hint <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
 <div class="language-sql highlight" id="wsrep-system-index-__highlight_18"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
 </code></pre></div>
@@ -16933,7 +17597,8 @@ Query OK, 131072 rows affected (15.09 sec)
 </tr>
 </tbody>
 </table>
-<p>Defines the type of measure for the <code>wsrep_trx_fragment_size</code>. The possible values are: bytes, rows, statements. </p>
+<p>Defines the unit for <code>wsrep_trx_fragment_size</code>. Valid values are <code>bytes</code>, <code>rows</code>, and <code>statements</code>.</p>
+<p>See <a href="#streaming-replication">Streaming replication for large transactions</a>. </p>
 <p>You can update the variable with a <a href="https://dev.mysql.com/doc/refman/9.7/en/optimizer-hints.html#optimizer-hints-set-var">set_var hint <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p>
 <div class="language-sql highlight" id="wsrep-system-index-__highlight_23"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_unit</span><span class="p">;</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@@</span><span class="n">wsrep_trx_fragment_size</span><span class="p">;</span>
 </code></pre></div>
@@ -20184,6 +20849,8 @@ extension containing the table definition (for all storage engines).</p>
 <p>This property guarantees that all updates of a transaction occur in the database or no updates occur. This guarantee also applies with a server exit. If a transaction fails, the entire operation rolls back.</p>
 <h2 aria-level="3" id="glossary-bootstrap">bootstrap<a class="headerlink" href="#glossary-bootstrap" title="Permanent link">&para;</a></h2>
 <p>The process of starting the first node of a cluster so that node initializes the Primary Component. See <a href="#bootstrap">Bootstrap the first node</a>.</p>
+<h2 aria-level="3" id="glossary-certification">Certification<a class="headerlink" href="#glossary-certification" title="Permanent link">&para;</a></h2>
+<p>Galera validates that a transaction does not conflict with committed changes on other nodes. See <a href="#certification">Certification in Percona XtraDB Cluster</a>.</p>
 <h2 aria-level="3" id="glossary-cluster-replication">Cluster replication<a class="headerlink" href="#glossary-cluster-replication" title="Permanent link">&para;</a></h2>
 <p>Normal replication path for cluster members. Can be encrypted (not by
 default) and unicast or multicast (unicast by default). Runs on tcp port 4567 by default.</p>
@@ -20195,6 +20862,8 @@ default) and unicast or multicast (unicast by default). Runs on tcp port 4567 by
 <p>The node elected to provide a state transfer (SST or IST).</p>
 <h2 aria-level="3" id="glossary-durability">Durability<a class="headerlink" href="#glossary-durability" title="Permanent link">&para;</a></h2>
 <p>Once a transaction is committed, it will remain so and is resistant to a server exit.</p>
+<h2 aria-level="3" id="glossary-flow-control">Flow control<a class="headerlink" href="#glossary-flow-control" title="Permanent link">&para;</a></h2>
+<p>Flow control pauses write-set replication when the receive queue on a node exceeds a configured threshold. Flow control slows the cluster so a slow node can match the cluster. Monitor flow control with the status variables in <a href="#wsrep-status-index-flow-control-variables">Index of wsrep status variables</a>.</p>
 <h2 aria-level="3" id="glossary-foreign-key">Foreign Key<a class="headerlink" href="#glossary-foreign-key" title="Permanent link">&para;</a></h2>
 <p>A referential constraint between two tables. Example: A purchase order in the purchase_orders table must have been made by a customer that exists in the customers table.</p>
 <h2 aria-level="3" id="glossary-general-availability-ga">General availability (GA)<a class="headerlink" href="#glossary-general-availability-ga" title="Permanent link">&para;</a></h2>
@@ -20267,6 +20936,17 @@ automatically as part of <a href="#glossary-sst"><code>SST</code></a>. You do no
 manually when upgrading your system from an older version.</p>
 <h2 aria-level="3" id="glossary-storage-engine">Storage Engine<a class="headerlink" href="#glossary-storage-engine" title="Permanent link">&para;</a></h2>
 <p>A <a href="#glossary-storage-engine"><code>Storage Engine</code></a> is a piece of software that implements the details of data storage and retrieval for a database system. This term is primarily used within the <a href="#glossary-mysql"><code>MySQL</code></a> ecosystem due to it being the first widely used relational database to have an abstraction layer around storage. It is analogous to a Virtual File System layer in an Operating System. A VFS layer allows an operating system to read and write multiple file systems (for example, FAT, NTFS, XFS, ext3) and a Storage Engine layer allows a database server to access tables stored in different engines (e.g. <a href="#glossary-myisam"><code>MyISAM</code></a>, InnoDB).</p>
+<h2 aria-level="3" id="glossary-streaming-replication">Streaming replication<a class="headerlink" href="#glossary-streaming-replication" title="Permanent link">&para;</a></h2>
+<p>Streaming replication is a Galera 4 feature. Streaming replication divides a large or long-running transaction into smaller fragments. Galera certifies and replicates each fragment while the transaction stays open. Enable session streaming replication with the following variables:</p>
+<ul>
+<li>
+<p><a href="#wsrep-system-index-wsrep_trx_fragment_unit"><code>wsrep_trx_fragment_unit</code></a></p>
+</li>
+<li>
+<p><a href="#wsrep-system-index-wsrep_trx_fragment_size"><code>wsrep_trx_fragment_size</code></a></p>
+</li>
+</ul>
+<p>See <a href="#streaming-replication">Streaming replication for large transactions</a>.</p>
 <h2 aria-level="3" id="glossary-tech-preview">Tech preview<a class="headerlink" href="#glossary-tech-preview" title="Permanent link">&para;</a></h2>
 <p>A tech preview item can be a feature, a variable, or a value within a variable. The term designates that the item is not yet ready for production use and is not included in support by SLA. A tech preview item is included in a release so that users can provide feedback. The item is either updated and released as <a href="#glossary-general-availability-ga">general availability(GA)</a> or removed if not useful. The item’s functionality can change from tech preview to GA.</p>
 <h2 aria-level="3" id="glossary-write-set">Write-set<a class="headerlink" href="#glossary-write-set" title="Permanent link">&para;</a></h2>
@@ -20274,7 +20954,9 @@ manually when upgrading your system from an older version.</p>
 <h2 aria-level="3" id="glossary-wsrep">wsrep<a class="headerlink" href="#glossary-wsrep" title="Permanent link">&para;</a></h2>
 <p>Write Set REPlication. The Galera API and the related status and system variables that control cluster replication. See <a href="#wsrep-system-index">Index of wsrep system variables</a> and <a href="#wsrep-status-index">Index of wsrep status variables</a>.</p>
 <h2 aria-level="3" id="glossary-uuid">UUID<a class="headerlink" href="#glossary-uuid" title="Permanent link">&para;</a></h2>
-<p>Universally Unique IDentifier which uniquely identifies the state and the sequence of changes node undergoes. 128-bit UUID is a classic DCE UUID Version 1 (based on current time and MAC address). Although in theory this UUID could be generated based on the real MAC-address, in the Galera it is always (without exception) based on the generated pseudo-random addresses (&ldquo;locally administered&rdquo; bit in the node address (in the UUID structure) is  always equal to unity).</p></section><section class="print-page" id="copyright-and-licensing-information" heading-number="12.8"><h1 aria-level="2" id="copyright-and-licensing-information-copyright-and-licensing-information">Copyright and licensing information<a class="headerlink" href="#copyright-and-licensing-information-copyright-and-licensing-information" title="Permanent link">&para;</a></h1>
+<p>Universally Unique IDentifier which uniquely identifies the state and the sequence of changes node undergoes. 128-bit UUID is a classic DCE UUID Version 1 (based on current time and MAC address). Although in theory this UUID could be generated based on the real MAC-address, in the Galera it is always (without exception) based on the generated pseudo-random addresses (&ldquo;locally administered&rdquo; bit in the node address (in the UUID structure) is  always equal to unity).</p>
+<h2 aria-level="3" id="glossary-write-set_1">Write-set<a class="headerlink" href="#glossary-write-set_1" title="Permanent link">&para;</a></h2>
+<p>A write-set is the binary log form of the rows a transaction modifies. Galera replicates a write-set so other nodes can <a href="#glossary-certification">certify</a> and apply the rows. See <a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a> for write-set cache behavior on a long transaction.</p></section><section class="print-page" id="copyright-and-licensing-information" heading-number="12.8"><h1 aria-level="2" id="copyright-and-licensing-information-copyright-and-licensing-information">Copyright and licensing information<a class="headerlink" href="#copyright-and-licensing-information-copyright-and-licensing-information" title="Permanent link">&para;</a></h1>
 <h2 aria-level="3" id="copyright-and-licensing-information-documentation-licensing">Documentation licensing<a class="headerlink" href="#copyright-and-licensing-information-documentation-licensing" title="Permanent link">&para;</a></h2>
 <p>Percona XtraDB Cluster documentation is (C)2009-2026 Percona LLC and/or its affiliates and is distributed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a>.</p></section><section class="print-page" id="trademark-policy" heading-number="12.9"><h1 aria-level="2" id="trademark-policy-trademark-policy">Trademark policy<a class="headerlink" href="#trademark-policy-trademark-policy" title="Permanent link">&para;</a></h1>
 <p>This <a href="https://www.percona.com/trademark-policy">Trademark Policy <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2m6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1"/></svg></span></a> is to ensure that users of Percona-branded products or services know that what they receive has really been developed, approved, tested and maintained by Percona. Trademarks help to prevent confusion in the marketplace, by distinguishing one company’s or person’s products and services from another’s.</p>
@@ -20344,6 +21026,7 @@ manually when upgrading your system from an older version.</p>
 <li><a href="#garbd-howto">Set up Galera arbitrator</a></li>
 <li><a href="#state-snapshot-transfer">State snapshot transfer</a></li>
 <li><a href="#clone-sst">State Snapshot Transfer (SST) Method using Clone plugin</a></li>
+<li><a href="#streaming-replication">Streaming replication for large transactions</a></li>
 <li><a href="#telemetry">Telemetry on Percona XtraDB Cluster</a></li>
 <li><a href="#trademark-policy">Trademark policy</a></li>
 <li><a href="#gcache-record-set-cache-difference">Understand GCache and Record-Set cache</a></li>
@@ -20352,6 +21035,7 @@ manually when upgrading your system from an older version.</p>
 <li><a href="#upgrade-guide">Upgrade Percona XtraDB Cluster</a></li>
 <li><a href="#verify-replication">Verify replication</a></li>
 </ul></section></div><style>
+
 
 
 

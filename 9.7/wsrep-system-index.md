@@ -601,6 +601,8 @@ By default, there is no limit for the maximum number of rows in a write-set. The
 
 See also
 
+[Streaming replication for large transactions](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md)
+
 [MySQL wsrep option: wsrep_max_ws_rows](https://mariadb.com/docs/galera-cluster/reference/galera-cluster-system-variables#wsrep_max_ws_rows)
 
 ### `wsrep_max_ws_size`
@@ -617,7 +619,13 @@ Defines the maximum write-set size (in bytes). Anything bigger than the specifie
 
 You can set it to any value between `1024` and the default `2147483647`.
 
+Use [streaming replication](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md) for a transaction that exceeds this limit.
+
+Leave the global limit unchanged.
+
 See also
+
+[Streaming replication for large transactions](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md)
 
 [MySQL wsrep option: wsrep_max_ws_size](https://mariadb.com/docs/galera-cluster/reference/galera-cluster-system-variables#wsrep_max_ws_size)
 
@@ -938,7 +946,15 @@ RSU operation will not auto-stop the node from receiving active traffic. So ther
 | Dynamic:       | No                 |
 | Default Value: | `table`            |
 
-Defines storage for streaming replication fragments. The available values are `table`, the default value, and `none`, which disables the variable.
+Defines storage for streaming replication fragments. The valid value is `table`. The default value is `table`.
+
+Galera writes each fragment to `mysql.wsrep_streaming_log` on every node. The log supports crash recovery for an open streaming transaction.
+
+In Percona XtraDB Cluster 9.7.4, the server does not start when the value is `none`.
+
+See also
+
+[What does wsrep_SR_store control?](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md#what-does-wsrep_sr_store-control)
 
 ### `wsrep_sst_allowed_methods`
 
@@ -1120,7 +1136,9 @@ See also
 | Dynamic:       | Yes                         |
 | Default Value: | 0                           |
 
-Defines the the streaming replication fragment size. This variable is measured in the value defined by `wsrep_trx_fragment_unit`. The minimum value is 0 and the maximum value is 2147483647.
+Defines the streaming replication fragment size. The unit comes from `wsrep_trx_fragment_unit`. The minimum value is `0`. The maximum value is `2147483647`. A value of `0` disables streaming replication.
+
+See [Streaming replication for large transactions](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md).
 
 You can update the variable with a [set_var hint](https://dev.mysql.com/doc/refman/9.7/en/optimizer-hints.html#optimizer-hints-set-var) .
 
@@ -1199,7 +1217,9 @@ Query OK, 131072 rows affected (15.09 sec)
 | Dynamic:       | Yes                         |
 | Default Value: | “bytes”                     |
 
-Defines the type of measure for the `wsrep_trx_fragment_size`. The possible values are: bytes, rows, statements.
+Defines the unit for `wsrep_trx_fragment_size`. Valid values are `bytes`, `rows`, and `statements`.
+
+See [Streaming replication for large transactions](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md).
 
 You can update the variable with a [set_var hint](https://dev.mysql.com/doc/refman/9.7/en/optimizer-hints.html#optimizer-hints-set-var) .
 

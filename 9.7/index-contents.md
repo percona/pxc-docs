@@ -58,6 +58,7 @@
 - [Set up Galera arbitrator](https://docs.percona.com/percona-xtradb-cluster/9.7/garbd-howto.md)
 - [State snapshot transfer](https://docs.percona.com/percona-xtradb-cluster/9.7/state-snapshot-transfer.md)
 - [State Snapshot Transfer (SST) Method using Clone plugin](https://docs.percona.com/percona-xtradb-cluster/9.7/clone-sst.md)
+- [Streaming replication for large transactions](https://docs.percona.com/percona-xtradb-cluster/9.7/streaming-replication.md)
 - [Telemetry on Percona XtraDB Cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/telemetry.md)
 - [Trademark policy](https://docs.percona.com/percona-xtradb-cluster/9.7/trademark-policy.md)
 - [Understand GCache and Record-Set cache](https://docs.percona.com/percona-xtradb-cluster/9.7/gcache-record-set-cache-difference.md)
