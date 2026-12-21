@@ -1098,11 +1098,11 @@ microseconds. Unit of variable is in microseconds, so set accordingly.
 | Dynamic:       | No                 |
 | Default Value: | ``table`` |
 
-Defines storage for streaming replication fragments. Valid values are `table` and `none`. The default value is `table`.
+Defines storage for streaming replication fragments. The valid value is `table`. The default value is `table`.
 
-Galera writes each fragment to `mysql.wsrep_streaming_log` on every node when the value is `table`. The log supports crash recovery for an open streaming transaction.
+Galera writes each fragment to `mysql.wsrep_streaming_log` on every node. The log supports crash recovery for an open streaming transaction.
 
-Galera skips the log table when the value is `none`. Fragment replication still uses memory in normal operation. The log does not support crash recovery for a partial streaming transaction.
+In Percona XtraDB Cluster 9.7.4, the server does not start when the value is `none`.
 
 !!! admonition "See also"
 

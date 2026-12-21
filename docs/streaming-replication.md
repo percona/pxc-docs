@@ -2,7 +2,7 @@
 
 Streaming replication optimizes replication of large or long-running transactions in Percona XtraDB Cluster (PXC). In standard replication, the originating node executes the full transaction before `COMMIT`. The originating node replicates the complete [write-set](glossary.md#write-set) to other nodes at `COMMIT`. Standard replication works for most workloads. A very large or lengthy transaction can overwhelm standard replication.
 
-The originating node divides the transaction into smaller fragments. Galera [certifies](glossary.md#certification) and replicates each fragment while the transaction stays open. A certified fragment locks the fragment rows across the cluster. A later fragment in the same transaction can still fail certification. Streaming replication supports a transaction total larger than 2 GB. Each fragment must stay within the global write-set limits.
+The originating node divides the transaction into smaller fragments. Galera [certifies](glossary.md#certification) and replicates each fragment while the transaction stays open. A certified fragment locks the fragment rows across the cluster. A conflicting transaction that commits first can still abort the streaming transaction. Streaming replication supports a transaction total larger than 2 GB. Each fragment must stay within the global write-set limits.
 
 !!! note
 
@@ -38,7 +38,7 @@ Streaming replication sends fragments for the full transaction. Fragmentation sp
 
 A long-running transaction conflicts more often with smaller transactions that commit first. Galera aborts the long-running transaction when a conflict occurs at commit time.
 
-Streaming replication certifies the transaction in fragments. A later transaction cannot abort a certified fragment. A later fragment in the same streaming transaction can still fail certification. The later fragment must pass certification against the current cluster state. The state includes transactions that committed after earlier fragments.
+Streaming replication certifies the transaction in fragments. A later transaction cannot abort a certified fragment. A conflicting transaction that commits first can still abort the full streaming transaction. Galera aborts the streaming transaction with a brute-force abort. The client receives error 1213. The abort does not count as a certification failure in `wsrep_local_cert_failures`.
 
 !!! warning
 
@@ -54,7 +54,7 @@ Certified fragments and streaming transaction rollbacks operate at different lev
 
 Galera does not abort a certified fragment after a later transaction conflicts on the fragment rows. The fragment stays applied on every node.
 
-The full streaming transaction stays open until `COMMIT`. A later fragment can fail certification when another transaction commits a conflict first. Galera aborts the full streaming transaction. Every node runs a rollback of all fragments from the aborted streaming transaction. The rollback includes fragments that already passed certification.
+The full streaming transaction stays open until `COMMIT`. A conflicting transaction can commit first. Galera then aborts the full streaming transaction with a brute-force abort. The client receives error 1213. Every node runs a rollback of all fragments from the aborted streaming transaction. The rollback includes fragments that already passed certification.
 
 Frequent rollbacks of a streaming transaction raise resource use on every node. Prefer a short transaction. Size each fragment to lower the conflict risk at certification.
 
@@ -111,7 +111,7 @@ The following table lists the streaming replication variables:
 | ------------- | ------------- | ----- | ------- | ------------ |
 | `wsrep_trx_fragment_unit` | `bytes` | Global, Session | Yes | `bytes`, `rows`, `statements` |
 | `wsrep_trx_fragment_size` | `0` | Global, Session | Yes | `0` to `2147483647` (`0` disables streaming replication) |
-| `wsrep_SR_store` | `table` | Global | No | `table`, `none` |
+| `wsrep_SR_store` | `table` | Global | No | `table` |
 
 A value of `0` for `wsrep_trx_fragment_size` disables streaming replication.
 
@@ -334,13 +334,9 @@ Disk writes add overhead for an active streaming transaction. The disk writes su
 
 ### When wsrep_SR_store is none
 
-The value `none` disables storage in `mysql.wsrep_streaming_log`. Galera still replicates and certifies fragments in memory. Galera does not write fragments to the log table.
+Do not set `wsrep_SR_store` to `none`. In Percona XtraDB Cluster 9.7.4, the server does not start with this value. The error log shows `Unsupported wsrep SR store type: 0`.
 
-The `none` value reduces log-table I/O. The `none` value removes durable recovery for a partial streaming transaction. After a crash, Galera cannot rebuild open streaming fragments from the log. Recovery can require manual action or a transaction rollback.
-
-The `none` value does not remove memory use. Each node still buffers fragment write-sets for replication and certification. A very small fragment size raises the fragment count. A higher fragment count can raise memory pressure on the cluster.
-
-Use `wsrep_SR_store = 'none'` only when you accept the crash-recovery cost. Test fragment size under peak load before you use `none`. Keep the default `table` value for a production workload. Change the value when a profile shows a clear benefit.
+Keep the default `table` value on every node.
 
 ### What is the lifecycle of mysql.wsrep_streaming_log?
 
@@ -475,11 +471,11 @@ A large streaming transaction can still cause a sudden downstream replication la
 
 Configure the PXC source node for async replication as described in [Does Percona XtraDB Cluster work with regular MySQL replication?](faq.md#does-percona-xtradb-cluster-work-with-regular-mysql-replication):
 
-* Set a unique non-zero `server_id` on each PXC node.
+* Set a non-zero `server_id` on the source node. The value must differ from the `server_id` of every async replica.
 
 * Enable `log_bin` on the node that acts as the replication source. The source node writes local client changes to the binary log at commit time.
 
-* Enable [`log_replica_updates`](https://dev.mysql.com/doc/refman/{{vers}}/en/replication-options-replica.html#sysvar_log_replica_updates) when the source node must relay writes from other PXC nodes. `log_slave_updates` is the deprecated name for `log_replica_updates`. Galera delivers the relayed writes to the source node. Without `log_replica_updates`, only local writes appear in the source binary log.
+* Keep [`log_replica_updates`](https://dev.mysql.com/doc/refman/{{vers}}/en/replication-options-replica.html#sysvar_log_replica_updates) enabled when the source node must relay writes from other PXC nodes. The default value is `ON`. `log_slave_updates` is the deprecated name for `log_replica_updates`. Galera delivers the relayed writes to the source node. With `log_replica_updates` set to `OFF`, only local writes appear in the source binary log.
 
 Streaming replication reduces lag and flow control between PXC nodes while the transaction stays open. Streaming replication does not spread downstream async apply load across the transaction. Plan async replica capacity for the peak binlog volume at commit time.
 
@@ -616,7 +612,7 @@ Galera has no separate administrator timeout for an orphaned streaming fragment 
 
 The node that returns was behind the cluster state at the failure. The node usually receives an [IST](glossary.md#ist) or [SST](glossary.md#sst) from a donor. See [Crash recovery](crash-recovery.md).
 
-When `wsrep_SR_store` is `table`, Galera can use `mysql.wsrep_streaming_log` on the restarted node. Galera can recover the partial streaming state of the restarted node after a crash. Galera can run a rollback of the partial streaming state after a crash. When `wsrep_SR_store` is `none`, the local recovery path is not available.
+When `wsrep_SR_store` is `table`, Galera can use `mysql.wsrep_streaming_log` on the restarted node. Galera can recover the partial streaming state of the restarted node after a crash. Galera can run a rollback of the partial streaming state after a crash.
 
 ### When the entire cluster stops during streaming
 
@@ -628,7 +624,7 @@ Review the following limitations before you enable streaming replication.
 
 ### What is the performance overhead?
 
-Galera records write-sets in `mysql.wsrep_streaming_log` on every node when streaming replication is enabled. The log write also requires [`wsrep_SR_store`](wsrep-system-index.md#wsrep_sr_store) set to `table`. The log provides crash recovery for a partial transaction. Log writes add overhead. Use streaming replication only when a transaction requires fragmentation.
+Galera records write-sets in `mysql.wsrep_streaming_log` on every node when streaming replication is enabled. The log provides crash recovery for a partial transaction. Log writes add overhead. Use streaming replication only when a transaction requires fragmentation.
 
 ### What is the rollback cost?
 
