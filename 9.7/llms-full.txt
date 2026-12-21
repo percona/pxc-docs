@@ -110,6 +110,7 @@ We’re here to help you every step of the way. Whether you need a quick fix or 
 - [Encrypt PXC traffic](https://docs.percona.com/percona-xtradb-cluster/9.7/encrypt-traffic.md)
 - [Frequently asked questions](https://docs.percona.com/percona-xtradb-cluster/9.7/faq.md)
 - [GCache encryption and Write-Set cache encryption](https://docs.percona.com/percona-xtradb-cluster/9.7/gcache-write-set-cache-encryption.md)
+- [Generate SSL certificates for the cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/generate-certificates.md)
 - [Get help from Percona](https://docs.percona.com/percona-xtradb-cluster/9.7/get-help.md)
 - [Get started with Percona XtraDB Cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/get-started-cluster.md)
 - [Glossary](https://docs.percona.com/percona-xtradb-cluster/9.7/glossary.md)
@@ -1828,6 +1829,96 @@ PXC uses specific ports for cluster communication (4567, 4568, 4444). Podman use
 - Keep using a named network in the Compose file (for example, `pxcnet`) so Podman can resolve container names (pxc1, pxc2, pxc3).
 - If problems persist, set `network_mode: slirp4netns` on the services, or run the stack rootful to use the default bridge.
 
+# Generate SSL certificates for the cluster
+
+Create the certificates one time.
+
+Run the commands on an administration host, or on the first node.
+
+Place the same certificate files on every node. Different certificate files stop a node from joining the cluster.
+
+`ca-key.pem` signs the server certificate and the client certificate. Keep `ca-key.pem` off every cluster node. Delete `ca-key.pem` from a cluster node after you sign the certificates on that node.
+
+The server Common Name and the client Common Name must differ from the Certificate Authority Common Name.
+
+On the administration host, run the following commands. Replace each Common Name when your security policy requires a different value.
+
+```shell
+mkdir -p ~/pxc-certs
+cd ~/pxc-certs
+openssl genrsa -out ca-key.pem 2048
+openssl req -new -x509 -nodes -days 3600 \
+    -key ca-key.pem -out ca.pem \
+    -subj "/CN=PXC-CA"
+openssl req -newkey rsa:2048 -nodes -days 3600 \
+    -keyout server-key.pem -out server-req.pem \
+    -subj "/CN=PXC-Server"
+openssl rsa -in server-key.pem -out server-key.pem
+openssl x509 -req -in server-req.pem -days 3600 \
+    -CA ca.pem -CAkey ca-key.pem -set_serial 01 \
+    -out server-cert.pem
+openssl req -newkey rsa:2048 -nodes -days 3600 \
+    -keyout client-key.pem -out client-req.pem \
+    -subj "/CN=PXC-Client"
+openssl rsa -in client-key.pem -out client-key.pem
+openssl x509 -req -in client-req.pem -days 3600 \
+    -CA ca.pem -CAkey ca-key.pem -set_serial 01 \
+    -out client-cert.pem
+openssl verify -CAfile ca.pem server-cert.pem client-cert.pem
+```
+
+Type `y` when OpenSSL asks to sign a certificate.
+
+The `openssl verify` command prints the following lines when the certificates are valid:
+
+```text
+server-cert.pem: OK
+client-cert.pem: OK
+```
+
+Copy the following files to each node:
+
+- `ca.pem`
+- `server-cert.pem`
+- `server-key.pem`
+- `client-cert.pem`
+- `client-key.pem`
+
+Leave the following files on the administration host:
+
+- `ca-key.pem`
+- `server-req.pem`
+- `client-req.pem`
+
+The host names match the example in [Configure nodes for write-set replication](https://docs.percona.com/percona-xtradb-cluster/9.7/configure-nodes.md#configure-nodes-for-write-set-replication). Replace the host names with the names of your nodes.
+
+On Ubuntu, AppArmor allows the `mysql` user to read certificates under `/etc/mysql/`. See [Enable AppArmor](https://docs.percona.com/percona-xtradb-cluster/9.7/apparmor.md#enable-apparmor).
+
+Grant the `mysql` user ownership of `/etc/mysql/certs/`. Limit private keys to the `mysql` user.
+
+Run the copy from the host that holds the certificate files. When that host is a cluster node, install the files locally and omit that host from the loop.
+
+```shell
+sudo mkdir -p /etc/mysql/certs
+sudo cp ~/pxc-certs/ca.pem ~/pxc-certs/server-cert.pem ~/pxc-certs/server-key.pem ~/pxc-certs/client-cert.pem ~/pxc-certs/client-key.pem /etc/mysql/certs/
+sudo chown -R mysql:mysql /etc/mysql/certs
+sudo chmod 600 /etc/mysql/certs/*-key.pem
+rm -f ~/pxc-certs/ca-key.pem
+```
+
+```shell
+for host in pxc1 pxc2 pxc3
+do
+    ssh "$host" 'mkdir -p ~/pxc-certs'
+    scp ca.pem server-cert.pem server-key.pem client-cert.pem client-key.pem "${host}:~/pxc-certs/"
+    ssh "$host" 'sudo mkdir -p /etc/mysql/certs && sudo cp ~/pxc-certs/ca.pem ~/pxc-certs/server-cert.pem ~/pxc-certs/server-key.pem ~/pxc-certs/client-cert.pem ~/pxc-certs/client-key.pem /etc/mysql/certs/ && sudo chown -R mysql:mysql /etc/mysql/certs && sudo chmod 600 /etc/mysql/certs/*-key.pem && rm -f ~/pxc-certs/ca-key.pem'
+done
+```
+
+Add the certificate paths on every node. See [Configure nodes for write-set replication](https://docs.percona.com/percona-xtradb-cluster/9.7/configure-nodes.md#configure-nodes-for-write-set-replication).
+
+See [Generate keys and certificates manually](https://docs.percona.com/percona-xtradb-cluster/9.7/encrypt-traffic.md#generate-keys-and-certificates-manually).
+
 # Configure nodes for write-set replication
 
 After installing Percona XtraDB Cluster on each node, you need to configure the cluster. In this section, we will demonstrate how to configure a three node cluster:
@@ -1838,22 +1929,19 @@ After installing Percona XtraDB Cluster on each node, you need to configure the 
 | Node 2 | pxc2 | 192.168.70.62 |
 | Node 3 | pxc3 | 192.168.70.63 |
 
+Allow traffic between the nodes on ports 3306, 4444, 4567, and 4568.
+
+See [Firewall configuration](https://docs.percona.com/percona-xtradb-cluster/9.7/secure-network.md#firewall-configuration).
+
 1. Stop the Percona XtraDB Cluster server. After the installation completes the server is not started. You need this step if you have started the server manually.
 
    ```shell
    sudo service mysql stop
    ```
 
-1. Generate the SSL certificates on the first node. Ensure that all nodes use identical key and certificate files to maintain a consistent security setup. Store the certificates in `/etc/`, not in the data directory. After generating the certificates, copy them to all other nodes.
+1. Install the same SSL certificates on every node. Store the files in `/etc/mysql/certs/`.
 
-   ```shell
-   sudo openssl req -newkey rsa:2048 -nodes -keyout /etc/server-key.pem \
-   -x509 -days 365 -out /etc/server-cert.pem
-   scp /etc/server-key.pem pxc2:/etc/
-   scp /etc/server-cert.pem pxc2:/etc/
-   scp /etc/server-key.pem pxc3:/etc/
-   scp /etc/server-cert.pem pxc3:/etc/
-   ```
+   Follow [Generate SSL certificates for the cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/generate-certificates.md#generate-ssl-certificates-for-the-cluster).
 
 1. Edit the configuration file of the first node to provide the cluster settings.
 
@@ -1883,44 +1971,43 @@ After installing Percona XtraDB Cluster on each node, you need to configure the 
 
 1. Set up *node 2* and *node 3* in the same way: Stop the server and update the configuration file applicable to your system. All settings are the same except for [`wsrep_node_name`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#wsrep_node_name) and [`wsrep_node_address`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#wsrep_node_address).
 
-   For node 2
+   For node 2:
 
-   ````text
    ```text
    wsrep_node_name=pxc2
    wsrep_node_address=192.168.70.62
-   ````
+   ```
 
-   ````
+   For node 3:
 
-   For node 3
-
-   ```text
    ```text
    wsrep_node_name=pxc3
    wsrep_node_address=192.168.70.63
-   ````
-
-   ```
    ```
 
-1. Set up the traffic encryption settings. Each node of the cluster must use the same SSL certificates stored in `/etc/`.
+1. Configure traffic encryption on every node. Use the same paths on every node.
+
+   These settings match [SSL manual configuration](https://docs.percona.com/percona-xtradb-cluster/9.7/encrypt-traffic.md#ssl-manual-configuration).
 
    ```text
    [mysqld]
-   wsrep_provider_options=”socket.ssl_key=server-key.pem;socket.ssl_cert=server-cert.pem;socket.ssl_ca=ca.pem”
+   ssl-ca=/etc/mysql/certs/ca.pem
+   ssl-cert=/etc/mysql/certs/server-cert.pem
+   ssl-key=/etc/mysql/certs/server-key.pem
+   wsrep_provider_options="socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"
+
    [sst]
    encrypt=4
-   ssl-key=server-key.pem
-   ssl-ca=ca.pem
-   ssl-cert=server-cert.pem
+   ssl-ca=/etc/mysql/certs/ca.pem
+   ssl-cert=/etc/mysql/certs/server-cert.pem
+   ssl-key=/etc/mysql/certs/server-key.pem
    ```
 
 Important
 
-In Percona XtraDB Cluster 9.7, the [Encrypting Replication Traffic](https://docs.percona.com/percona-xtradb-cluster/9.7/encrypt-traffic.md#encrypt-replication-traffic) is enabled by default by the `pxc-encrypt-cluster-traffic` variable.
+Percona XtraDB Cluster 9.7 enables [replication traffic encryption](https://docs.percona.com/percona-xtradb-cluster/9.7/encrypt-traffic.md#encrypt-replication-traffic) with [`pxc_encrypt_cluster_traffic`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#pxc_encrypt_cluster_traffic).
 
-The replication traffic encryption cannot be enabled on a running cluster. If it was disabled before the cluster was bootstrapped, the cluster must to stopped. Then set up the encryption, and bootstrap (see [`Bootstrapping the First Node`](https://docs.percona.com/percona-xtradb-cluster/9.7/bootstrap.md#bootstrap-the-first-node)) again.
+You cannot enable replication traffic encryption on a running cluster. Stop the cluster if `pxc_encrypt_cluster_traffic` is disabled before bootstrap. Configure encryption, then bootstrap the first node again. See [Bootstrap the first node](https://docs.percona.com/percona-xtradb-cluster/9.7/bootstrap.md#bootstrap-the-first-node).
 
 See also
 
@@ -1947,24 +2034,31 @@ binlog_expire_logs_seconds=604800
 # Path to Galera library
 wsrep_provider=/usr/lib64/galera4/libgalera_smm.so
 # Cluster connection URL contains IPs of nodes
-#If no IP is found, this implies that a new cluster needs to be created,
-#in order to do that you need to bootstrap this node
-wsrep_cluster_address=gcomm://
+wsrep_cluster_address=gcomm://192.168.70.61,192.168.70.62,192.168.70.63
 # Slave thread to use
 wsrep_applier_threads=8
 wsrep_log_conflicts
 # This changes how InnoDB autoincrement locks are managed and is a requirement for Galera
 innodb_autoinc_lock_mode=2
 # Node IP address
-#wsrep_node_address=192.168.70.63
+wsrep_node_address=192.168.70.61
 # Cluster name
 wsrep_cluster_name=pxc-cluster
 #If wsrep_node_name is not specified,  then system hostname will be used
 wsrep_node_name=pxc-cluster-node-1
 #pxc_strict_mode allowed values: DISABLED,PERMISSIVE,ENFORCING,MASTER
 pxc_strict_mode=ENFORCING
+ssl-ca=/etc/mysql/certs/ca.pem
+ssl-cert=/etc/mysql/certs/server-cert.pem
+ssl-key=/etc/mysql/certs/server-key.pem
+wsrep_provider_options="socket.ssl=yes;socket.ssl_ca=/etc/mysql/certs/ca.pem;socket.ssl_cert=/etc/mysql/certs/server-cert.pem;socket.ssl_key=/etc/mysql/certs/server-key.pem"
 # SST method
 wsrep_sst_method=xtrabackup-v2
+[sst]
+encrypt=4
+ssl-ca=/etc/mysql/certs/ca.pem
+ssl-cert=/etc/mysql/certs/server-cert.pem
+ssl-key=/etc/mysql/certs/server-key.pem
 ```
 
 ## Next Steps: Bootstrap the first node
@@ -2002,7 +2096,7 @@ Specify the IP address of this particular node.
 
 [`wsrep_sst_method`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#wsrep_sst_method)
 
-By default, Percona XtraDB Cluster uses Percona [XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup) for [State Snapshot Transfer](https://docs.percona.com/percona-xtradb-cluster/9.7/glossary.md#sst). `xtrabackup-v2` is the only supported option for this variable. This method requires a user for SST to be set up on the initial node.
+By default, Percona XtraDB Cluster uses Percona [XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup) for [State Snapshot Transfer](https://docs.percona.com/percona-xtradb-cluster/9.7/glossary.md#sst). `xtrabackup-v2` is the only supported option for this variable. Percona XtraDB Cluster creates [`mysql.pxc.internal.session`](https://docs.percona.com/percona-xtradb-cluster/9.7/glossary.md#mysqlpxcinternalsession) for SST. During SST, that account creates `mysql.pxc.sst.user` on the donor and assigns [`mysql.pxc.sst.role`](https://docs.percona.com/percona-xtradb-cluster/9.7/glossary.md#mysqlpxcsstrole).
 
 [`pxc_strict_mode`](https://docs.percona.com/percona-xtradb-cluster/9.7/wsrep-system-index.md#pxc_strict_mode)
 
@@ -2019,6 +2113,10 @@ Galera supports only interleaved (`2`) lock mode for InnoDB. Setting the traditi
 # Bootstrap the first node
 
 After you [configure all PXC nodes](https://docs.percona.com/percona-xtradb-cluster/9.7/configure-nodes.md#configure-nodes-for-write-set-replication), initialize the cluster by bootstrapping the first node. The initial node must contain all the data that you want to be replicated to other nodes.
+
+Create the SSL certificates before you bootstrap the first node.
+
+Use the certificate procedure in [Generate SSL certificates for the cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/generate-certificates.md#generate-ssl-certificates-for-the-cluster).
 
 Bootstrapping implies starting the first node without any known cluster addresses: if the `wsrep_cluster_address` variable is empty, Percona XtraDB Cluster assumes that this is the first node and initializes the cluster.
 
@@ -2076,25 +2174,11 @@ Existing data and configuration will be replaced to align with those of the DONO
 
 Percona XtraDB Cluster uses [Percona XtraBackup](https://www.percona.com/software/mysql-database/percona-xtrabackup) for [State Snapshot Transfer](https://docs.percona.com/percona-xtradb-cluster/9.7/glossary.md#sst) and the `wsrep_sst_method` variable is always set to `xtrabackup-v2`.
 
-## Generate and Copy SSL Certificates
+## SSL certificates
 
-Before starting the nodes, ensure that you generate the SSL certificates on the first node. All nodes must use identical key and certificate files to ensure a consistent security setup. Store the certificates in `/etc/`, not in the data directory. After generating the certificates, copy them to all other nodes.
+Confirm that every node stores the same SSL certificates in `/etc/mysql/certs/`.
 
-1. Generate the SSL certificates on the first node, `[root@pxc1 ~]#`:
-
-   ```shell
-   openssl req -newkey rsa:2048 -nodes -keyout /etc/server-key.pem \
-   -x509 -days 365 -out /etc/server-cert.pem
-   ```
-
-1. Copy the SSL certificates to the other nodes:
-
-   ```shell
-   scp /etc/server-key.pem pxc2:/etc/
-   scp /etc/server-cert.pem pxc2:/etc/
-   scp /etc/server-key.pem pxc3:/etc/
-   scp /etc/server-cert.pem pxc3:/etc/
-   ```
+Use the certificate procedure in [Generate SSL certificates for the cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/generate-certificates.md#generate-ssl-certificates-for-the-cluster).
 
 ## Start the second node
 

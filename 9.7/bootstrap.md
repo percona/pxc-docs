@@ -4,6 +4,10 @@
 
 After you [configure all PXC nodes](https://docs.percona.com/percona-xtradb-cluster/9.7/configure-nodes.md#configure-nodes-for-write-set-replication), initialize the cluster by bootstrapping the first node. The initial node must contain all the data that you want to be replicated to other nodes.
 
+Create the SSL certificates before you bootstrap the first node.
+
+Use the certificate procedure in [Generate SSL certificates for the cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/generate-certificates.md#generate-ssl-certificates-for-the-cluster).
+
 Bootstrapping implies starting the first node without any known cluster addresses: if the `wsrep_cluster_address` variable is empty, Percona XtraDB Cluster assumes that this is the first node and initializes the cluster.
 
 Instead of changing the configuration, start the first node, `[root@pxc1 ~]#`, using the following command:

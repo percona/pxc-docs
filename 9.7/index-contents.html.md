@@ -19,6 +19,7 @@
 - [Encrypt PXC traffic](https://docs.percona.com/percona-xtradb-cluster/9.7/encrypt-traffic.md)
 - [Frequently asked questions](https://docs.percona.com/percona-xtradb-cluster/9.7/faq.md)
 - [GCache encryption and Write-Set cache encryption](https://docs.percona.com/percona-xtradb-cluster/9.7/gcache-write-set-cache-encryption.md)
+- [Generate SSL certificates for the cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/generate-certificates.md)
 - [Get help from Percona](https://docs.percona.com/percona-xtradb-cluster/9.7/get-help.md)
 - [Get started with Percona XtraDB Cluster](https://docs.percona.com/percona-xtradb-cluster/9.7/get-started-cluster.md)
 - [Glossary](https://docs.percona.com/percona-xtradb-cluster/9.7/glossary.md)
