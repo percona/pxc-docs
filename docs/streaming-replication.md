@@ -638,29 +638,41 @@ Prefer a short transaction in the application. For a large transaction, use stre
 
 ### What happens with SAVEPOINTs inside a streaming transaction?
 
-Avoid `SAVEPOINT`, `ROLLBACK TO SAVEPOINT`, and `RELEASE SAVEPOINT` in a streaming transaction. Galera does not support a partial savepoint rollback across the cluster.
+Avoid `SAVEPOINT`, `ROLLBACK TO SAVEPOINT`, and `RELEASE SAVEPOINT` in a streaming transaction. Galera replicates fragments before the transaction commits. A savepoint rollback must stay consistent with the fragments that peer nodes already certified.
 
-!!! warning
+In Percona XtraDB Cluster 9.7, `ROLLBACK TO SAVEPOINT` undoes only the statements that ran after the savepoint. The transaction continues. The statements before the savepoint commit with the transaction.
 
-    Galera does not send a compensation write-set for a savepoint rollback. After Galera certifies fragments on peer nodes, `ROLLBACK TO SAVEPOINT` becomes a full transaction rollback on every node.
+!!! note
+
+    A savepoint rollback does not abort the streaming transaction. The `mysql.wsrep_streaming_log` table keeps its rows until the transaction ends with `COMMIT` or `ROLLBACK`.
 
 #### Explicit savepoints
 
-An explicit savepoint records a rollback point only on the originating node. Peer nodes do not receive savepoint events. Peer nodes already certified fragments from statements after the savepoint. Peer nodes already applied the later fragments.
+The following transaction streams one fragment after each statement. The transaction rolls back to a savepoint, and then commits:
 
-Consider a transaction that runs five statements. The transaction streams a fragment after each statement. The session runs `ROLLBACK TO SAVEPOINT sp1` after statement five. Peer nodes still hold certified fragments from statements two through five. Galera cannot undo only the later fragments on peer nodes.
+```sql
+SET SESSION wsrep_trx_fragment_unit = 'statements';
+SET SESSION wsrep_trx_fragment_size = 1;
+BEGIN;
+INSERT INTO t1 (i) VALUES (1);
+INSERT INTO t1 (i) VALUES (2);
+SAVEPOINT sp1;
+INSERT INTO t1 (i) VALUES (3);
+ROLLBACK TO SAVEPOINT sp1;
+COMMIT;
+```
 
-Galera does not send a compensation write-set to reverse a savepoint rollback on peer nodes. A partial savepoint rollback does not produce cluster-wide consistency.
+After `COMMIT`, every node holds the rows with the values `1` and `2`. No node holds the row with the value `3`. The streaming log is empty on every node.
 
-After any statement replicates one or more fragments, Galera treats `ROLLBACK TO SAVEPOINT` as unsafe. Galera turns the savepoint rollback into a full transaction rollback on every node. Galera undoes all certified fragments from the streaming transaction on the cluster. The `mysql.wsrep_streaming_log` table is empty after the rollback completes.
-
-A `SAVEPOINT` can succeed on the originating node before any fragment replicates. A later `ROLLBACK TO SAVEPOINT` after fragment replication still triggers the full cluster-wide rollback.
+Between `ROLLBACK TO SAVEPOINT` and `COMMIT`, the streaming log on a peer node can hold one more row than the log on the originating node. Do not use the row count to decide whether the savepoint rollback succeeded.
 
 #### Implicit statement rollbacks
 
 An implicit statement rollback occurs when one statement fails in an open transaction. MySQL reverses the failed statement on the local node. Examples include a duplicate-key error. Examples include a constraint violation on a multi-row `INSERT`.
 
-Galera applies the same safety rule as an explicit savepoint rollback. After the failed statement replicates one or more fragments, Galera cannot reverse only the failed statement on peer nodes. Galera aborts the full streaming transaction. Galera runs a rollback of all certified fragments on every node.
+After the failed statement replicates one or more fragments, Galera cannot reverse only the failed statement on peer nodes. Galera aborts the full streaming transaction. Galera runs a rollback of all certified fragments on every node.
+
+The client receives error 1213 (`ER_LOCK_DEADLOCK`) instead of the original error, such as a duplicate-key error. After the abort, the streaming log is empty on every node.
 
 #### Application guidance
 
