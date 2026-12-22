@@ -1,5 +1,7 @@
 # Percona XtraDB Cluster 8.0 release notes index
 
+* [Percona XtraDB Cluster 8.0.46-42 (2027-01-05)](8.0.46-42.md)
+
 * [Percona XtraDB Cluster 8.0.46-41 (2026-12-16)](8.0.46-41.md)
 
 * [Percona XtraDB Cluster 8.0.46-40 (2026-11-12)](8.0.46-40.md)
