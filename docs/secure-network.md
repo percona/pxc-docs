@@ -15,7 +15,7 @@ based on the clients and nodes that you trust.
 
 By default, Percona XtraDB Cluster nodes use the following ports:
 
-* 3306 is used for MySQL client connections and [SST](glossary.md#sst) (State Snapshot Transfer) via `mysqldump`.
+* 3306 is used for MySQL client connections and for [SST](glossary.md#sst) (State Snapshot Transfer) with the [clone method](clone-sst.md).
 
 * 4444 is used for [SST](glossary.md#sst) via [Percona XtraBackup](xtrabackup-sst.md#percona-xtrabackup-sst-configuration).
 
@@ -54,13 +54,18 @@ The following example uses these addresses:
 
 * Application hosts: 192.168.1.0/24
 
-On each node, list the IP addresses of all other cluster hosts in `PEERS`:
+On each node, set `SELF` to the IP address of the node, and list the IP addresses of all other cluster hosts in `PEERS`. A node also connects to its own address on the cluster ports, for example to the IST port after an SST. Allow the node's own address and the loopback interface, or the join stalls until the connection times out:
 
 ```shell
+SELF="192.168.0.11"
 PEERS="192.168.0.12 192.168.0.13 192.168.0.14"
 
-# Cluster ports: allow traffic to and from the other cluster hosts only
-for peer in $PEERS; do
+# Loopback interface: allow all local traffic
+iptables --append INPUT --in-interface lo --jump ACCEPT
+iptables --append OUTPUT --out-interface lo --jump ACCEPT
+
+# Cluster ports: allow traffic to and from this node and the other cluster hosts only
+for peer in $SELF $PEERS; do
   iptables --append INPUT --protocol tcp --source "$peer" \
      --match multiport --dports 4444,4567,4568 --jump ACCEPT
   iptables --append OUTPUT --protocol tcp --destination "$peer" \
@@ -79,9 +84,9 @@ iptables --append INPUT --protocol tcp --match tcp --dport 3306 --jump DROP
 
 The commands produce the following results:
 
-* Accept connections to ports 4444, 4567, and 4568 from the other cluster hosts only.
+* Accept connections to ports 4444, 4567, and 4568 from this node and the other cluster hosts only.
 
-* Allow this node to open connections to ports 4444, 4567, and 4568 on the other cluster hosts only.
+* Allow this node to open connections to ports 4444, 4567, and 4568 on its own address and on the other cluster hosts only.
 
 * Accept client connections to port 3306 from the application hosts only.
 
@@ -96,7 +101,7 @@ for peer in $PEERS; do
 done
 ```
 
-On the `garbd` host, list the IP addresses of all nodes in `PEERS` and run the same rules for port 4567. If you use `garbd` to receive backups, also allow connections from the nodes to the port of the receive script, which the `--sst` option of `garbd` sets.
+On the `garbd` host, set `SELF` to the address of the `garbd` host, list the IP addresses of all nodes in `PEERS`, and run the same rules for port 4567. If you use `garbd` to receive backups, also allow connections from the nodes to the port of the receive script, which the `--sst` option of `garbd` sets.
 
 !!! note
 
@@ -127,7 +132,7 @@ These rules block every other outbound TCP connection that `mysqld` opens, for e
     The changes that you make in `iptables` are not persistent unless you save the packet filtering state:
 
     ```shell
-    service save iptables
+    service iptables save
     ```
 
     For distributions that use `systemd`,

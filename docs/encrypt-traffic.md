@@ -21,19 +21,21 @@ See: [Generating Keys and Certificates Manually](#generate-keys-and-certificates
 
 ### Ensuring Consistency Across Nodes
 
-All cluster nodes must trust the same Certificate Authority (CA), and that CA must sign the certificate of every node. Store the files in `/etc/` and configure them in the `my.cnf` file of each node. If nodes trust different CAs, encrypted communication fails, and the nodes cannot join the cluster.
+All cluster nodes must trust the same Certificate Authority (CA), and that CA must sign the certificate of every node. Store the files outside the data directory, for example in `/etc/mysql/certs/`, because SST replaces the contents of the data directory. Configure the files in the `my.cnf` file of each node. If nodes trust different CAs, encrypted communication fails, and the nodes cannot join the cluster.
 
-To meet this requirement, you can use identical certificate files on every node. To give each node its own certificate from a dedicated cluster CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
+To meet this requirement, you can copy identical certificate files to every node. For per-node certificates from a dedicated cluster CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
 To maintain a secure and unified cluster setup, you must:
 
-* Deploy identical SSL certificates to all nodes manually. This is the 
-  recommended approach to ensure secure communication.
+* Use certificates from the same CA on every node, for example identical 
+  certificate files that you copy to each node.
 
-* Avoid disabling `pxc_encrypt_cluster_traffic`. Disabling this option 
-  does not contribute to a secure setup; instead, it exposes replication 
-  traffic to potential interception and eavesdropping, compromising the 
-  security of sensitive data.
+* Avoid disabling `pxc_encrypt_cluster_traffic` unless you configure 
+  cluster traffic encryption manually. Without encryption, anyone with access 
+  to the network can intercept replication traffic. The setup in 
+  [Use separate certificates for cluster and client traffic](separate-certificates.md) 
+  disables only the automatic configuration and encrypts cluster traffic 
+  with a dedicated cluster CA.
 
 A common practice is to generate the certificates on the first node and 
 then copy them to all other nodes.
@@ -58,7 +60,7 @@ ssl-ca=/etc/mysql/certs/ca.pem
 
 The system reads the stored key and certificate files to secure client communication when the node restarts. These files encrypt data exchanges, ensuring privacy and protection. MySQL clients only need the second part of the configuration to connect to cluster nodes.
 
-To ensure all nodes have identical certificates, it is recommended to generate key and certificate files on the first node. After generating the certificates, copy them to all other nodes to maintain consistency. This practice helps meet specific security policies and industry standards.
+If you use identical certificate files, generate the key and certificate files on the first node, then copy them to all other nodes. This practice helps meet specific security policies and industry standards.
 
 For detailed instructions on key creation, certificate signing, and configuration, refer to the section on
 [Generate keys and certificates manually](#generate-keys-and-certificates-manually). This guide provides the necessary steps to set up encryption according to your security requirements.
@@ -70,7 +72,7 @@ Replication traffic refers to the inter-node traffic, which includes
 
 To ensure secure communication across the cluster, all nodes must use certificates from the same CA. Percona XtraDB Cluster provides a single configuration option to secure all replication traffic, known as SSL automatic configuration. This option ensures encrypted communication across the cluster.
 
-Administrators can enhance security by configuring each channel separately using independent parameters, but it is crucial to maintain consistency in the certificates used across all nodes to prevent communication failures.
+Administrators can enhance security by configuring each channel separately using independent parameters, but all nodes must still use certificates from the same CA to prevent communication failures.
 
 ## Use consistent SSL certificates across all cluster nodes
 
@@ -114,7 +116,7 @@ For [`wsrep_provider_options`](wsrep-system-index.md#wsrep_provider_options), on
 
 !!! admonition "See also"
 
-    With `pxc_encrypt_cluster_traffic` enabled, cluster traffic and client connections use the same certificates. To secure cluster traffic with a dedicated CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
+    With `pxc_encrypt_cluster_traffic` enabled, cluster traffic and client connections use the same certificates. To secure cluster traffic with a dedicated CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md). That setup sets `pxc_encrypt_cluster_traffic` to `OFF` to turn off only the automatic configuration, and encrypts cluster traffic with the cluster CA.
 
 ### Authentication and security transport in replication
 
@@ -155,9 +157,9 @@ ensures that the cluster operates under the updated security settings.
 Automatic SSL encryption setup requires key and certificate files to secure 
 communication. MySQL generates default key and certificate files and stores 
 them in the data directory. These files support automatic SSL configuration, 
-but all nodes must use the same key and certificate files to ensure a 
-consistent security setup. Administrators can replace the auto-generated 
-files with manually created certificates, as described in the 
+but each node generates its own CA, so nodes with these default files 
+cannot connect to each other. Copy the same files to every node, or replace 
+the auto-generated files with certificates from one CA, as described in the 
 [Generate keys and certificates manually](#generate-keys-and-certificates-manually) 
 section.
 
@@ -295,17 +297,17 @@ The server automatically generates default key and certificate files and stores 
 
 | Key and Certificate Type            | Purpose |
 |--------------------------------------|---------|
-| Certificate Authority (CA) key and certificate | Signs the server and client certificates to ensure authentication and trust. |
+| CA key and certificate | Signs the server and client certificates to ensure authentication and trust. |
 | Server key and certificate | Secures database server activity and encrypts write-set replication traffic within the cluster. |
 | Client key and certificate | Encrypts client communication traffic to protect interactions with the database. |
 
 Generate the required key and certificate files using OpenSSL to ensure secure encryption.
 
-The `Common Name` value assigned to the server and client keys and certificates must be unique and different from the value used for the Certificate Authority (CA) certificate. This distinction helps maintain proper authentication and prevents conflicts in identity verification.
+The `Common Name` value assigned to the server and client keys and certificates must be unique and different from the value used for the CA certificate. This distinction helps maintain proper authentication and prevents conflicts in identity verification.
 
 === "Generate CA key and certificate"
 
-    The Certificate Authority is used to verify the signature on certificates. These commands generate a Certificate Authority (CA) key and certificate:
+    The CA verifies the signature on certificates. These commands generate a CA key and certificate:
 
     1. Generate the CA key file:
 
@@ -373,7 +375,7 @@ The `Common Name` value assigned to the server and client keys and certificates 
         
         * Sets the generated certificate's validity period to 3600 days, using the `-days 3600` option.
         
-        * Specifies the Certificate Authority (CA) certificate, `ca.pem`, to sign the CSR with the -CA `ca.pem` option.
+        * Specifies the CA certificate, `ca.pem`, to sign the CSR with the -CA `ca.pem` option.
         
         * Provides the CA certificate's private key, `ca-key.pem`, for signing the CSR using the -CAkey `ca-key.pem` option.
         
@@ -426,7 +428,7 @@ The `Common Name` value assigned to the server and client keys and certificates 
 
 ### Verify certificates
 
-To check whether the server and client certificates are properly signed by the Certificate Authority (CA) certificate, run the following command:
+To check whether the server and client certificates are properly signed by the CA certificate, run the following command:
 
 ```shell
 openssl verify -CAfile ca.pem server-cert.pem client-cert.pem
@@ -485,7 +487,7 @@ The following files are required:
 
 | File Type                           | Description |
 |--------------------------------------|-------------|
-| Certificate Authority certificate (`ca.pem`) | Verifies signatures to authenticate and establish trust. |
+| CA certificate (`ca.pem`) | Verifies signatures to authenticate and establish trust. |
 | Server key and certificate (`server-key.pem`, `server-cert.pem`) | Secures database server activity and encrypts write-set replication traffic. |
 | Client key and certificate (`client-key.pem`, `client-cert.pem`) | Requires usage only if the node functions as a MySQL client, such as during SST using `mysqldump`. |
 
