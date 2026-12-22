@@ -12,7 +12,7 @@ Encryption prevents unauthorized access to both types of traffic. You can config
 
     Every node must trust the same Certificate Authority (CA), and that CA must sign the certificate of every node. If nodes trust different CAs, encrypted connections between them fail. The node cannot join or stay in the cluster.
 
-    To meet this requirement, you can use identical certificate files on every node. Generate the certificates one time, typically on the first node, and copy them to every other node over a secure channel. To give each node its own certificate from a dedicated cluster CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
+    To meet this requirement, you can use identical certificate files on every node. Generate the certificates one time, typically on the first node, and copy them to every other node over a secure channel. For per-node certificates from a dedicated cluster CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
     This requirement applies to every encryption type on this page.
 
@@ -22,13 +22,13 @@ The following table lists the certificate and key files that PXC uses. All examp
 
 | File | Purpose |
 | --- | --- |
-| `ca.pem` | Certificate Authority (CA) certificate. Verifies signatures on other certificates. |
+| `ca.pem` | CA certificate. Verifies signatures on other certificates. |
 | `server-key.pem` and `server-cert.pem` | Server key and certificate. Secure database server activity and encrypt write-set replication traffic. |
 | `client-key.pem` and `client-cert.pem` | Optional. Used only when this node connects to another MySQL server as a client that must present a client certificate, for example as a replica with `SOURCE_SSL_CERT` and `SOURCE_SSL_KEY`, to a source that enforces `REQUIRE X509`. Also used for clone SST connections, if configured. Not used by xtrabackup-v2 SST. |
 
 During initialization, MySQL generates a default set of key and certificate files in the data directory, for example `/var/lib/mysql`. These default files work for evaluation.
 
-For production, move the certificates out of the data directory. Reference the new location with an absolute path in every configuration option.
+For production, move the certificates out of the data directory, because SST replaces the contents of the data directory. Reference the new location with an absolute path in every configuration option.
 
 To move the default files to `/etc/mysql/certs/`, run:
 
@@ -112,7 +112,7 @@ ssl-ca=/etc/mysql/certs/ca.pem
 
 !!! admonition "See also"
 
-    With `pxc_encrypt_cluster_traffic` enabled, cluster traffic and client connections use the same certificates. To secure cluster traffic with a dedicated CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
+    With `pxc_encrypt_cluster_traffic` enabled, cluster traffic and client connections use the same certificates. To secure cluster traffic with a dedicated CA, see [Use separate certificates for cluster and client traffic](separate-certificates.md). That setup sets `pxc_encrypt_cluster_traffic` to `OFF` to turn off only the automatic configuration, and encrypts cluster traffic with the cluster CA.
 
 ### How automatic certificate detection works
 
@@ -130,7 +130,7 @@ This automatic search applies only to files in the data directory. After you mov
 
 ### Disable automatic encryption
 
-Disabling `pxc_encrypt_cluster_traffic` exposes replication traffic to interception on the network. Confirm that your network meets your security requirements before you disable this variable.
+Disabling `pxc_encrypt_cluster_traffic` without manual encryption settings exposes replication traffic to interception on the network. Confirm that your network meets your security requirements before you disable this variable. The setup in [Use separate certificates for cluster and client traffic](separate-certificates.md) disables only the automatic configuration and encrypts cluster traffic with a dedicated cluster CA.
 
 To disable `pxc_encrypt_cluster_traffic`:
 
@@ -278,7 +278,7 @@ MySQL generates a default key and certificate set in the data directory during i
 
 | Key or certificate | Purpose |
 | --- | --- |
-| Certificate Authority (CA) key and certificate | Signs server and client certificates to establish trust. |
+| CA key and certificate | Signs server and client certificates to establish trust. |
 | Server key and certificate | Secures database server activity and encrypts write-set replication traffic. |
 | Client key and certificate | Encrypts client connections to the database. |
 

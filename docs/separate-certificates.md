@@ -27,7 +27,7 @@ Follow these rules for every certificate in the cluster CA:
 
 * Give each node and each `garbd` instance its own certificate. Galera and the SST script do not compare the Common Name (CN) with the host name, so you can choose any CN. Use a unique CN for each certificate and keep the CN different from the CN of the CA.
 
-* If you set the extended key usage, include both `serverAuth` and `clientAuth` in the cluster certificates. Each node opens connections to other nodes and accepts connections from other nodes.
+* Include both `serverAuth` and `clientAuth` in the cluster certificates if you set the extended key usage. Each node opens connections to other nodes and accepts connections from other nodes.
 
 * Allow only the `mysql` operating system user to read the key files (mode `600`). Both `mysqld` and the SST script that `mysqld` starts read these files.
 
@@ -75,7 +75,7 @@ Run the following steps on an offline or administration host, not on a cluster n
         node1-cert.pem: OK
         ```
 
-    Before each transfer, the SST script runs the same check and also checks that the certificate matches the key. If a check fails, the SST stops.
+    Before each transfer, the SST script runs two checks on the `[sst]` certificate. The script verifies the certificate against the CA, as in this step, and checks that the certificate matches its key. If either check fails, the SST stops.
 
 ## Create the SQL certificates
 
@@ -150,7 +150,7 @@ Before you start the nodes, check the following requirements:
 
 * Build `socat` with OpenSSL support on every node. Without OpenSSL support, the SST stops with an error. To check, run `socat -V` and look for `#define WITH_OPENSSL 1` in the output.
 
-* If you use a keyring component, keep `encrypt = 4` in the `[sst]` section. The donor stops the SST when a keyring component is active and `encrypt` is `0`. At startup, the server logs a warning that asks you to enable `pxc_encrypt_cluster_traffic`. You can ignore this warning in this setup.
+* Keep `encrypt = 4` in the `[sst]` section if you use a keyring component. The donor stops the SST when a keyring component is active and `encrypt` is `0`. At startup, the server logs a warning that asks you to enable `pxc_encrypt_cluster_traffic`. You can ignore this warning in this setup.
 
 Galera reads the `socket.ssl_*` options only at startup, and `pxc_encrypt_cluster_traffic` is read-only. Restart every node to apply the configuration. Nodes that trust different CAs cannot connect to each other, so stop the cluster and start the cluster with the new configuration. To change the certificates without downtime, follow the procedure in [Upgrade certificates](encrypt-traffic.md#upgrade-certificates).
 
