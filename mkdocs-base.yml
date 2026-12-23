@@ -221,6 +221,7 @@ nav:
       - security-index.md
       - secure-network.md
       - encrypt-traffic.md
+      - separate-certificates.md
       - apparmor.md
       - selinux.md
   - User's manual:

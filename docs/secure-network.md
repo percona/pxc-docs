@@ -15,7 +15,7 @@ based on the clients and nodes that you trust.
 
 By default, Percona XtraDB Cluster nodes use the following ports:
 
-* 3306 is used for MySQL client connections and [SST](glossary.md#sst) (State Snapshot Transfer) via `mysqldump`.
+* 3306 is used for MySQL client connections and for [SST](glossary.md#sst) (State Snapshot Transfer) with the [clone method](clone-sst.md).
 
 * 4444 is used for [SST](glossary.md#sst) via [Percona XtraBackup](xtrabackup-sst.md#percona-xtrabackup-sst-configuration).
 
@@ -23,66 +23,116 @@ By default, Percona XtraDB Cluster nodes use the following ports:
 
 * 4568 is used for [IST](glossary.md#ist) (Incremental State Transfer).
 
-Ideally you want to make sure that these ports on each node
-are accessed only from trusted IP addresses.
+Allow client connections on port 3306 from the hosts of your applications.
+Allow connections on ports 4444, 4567, and 4568 only between cluster hosts:
+the other Percona XtraDB Cluster nodes and every Galera Arbitrator (`garbd`) host.
+Block these ports for every other host, including client and application hosts.
 You can implement packet filtering using `iptables`, `firewalld`, `pf`,
 or any other firewall of your choice.
+
+!!! important "Restrict cluster ports to cluster hosts"
+
+    Configure the firewall on every node and on every `garbd` host.
+    Allow inbound and outbound traffic on ports 4444, 4567, and 4568
+    only to and from the IP addresses of the other cluster hosts.
+    Encryption of cluster traffic does not replace these rules.
+    For dedicated cluster certificates, see [Use separate certificates for cluster and client traffic](separate-certificates.md).
 
 ### Use iptables
 
 To restrict access to Percona XtraDB Cluster ports using `iptables`,
-you need to append new rules to the `INPUT` chain on the filter table.
-In the following example, the trusted range of IP addresses is 192.168.0.1/24.
-It is assumed that only Percona XtraDB Cluster nodes and clients will connect from these IPs.
-To enable packet filtering, run the commands as root on each Percona XtraDB Cluster node.
+append rules to the `INPUT` and `OUTPUT` chains on the filter table.
+Run the commands as root on each Percona XtraDB Cluster node.
+
+The following example uses these addresses:
+
+* This node: 192.168.0.11
+
+* Other cluster nodes: 192.168.0.12 and 192.168.0.13
+
+* `garbd` host: 192.168.0.14
+
+* Application hosts: 192.168.1.0/24
+
+On each node, set `SELF` to the IP address of the node, and list the IP addresses of all other cluster hosts in `PEERS`. A node also connects to its own address on the cluster ports, for example to the IST port after an SST. Allow the node's own address and the loopback interface, or the join stalls until the connection times out:
 
 ```shell
-iptables --append INPUT --in-interface eth0 \
-   --protocol tcp --match tcp --dport 3306 \
-   --source 192.168.0.1/24 --jump ACCEPT
-iptables --append INPUT --in-interface eth0 \
-   --protocol tcp --match tcp --dport 4444 \
-   --source 192.168.0.1/24 --jump ACCEPT
-iptables --append INPUT --in-interface eth0 \
-   --protocol tcp --match tcp --dport 4567 \
-   --source 192.168.0.1/24 --jump ACCEPT
-iptables --append INPUT --in-interface eth0 \
-   --protocol tcp --match tcp --dport 4568 \
-   --source 192.168.0.1/24 --jump ACCEPT
-iptables --append INPUT --in-interface eth0 \
-   --protocol udp --match udp --dport 4567 \
-   --source 192.168.0.1/24 --jump ACCEPT
+SELF="192.168.0.11"
+PEERS="192.168.0.12 192.168.0.13 192.168.0.14"
+
+# Loopback interface: allow all local traffic
+iptables --append INPUT --in-interface lo --jump ACCEPT
+iptables --append OUTPUT --out-interface lo --jump ACCEPT
+
+# Cluster ports: allow traffic to and from this node and the other cluster hosts only
+for peer in $SELF $PEERS; do
+  iptables --append INPUT --protocol tcp --source "$peer" \
+     --match multiport --dports 4444,4567,4568 --jump ACCEPT
+  iptables --append OUTPUT --protocol tcp --destination "$peer" \
+     --match multiport --dports 4444,4567,4568 --jump ACCEPT
+done
+iptables --append INPUT --protocol tcp \
+   --match multiport --dports 4444,4567,4568 --jump DROP
+iptables --append OUTPUT --protocol tcp \
+   --match multiport --dports 4444,4567,4568 --jump DROP
+
+# Client port: allow the application hosts only
+iptables --append INPUT --protocol tcp --match tcp --dport 3306 \
+   --source 192.168.1.0/24 --jump ACCEPT
+iptables --append INPUT --protocol tcp --match tcp --dport 3306 --jump DROP
 ```
+
+The commands produce the following results:
+
+* Accept connections to ports 4444, 4567, and 4568 from this node and the other cluster hosts only.
+
+* Allow this node to open connections to ports 4444, 4567, and 4568 on its own address and on the other cluster hosts only.
+
+* Accept client connections to port 3306 from the application hosts only.
+
+Port 4567 carries traffic in both directions. During a state transfer, the donor opens the connections to the joiner: SST on port 4444 and IST on port 4568.
+
+If you use the [clone SST method](clone-sst.md), the joiner also connects to port 3306 on the donor. Add the other cluster nodes to the rule for port 3306:
+
+```shell
+for peer in $PEERS; do
+  iptables --insert INPUT --protocol tcp --match tcp --dport 3306 \
+     --source "$peer" --jump ACCEPT
+done
+```
+
+On the `garbd` host, set `SELF` to the address of the `garbd` host, list the IP addresses of all nodes in `PEERS`, and run the same rules for port 4567. If you use `garbd` to receive backups, also allow connections from the nodes to the port of the receive script, which the `--sst` option of `garbd` sets.
 
 !!! note
 
-    The last one opens port 4567 for multicast replication over UDP.
+    * If you use multicast replication, add the same rules for UDP port 4567.
 
-If the trusted IPs are not in sequence,
-you will need to run these commands for each address on each node.
-In this case, you can consider to open all ports between trusted hosts.
-This is a little bit less secure, but reduces the amount of commands.
-For example, if you have three Percona XtraDB Cluster nodes,
-you can run the following commands on each one:
+    * If you changed the default ports, use your ports in the rules. The group communication port comes from `wsrep_cluster_address` or `gmcast.listen_addr`. The IST port comes from `ist.recv_addr` and defaults to the group communication port plus one. The SST port comes from `wsrep_sst_receive_address`.
+
+    * For IPv6 addresses, run the same rules with `ip6tables`.
+
+### Restrict all outbound connections of mysqld
+
+The rules in the previous section cover the default cluster ports only. To allow new outbound TCP connections from `mysqld` and the SST processes to the other cluster hosts only, on any port, add rules for the `mysql` operating system user:
 
 ```shell
-iptables --append INPUT --protocol tcp \
-    --source 64.57.102.34 --jump ACCEPT
-iptables --append INPUT --protocol tcp \
-    --source 193.166.3.20  --jump ACCEPT
-iptables --append INPUT --protocol tcp \
-    --source 193.125.4.10  --jump ACCEPT
+for peer in $PEERS; do
+  iptables --append OUTPUT --protocol tcp --destination "$peer" \
+     --match owner --uid-owner mysql --jump ACCEPT
+done
+iptables --append OUTPUT ! --out-interface lo --protocol tcp \
+   --match owner --uid-owner mysql \
+   --match conntrack --ctstate NEW --jump DROP
 ```
 
-Running the previous commands will allow TCP connections
-from the IP addresses of the other Percona XtraDB Cluster nodes.
+These rules block every other outbound TCP connection that `mysqld` opens, for example to an asynchronous replication source, a Vault server for a keyring component, or an LDAP server. Add an `ACCEPT` rule for each such host before the `DROP` rule. Replies on client connections are not new connections, so the rules do not affect clients.
 
 !!! note
     
     The changes that you make in `iptables` are not persistent unless you save the packet filtering state:
 
     ```shell
-    service save iptables
+    service iptables save
     ```
 
     For distributions that use `systemd`,
