@@ -116,8 +116,6 @@ markdown_extensions:
       custom_icons:
         - _resource/.icons
 
-# Site search is Algolia (js/init-algolia.js), so the built-in search
-# plugin is not used
 plugins:
   git-revision-date-localized:
     enable_creation_date: true
@@ -164,7 +162,6 @@ extra:
   version: 
     provider: mike
 
-# Pages that exist but aren't listed in the navigation
 not_in_nav: |
   /search-results.md
 
