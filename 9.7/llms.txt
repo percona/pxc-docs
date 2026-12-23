@@ -108,4 +108,5 @@ Each page below is also available as markdown. For the documentation of all Perc
 - [Percona XtraDB Cluster 9.7.2-2 (2026-11-02)](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.2-2.md)
 - [Percona XtraDB Cluster 9.7.1-1 (2026-09-10)](https://docs.percona.com/percona-xtradb-cluster/9.7/release-notes/9.7.1-1.md)
 - [Legal Notice](https://docs.percona.com/percona-xtradb-cluster/9.7/legal-notice.md): You are interacting with an AI-powered chatbot that provides automated responses for general information about our IT services and software. Responses may be inaccurate or incomplete and do not…
+- [Search results](https://docs.percona.com/percona-xtradb-cluster/9.7/search-results.md)
 
