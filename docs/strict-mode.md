@@ -55,9 +55,12 @@ The validations block tech preview features and operations that Percona XtraDB C
 
 !!! warning
 
-    Strict mode validates an operation only on the originating node.
+    For most operations, strict mode validates the operation only on the originating node.
     The destination nodes do not revalidate the operation, even when their [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) is `ENFORCING`.
     Set [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) to `ENFORCING` on every writer node to prevent unsupported operations from replicating.
+
+    `CREATE TABLE ... AS SELECT` is an exception. Every node validates this statement.
+    For more information, see [Combine schema and data changes in a single statement](#combine-schema-and-data-changes-in-a-single-statement).
 
 This section describes the purpose and consequences of each validation.
 
@@ -236,7 +239,17 @@ The following table summarizes startup behavior by mode. The variable cannot cha
 With strict mode set to `ENFORCING`, Percona XtraDB Cluster rejects CTAS statements.
 Every replication node must contain the tables referenced in the `SELECT` clause.
 
-With strict mode set to `PERMISSIVE` or `DISABLED`, Percona XtraDB Cluster replicates CTAS statements through the [Non-Blocking Operations (NBO)](nbo.md) method.
+With strict mode set to `PERMISSIVE` or `DISABLED`, Percona XtraDB Cluster replicates CTAS statements through the [Total Order Isolation (TOI)](online-schema-upgrade.md) method.
+
+!!! warning
+
+    Each node validates a replicated CTAS statement against its own [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) value.
+    If the originating node is set to `PERMISSIVE` or `DISABLED` and the other nodes are set to `ENFORCING` or `MASTER`, the other nodes reject the statement.
+    In a three-node cluster, the originating node is then outvoted and leaves the cluster.
+    The [`wsrep_local_state_comment`](wsrep-status-index.md#wsrep_local_state_comment) status variable on that node shows `Inconsistent`.
+
+    Set [`pxc_strict_mode`](wsrep-system-index.md#pxc_strict_mode) to `PERMISSIVE` or `DISABLED` on every node before you run a CTAS statement.
+    Set the variable back to `ENFORCING` on every node afterward.
 
 !!! important
 
